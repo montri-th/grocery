@@ -408,7 +408,9 @@ function loadTrend(file) {
       t.docs.set(file, doc);
       if (state.model) renderPanel();
     })
-    .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); })
+    // A 404 is a site that does not carry the shared file (a site that publishes only some of the demos): the section is
+    // not offered there, nothing is missing. Any other failure is said once.
+    .catch(e => { t.failed.add(file); if (e?.status !== 404) partial('trend'); console.warn('trend', e); })
     .finally(() => t.loading.delete(file));
 }
 /** A range chip: redraw the reading with that range and keep the keyboard on the chip pressed. */
