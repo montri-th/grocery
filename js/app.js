@@ -49,12 +49,13 @@ import {installAreaLayers, installAreaLabels, FILL_MAX_ZOOM, LABEL_MAX_ZOOM, bbo
 import {configureBrandLogos, brandLogoMarkup} from './brand-logos.js?v=20261025-fp3';
 import {configureVenueLogos} from './venue-logos.js?v=20261025-fp3';
 import {typeMix, brandMix, buildUnitProfile, buildVenueProfile, buildStoreDetail} from './profile-model.js?v=20261025-fp3';
-import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20261025-fp3';
+import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20261213-r3';
 import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './map-style.js?v=20261025-fp3';
 import {installMassing, outerRings} from './massing.js?v=20261025-fp3';
 import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261025-fp3';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js?v=20261112-r1';
-import {createCodec, createNavigator} from './shell/url.js';
+import {createCodec, createNavigator, parseTime} from './shell/url.js';
+import {contextFile, trendAt, trendBlocks, trendSource, validTrend} from './trend-view.js?v=20261213-r3';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261025-fp3';
@@ -86,6 +87,9 @@ const state = {
   pins: null, stores: null, areas: null, labels: null, massing: null, joinedBuildings: null, xray: null, popup: null,
   storeDetail: null,
   spatial: {key: '', loading: false, summary: null},
+  // People in the area over time (TS-28): Administrative Area's population file of the province, loaded the first time
+  // a view shows it; the range chip the reader chose; `t`, the period the address names (Christian era).
+  trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChip: '', t: '',
 };
 const spatialData = createSpatialStore();
 let spatialRequest = 0;
@@ -165,6 +169,7 @@ function saveURL() {
   if (state.focusKeys.length) p.set('areas', state.focusKeys.join(','));
   else if (!state.autoFocus) p.set('areas', 'all');
   if (state.metric !== 'count') p.set('metric', state.metric);
+  if (state.t) p.set('t', state.t);
   if (state.view !== 'ranking') p.set('view', state.view);
   if (state.panel.mode === 'store') p.set('store', state.panel.id);
   if (state.panel.mode === 'venue') p.set('place', m.venues[state.panel.id]?.id || '');
@@ -188,6 +193,7 @@ function restoreFromURL() {
   if (unit) sel.unit = unit.index;
   state.sel = normalizeSelection(m, sel);
   state.metric = p.get('metric') === 'capita' ? 'capita' : 'count';
+  state.t = p.get('t') && parseTime(p.get('t')) ? p.get('t') : '';
   if (['ranking', 'mix', 'brands'].includes(p.get('view'))) state.view = p.get('view');
   const areas = p.get('areas') || '';
   if (areas === 'all') { state.autoFocus = false; state.focusKeys = []; }
@@ -367,6 +373,51 @@ function comparisonModel() {
   return {cmpSel, childLevel, classes, items, ranked: ranked.map(c => byIndex.get(c.index)), anyFocus};
 }
 
+/* ---------- people in the area over time (TS-28) ---------- */
+/** The name a trend file's area reads under: ประเทศไทย, the province, อำเภอ/เขต and the district. */
+function trendName(at) {
+  const m = M();
+  if (at === 'TH') return 'ประเทศไทย';
+  const [code, , district] = at.split('/');
+  if (!district) return m.provinceByAbbr.get(code)?.name || code;
+  const d = m.districtByCode.get(district);
+  return d ? districtLabel(d) : at;
+}
+/**
+ * The reading for the country, a province or a district, with the source for the panel's foot line: the area's people
+ * whatever the filters, because the file counts people, never stores. A local unit has no series. Starts the load it
+ * still needs.
+ */
+function trendCtx() {
+  const at = trendAt(M(), state.sel);
+  if (!at) return null;
+  const file = contextFile(at);
+  const doc = state.trend.docs.get(file);
+  if (!doc) { loadTrend(file); return null; }
+  const html = trendBlocks(doc, at, {chip: state.trendChip, t: state.t, nameOf: trendName});
+  return html ? {html, source: trendSource(doc)} : null;
+}
+/** Fetch one file once; a failure is said once (`trend`) and the views go on without the section. */
+function loadTrend(file) {
+  const t = state.trend;
+  if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
+  t.loading.add(file);
+  fetchJSON(file, {timeout: 90000})
+    .then(doc => {
+      if (!validTrend(doc)) throw new Error(`Invalid trend file ${file}`);
+      t.docs.set(file, doc);
+      if (state.model) renderPanel();
+    })
+    .catch(e => { t.failed.add(file); partial('trend'); console.warn('trend', e); })
+    .finally(() => t.loading.delete(file));
+}
+/** A range chip: redraw the reading with that range and keep the keyboard on the chip pressed. */
+function setTrendChip(chip) {
+  state.trendChip = chip;
+  renderPanel();
+  document.querySelector(`#panel-view [data-trend-chip="${CSS.escape(chip)}"]`)?.focus({preventScroll: true});
+}
+
 function renderPanel() {
   const view = $('panel-view'), m = M(), mode = state.panel.mode;
   renderCrumbs();
@@ -398,6 +449,7 @@ function renderPanel() {
       ranking: state.compare.ranked, nouns: {...nouns, childPictogram: {province: 'province', district: 'district', unit: 'area'}[state.compare.childLevel] || 'area'},
       typeMix: typeMix(m, state.scopeRows), brandMix: brandMix(m, state.scopeRows), asOf: m.meta?.asOf || '', apiTotal: m.meta?.apiTotal || m.rows.length,
       refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows,
+      trend: trendCtx(),
     });
     renderMapAha();
   } else {
@@ -572,6 +624,8 @@ function setMetric(metric) {
 }
 
 function onPanelAction(event) {
+  const chip = event.target.closest('[data-trend-chip]');
+  if (chip) { setTrendChip(chip.dataset.trendChip); return; }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const {action, id, value, level: lvl, index} = target.dataset;
@@ -1137,7 +1191,7 @@ function validProvinceFrames(value) {
 function restoreFromHistory() {
   cancelPendingSelectionFit();
   for (const k of FIELDS) state.filters[k] = '';
-  Object.assign(state, {sel: {...NO_SELECTION}, metric: 'count', view: 'ranking', focusKeys: [], autoFocus: true, panel: {mode: 'overview', id: ''}, history: []});
+  Object.assign(state, {sel: {...NO_SELECTION}, metric: 'count', view: 'ranking', focusKeys: [], autoFocus: true, panel: {mode: 'overview', id: ''}, history: [], t: ''});
   restoreFromURL();
   state.popup?.remove(); state.popup = null;
   $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
@@ -1207,6 +1261,7 @@ const PARTIAL = {
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
   'data/brand-logos.json': ['โลโก้แบรนด์', 'แสดงชื่อแทนโลโก้', 'Brand logos', 'Names are shown instead of logos'],
   'data/venue-logos.json': ['โลโก้สถานที่', 'แสดงชื่อแทนโลโก้', 'Venue logos', 'Names are shown instead of logos'],
+  'trend': ['คนในพื้นที่รายเดือน', 'ไม่แสดงคนรายเดือนของพื้นที่ ตัวเลขสาขาและประชากรในแผงยังครบ', 'People in the area by month', 'The monthly count of people in the area is not shown; the store and population figures in the panel are complete'],
 };
 function partial(key) {
   const words = PARTIAL[key];

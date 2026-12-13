@@ -154,7 +154,10 @@ export function renderOverview(ctx) {
   const types = `<section class="panel-section"><div class="section-heading">${heading('type', 'ประเภทร้าน')}<span class="hint">สาขา · สัดส่วน</span></div>${typeBars(ctx.typeMix)}</section>`;
   const brands = ctx.brandMix.length ? `<section class="panel-section"><div class="section-heading">${heading('brand', 'แบรนด์')}<span class="hint">${num(ctx.brandMix.length)} แบรนด์</span></div>${brandRows(ctx.brandMix)}</section>` : '';
   const sourceCount = ctx.supplementalPointRows ? ` · ${num(ctx.sourcePointRows)} จุดจาก CityMETER + ${num(ctx.supplementalPointRows)} สาขาเพิ่มจากแบรนด์ (${esc(thaiDate(ctx.refreshCheckedOn))})` : '';
-  return `${ahaHTML}${metrics}${rankList}${types}${brands}<p class="hint panel-foot">CityMETER Grocery · ข้อมูล ${esc(thaiDate(ctx.asOf))}${sourceCount} · ${num(ctx.apiTotal)} สาขาตามยอดใน CityMETER</p>`;
+  // People in the area over time (TS-28): js/trend-view.js composes the reading; its source joins the foot line.
+  const trend = ctx.trend?.html ? `<section class="panel-section trend-section"><div class="section-heading">${heading('population', 'บริบทพื้นที่: คนรายเดือน')}<span class="hint">คน · ทะเบียนราษฎร</span></div>${ctx.trend.html}</section>` : '';
+  const trendSource = ctx.trend?.html ? ` · ${esc(ctx.trend.source)}` : '';
+  return `${ahaHTML}${metrics}${rankList}${types}${brands}${trend}<p class="hint panel-foot">CityMETER Grocery · ข้อมูล ${esc(thaiDate(ctx.asOf))}${sourceCount} · ${num(ctx.apiTotal)} สาขาตามยอดใน CityMETER${trendSource}</p>`;
 }
 
 /* ---------- Local unit (อปท. / ย่าน) ---------- */
