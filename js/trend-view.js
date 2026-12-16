@@ -4,21 +4,21 @@
  * js/shell/trend.js) the way every demo reads a series. Context for the area, never a figure about a store or a brand:
  * the files count people in the civil register, not shoppers or customers. No file is read from production.
  *
- * One file per province, holding the country, the province and its districts (`TH.json` holds the country alone):
- * `<CODE>.json`, people in the register by month — the same series as this demo's own ประชากร (the civil register of
+ * One pack per province (since citymeter-shell 0.7.4), holding the country, the province and its districts (`TH.json`
+ * holds the country alone): `<CODE>.json`, of whose five measures this view reads `population`, people in the register by month — the same series as this demo's own ประชากร (the civil register of
  * May 2026 that CityMETER uses), month by month since January 2013. Shown on the country, a province and a district,
  * each against the area above it, under a heading that names it the area's context; a local unit (อปท./ย่าน) has no
  * series of its own, so it shows none. The panel's foot line names the file's source (`trendSource`).
  */
-import {summaryText, chartHtml, badgeHtml, tableHtml, chipsHtml, chipsOf, direction, dateLabel, isMeasured, TREND_SCHEMA} from './shell/trend.js';
+import {summaryText, chartHtml, badgeHtml, tableHtml, chipsHtml, chipsOf, direction, dateLabel, isMeasured, trendFromPack, TREND_SCHEMA} from './shell/trend.js';
 
 /**
  * Where Administrative Area publishes the population files, relative to this page as every data fetch is: the demos
  * stand side by side on the CityMETER Pages site and on GitHub Pages.
  */
-export const CONTEXT_BASE = '../administrativearea/data/trend/population/';
+export const CONTEXT_BASE = '../administrativearea/data/trend/population-pack/';
 /** The file this view reads. */
-export const MEASURE = Object.freeze({suffix: '', id: 'population'});
+export const MEASURE = Object.freeze({id: 'population'});
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
@@ -39,7 +39,12 @@ export function trendAt(model, sel = {}) {
 /** The province file a place reads from (the country reads TH). */
 export const provinceOf = at => (!at || at === 'TH' ? 'TH' : String(at).split('/')[0]);
 /** The URL of the file for a place. */
-export const contextFile = at => `${CONTEXT_BASE}${provinceOf(at)}${MEASURE.suffix}.json`;
+export const contextFile = at => `${CONTEXT_BASE}${provinceOf(at)}.json`;
+/**
+ * The pack of a place holds five population measures (citymeter-trend-pack/1, time-series plan OD-T33 ข, citymeter-shell
+ * 0.7.4); this view takes its measure out of it.
+ */
+export const contextDoc = json => trendFromPack(json, MEASURE.id);
 
 /** A file is usable when it is the contract and names the measure this view expects. */
 export const validTrend = (doc, id = MEASURE.id) => doc?.schema === TREND_SCHEMA && doc.measure?.id === id && doc.areas && typeof doc.areas === 'object';

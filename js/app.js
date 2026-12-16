@@ -55,7 +55,7 @@ import {installMassing, outerRings} from './massing.js?v=20261025-fp3';
 import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261025-fp3';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js?v=20261112-r1';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
-import {contextFile, trendAt, trendBlocks, trendSource, validTrend} from './trend-view.js?v=20261213-r3';
+import {contextDoc, contextFile, trendAt, trendBlocks, trendSource, validTrend} from './trend-view.js?v=20261213-r3';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261025-fp3';
@@ -403,7 +403,8 @@ function loadTrend(file) {
   if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
   t.loading.add(file);
   fetchJSON(file, {timeout: 90000})
-    .then(doc => {
+    .then(json => {
+      const doc = contextDoc(json);   // the population pack of the place holds five measures (OD-T33 ข)
       if (!validTrend(doc)) throw new Error(`Invalid trend file ${file}`);
       t.docs.set(file, doc);
       if (state.model) renderPanel();
