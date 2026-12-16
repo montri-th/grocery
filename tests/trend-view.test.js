@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readJSON, realModel} from './helpers.js';
 import {renderOverview} from '../js/panel.js';
-import {CONTEXT_BASE, MEASURE, contextFile, trendAt, trendBlocks, trendSource, validTrend} from '../js/trend-view.js?v=20261213-r3';
+import {CONTEXT_BASE, MEASURE, contextDoc, contextFile, trendAt, trendBlocks, trendSource, validTrend} from '../js/trend-view.js?v=20261213-r3';
 
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const {doc} = readJSON('tests/fixtures/population-context-CBI.json');
@@ -25,9 +25,10 @@ test('the address of a selection and the URL of its file', () => {
   assert.equal(trendAt(m, {province: p.index, district: -1, unit: -1}), 'CBI');
   assert.equal(trendAt(m, {province: p.index, district: d.index, unit: -1}), 'CBI/D/2001');
   assert.equal(trendAt(m, {province: p.index, district: d.index, unit: 0}), '', 'a local unit has no series');
-  assert.equal(CONTEXT_BASE, '../administrativearea/data/trend/population/');
-  assert.equal(contextFile('TH'), '../administrativearea/data/trend/population/TH.json');
-  assert.equal(contextFile('CBI/D/2001'), '../administrativearea/data/trend/population/CBI.json');
+  assert.equal(CONTEXT_BASE, '../administrativearea/data/trend/population-pack/');
+  assert.equal(contextFile('TH'), '../administrativearea/data/trend/population-pack/TH.json');
+  assert.equal(contextFile('CBI/D/2001'), '../administrativearea/data/trend/population-pack/CBI.json');
+  assert.equal(contextDoc({schema: 'citymeter-trend-pack/1', area: 'CBI', measures: [MEASURE.id, 'population-age-0-14'], docs: {[MEASURE.id]: doc, 'population-age-0-14': {}}}), doc, 'its measure out of the pack (OD-T33 ข)');
   assert.equal(MEASURE.id, 'population');
   assert.ok(validTrend(doc));
   assert.equal(validTrend({...doc, measure: {...doc.measure, id: 'population-age-0-14'}}), false, 'another measure is refused');
