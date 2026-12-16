@@ -55,7 +55,9 @@ import {installMassing, outerRings} from './massing.js?v=20261025-fp3';
 import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261025-fp3';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js?v=20261112-r1';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
-import {contextDoc, contextFile, trendAt, trendBlocks, trendSource, validTrend} from './trend-view.js?v=20261213-r3';
+import {trendAt} from './trend-view.js?v=20261213-r3';
+import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
+import {LANG} from './shell/i18n.js';
 import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261025-fp3';
@@ -87,9 +89,9 @@ const state = {
   pins: null, stores: null, areas: null, labels: null, massing: null, joinedBuildings: null, xray: null, popup: null,
   storeDetail: null,
   spatial: {key: '', loading: false, summary: null},
-  // People in the area over time (TS-28): Administrative Area's population file of the province, loaded the first time
-  // a view shows it; the range chip the reader chose; `t`, the period the address names (Christian era).
-  trend: {docs: new Map(), loading: new Set(), failed: new Set()}, trendChip: '', t: '',
+  // Area trends are loaded once per relative file, as each view is shown.
+  context: {docs: new Map(), loading: new Set(), failed: new Set(), view: '', chip: ''},
+  t: '', // The period the address names (Christian era).
 };
 const spatialData = createSpatialStore();
 let spatialRequest = 0;
@@ -373,56 +375,49 @@ function comparisonModel() {
   return {cmpSel, childLevel, classes, items, ranked: ranked.map(c => byIndex.get(c.index)), anyFocus};
 }
 
-/* ---------- people in the area over time (TS-28) ---------- */
-/** The name a trend file's area reads under: ประเทศไทย, the province, อำเภอ/เขต and the district. */
-function trendName(at) {
-  const m = M();
-  if (at === 'TH') return 'ประเทศไทย';
+function contextName(at) {
+  if (at === 'TH') return LANG === 'en' ? 'Thailand' : 'ประเทศไทย';
   const [code, , district] = at.split('/');
-  if (!district) return m.provinceByAbbr.get(code)?.name || code;
-  const d = m.districtByCode.get(district);
-  return d ? districtLabel(d) : at;
+  if (district) {
+    const area = M().districtByCode.get(district);
+    return (LANG === 'en' ? area?.nameEn || area?.name : area && districtLabel(area)) || district;
+  }
+  const province = M().provinceByAbbr.get(code);
+  return (LANG === 'en' ? province?.nameEn || province?.name : province?.name) || code;
 }
-/**
- * The reading for the country, a province or a district, with the source for the panel's foot line: the area's people
- * whatever the filters, because the file counts people, never stores. A local unit has no series. Starts the load it
- * still needs.
- */
-function trendCtx() {
-  const at = trendAt(M(), state.sel);
-  if (!at) return null;
-  const file = contextFile(at);
-  const doc = state.trend.docs.get(file);
-  if (!doc) { loadTrend(file); return null; }
-  const html = trendBlocks(doc, at, {chip: state.trendChip, t: state.t, nameOf: trendName});
-  return html ? {html, source: trendSource(doc)} : null;
+
+function contextHTML(at) {
+  const c = state.context;
+  const selected = viewFor(at, c.view);
+  loadContext(selected.id, contextFile(selected.id, at));
+  return contextSection(c.docs, at, {
+    view: c.view, chip: c.chip, t: selected.id === 'population' ? state.t : '', nameOf: contextName, lang: LANG, pending: c.loading, failed: c.failed,
+    heading: title => `<div class="section-heading"><h3>${esc(title)}</h3></div>`,
+  });
 }
-/** Fetch one file once; a failure is said once (`trend`) and the views go on without the section. */
-function loadTrend(file) {
-  const t = state.trend;
-  if (t.docs.has(file) || t.loading.has(file) || t.failed.has(file)) return;
-  t.loading.add(file);
+
+function loadContext(view, file) {
+  const c = state.context;
+  if (c.docs.has(file) || c.loading.has(file) || c.failed.has(file)) return;
+  c.loading.add(file);
   fetchJSON(file, {timeout: 90000})
     .then(json => {
-      const doc = contextDoc(json);   // the population pack of the place holds five measures (OD-T33 ข)
-      if (!validTrend(doc)) throw new Error(`Invalid trend file ${file}`);
-      t.docs.set(file, doc);
-      if (state.model) renderPanel();
+      const doc = contextDoc(view, json);
+      if (!validContext(view, doc)) throw new Error(`Invalid trend file ${file}`);
+      c.docs.set(file, doc);
     })
-    // A 404 is a site that does not carry the shared file (a site that publishes only some of the demos): the section is
-    // not offered there, nothing is missing. Any other failure is said once.
-    .catch(e => { t.failed.add(file); if (e?.status !== 404) partial('trend'); console.warn('trend', e); })
-    .finally(() => t.loading.delete(file));
-}
-/** A range chip: redraw the reading with that range and keep the keyboard on the chip pressed. */
-function setTrendChip(chip) {
-  state.trendChip = chip;
-  renderPanel();
-  document.querySelector(`#panel-view [data-trend-chip="${CSS.escape(chip)}"]`)?.focus({preventScroll: true});
+    .catch(error => {
+      c.failed.add(file);
+      if (error.status === 404) return;
+      if (view === 'population') partial('trend');
+      console.warn('Area trend unavailable', error);
+    })
+    .finally(() => { c.loading.delete(file); if (state.model) renderPanel(); });
 }
 
 function renderPanel() {
   const view = $('panel-view'), m = M(), mode = state.panel.mode;
+  const focusedContext = document.activeElement?.closest('#ctx-trend [data-context-view], #ctx-trend [data-trend-chip]');
   renderCrumbs();
   state.compare = comparisonModel();
   let html = '';
@@ -452,13 +447,20 @@ function renderPanel() {
       ranking: state.compare.ranked, nouns: {...nouns, childPictogram: {province: 'province', district: 'district', unit: 'area'}[state.compare.childLevel] || 'area'},
       typeMix: typeMix(m, state.scopeRows), brandMix: brandMix(m, state.scopeRows), asOf: m.meta?.asOf || '', apiTotal: m.meta?.apiTotal || m.rows.length,
       refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows,
-      trend: trendCtx(),
     });
     renderMapAha();
   } else {
     $('map-aha').hidden = true;
   }
+  const at = mode === 'overview' ? trendAt(m, state.sel) : '';
+  if (at) html += contextHTML(at);
   view.innerHTML = html;
+  // The panel is rebuilt when an optional file arrives. Keep the active trend control focused.
+  if (focusedContext) {
+    const {contextView, trendChip} = focusedContext.dataset;
+    const selector = contextView ? `[data-context-view="${CSS.escape(contextView)}"]` : `[data-trend-chip="${CSS.escape(trendChip)}"]`;
+    view.querySelector(`#ctx-trend ${selector}`)?.focus({preventScroll: true});
+  }
   view.dataset.mode = mode;
   const key = `${mode}:${state.panel.id}:${state.sel.province}:${state.sel.district}:${state.sel.unit}`;
   if (key !== renderPanel.lastKey) $('panel').scrollTop = 0;
@@ -627,8 +629,19 @@ function setMetric(metric) {
 }
 
 function onPanelAction(event) {
-  const chip = event.target.closest('[data-trend-chip]');
-  if (chip) { setTrendChip(chip.dataset.trendChip); return; }
+  const contextControl = event.target.closest('#ctx-trend [data-context-view], #ctx-trend [data-trend-chip]');
+  if (contextControl) {
+    const {contextView, trendChip} = contextControl.dataset;
+    if (contextView) {
+      state.context.view = contextView;
+      state.context.chip = '';
+    } else {
+      state.context.chip = trendChip;
+    }
+    contextControl.focus({preventScroll: true});
+    renderPanel();
+    return;
+  }
   const target = event.target.closest('[data-action]');
   if (!target) return;
   const {action, id, value, level: lvl, index} = target.dataset;

@@ -72,3 +72,4 @@ Set 2026-10-22 (release 0.1), carried over from CityMETER Luxury Brands 0.5 and 
 - Never: call the people shoppers, customers, a market or purchasing power; draw stores per person back in time (the stores have no history); fetch production from the browser; copy the file into `data/`; show a missing month as 0.
 - Modules: `js/trend-view.js` is imported with its own tag (`?v=20261213-r3`), and `js/panel.js` moved to the same tag because it changed (`tests/module-imports.test.js`).
 - Tests: `tests/trend-view.test.js` with `tests/fixtures/population-context-CBI.json`, trimmed from Administrative Area 0.4.0 (commit 2de21e0).
+- Release 0.5.3 (2026-12-17) adds “พื้นที่นี้เปลี่ยนไปอย่างไร” to the country, province and district panels. Read shared files beside this demo through `js/context-trends.js` and keep district population distinct from provincial context (DATA_METHOD.md §4.2).
