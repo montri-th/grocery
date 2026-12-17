@@ -952,7 +952,7 @@
     "invariants": "the venue name stays the identity; a logo never changes a row, label, coordinate or status; a missing registry only removes the boxes; collecting files is not a trademark licence"
   },
   "delivery": {
-    "cacheTag": "?v=20261217-r2 on the index.html entry files and import map",
+    "cacheTag": "?v=20261217-r3 on the index.html entry files and import map",
     "human": [
       "README.md",
       "PRODUCT_BRIEF.md",

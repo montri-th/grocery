@@ -74,4 +74,4 @@ Set 2026-10-22 (release 0.1), carried over from CityMETER Luxury Brands 0.5 and 
 - Tests: `tests/trend-view.test.js` with `tests/fixtures/population-context-CBI.json`, trimmed from Administrative Area 0.4.0 (commit 2de21e0).
 - Release 0.5.3 (2026-12-17) adds “พื้นที่นี้เปลี่ยนไปอย่างไร” to the country, province and district panels. Read shared files beside this demo through `js/context-trends.js` and keep district population distinct from provincial context (DATA_METHOD.md §4.2).
 
-- Since release 0.5.4 (2026-12-17, tag `20261217-r2`), `js/context-trends.js` matches the other seven demos byte for byte and takes optional views; this demo keeps its existing switch and charts.
+- Since release 0.5.4 (2026-12-17, tag `20261217-r3`), `js/context-trends.js` matches the other seven demos byte for byte and takes optional views; this demo keeps its existing switch and charts.
