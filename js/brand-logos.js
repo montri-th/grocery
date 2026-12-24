@@ -33,15 +33,17 @@ function approvedRecord(item) {
   if (!item || typeof item !== 'object' || typeof item.name !== 'string' || !item.name.trim() ||
     !/^[a-z0-9_-]+$/i.test(item.id || '') || !/^logo-[a-z0-9_-]+$/.test(item.spriteId || '')) return null;
   const sourceURL = publicSourceURL(item.publicsourceURL || item.publicSourceURL || item.sourceURL);
+  // A source page whose own address carries a contact detail is named by its site only (scripts/publication_filter.py).
+  const sourceSite = !sourceURL && item.sourceWithheld && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(item.sourceSite || '') ? item.sourceSite : '';
   const assetURL = item.assetURL ? publicSourceURL(item.assetURL) : undefined;
   const width = Number(item.width), height = Number(item.height);
-  if (!sourceURL || (item.assetURL && !assetURL) || !/^[a-f0-9]{64}$/i.test(item.sourceSHA256 || '') ||
+  if (!(sourceURL || sourceSite) || (item.assetURL && !assetURL) || !/^[a-f0-9]{64}$/i.test(item.sourceSHA256 || '') ||
     !MIME_TYPES.has(item.mime) || !Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) return null;
   const crop=item.viewportCrop,cropValid=crop&&[crop.x,crop.y,crop.width,crop.height].every(Number.isFinite)&&crop.x>=0&&crop.y>=0&&crop.width>0&&crop.height>0&&crop.x+crop.width<=width+.01&&crop.y+crop.height<=height+.01;
   const ratio=cropValid?crop.width/crop.height:width/height,artWidth=Math.min(296,136*ratio),artHeight=Math.min(136,296/ratio);
   const presentation={x:160-artWidth/2-8,y:80-artHeight/2-8,width:artWidth+16,height:artHeight+16};
   return Object.freeze({presentation:Object.freeze(presentation),displayRatio:presentation.width/presentation.height,id: item.id, name: item.name.trim(), spriteId: item.spriteId,
-    sourceURL, publicsourceURL: sourceURL, assetURL, sourceSHA256: item.sourceSHA256.toLowerCase(),
+    sourceURL, publicsourceURL: sourceURL, sourceSite, assetURL, sourceSHA256: item.sourceSHA256.toLowerCase(),
     mime: item.mime, width, height, background: /^#[0-9a-f]{6}$/i.test(item.background || '') ? item.background : null,
     sourceKind: typeof item.sourceKind === 'string' ? item.sourceKind : '',
     legacyName: typeof item.legacyName === 'string' ? item.legacyName : undefined,

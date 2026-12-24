@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readJSON, realModel} from './helpers.js';
 import {renderOverview} from '../js/panel.js';
-import {CONTEXT_BASE, MEASURE, contextDoc, contextFile, trendAt, trendBlocks, trendSource, validTrend} from '../js/trend-view.js?v=20261213-r3';
+import {CONTEXT_BASE, MEASURE, contextDoc, contextFile, trendAt, trendBlocks, trendSource, validTrend} from '../js/trend-view.js?v=20261225-r2';
 
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const {doc} = readJSON('tests/fixtures/population-context-CBI.json');

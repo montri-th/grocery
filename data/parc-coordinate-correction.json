@@ -66,7 +66,7 @@
       "cmv4-70aa2830ff1ea4b186f1a46b94fa"
     ],
     "boundaryDistanceM": 4.851,
-    "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/detailMvt/14/12772/7564?inTileType=SUBDISTRICT&inTileId=14647959-5caa-475b-a165-213e6a4f87fc&version=V4&hideWithParts=false",
+    "sourceURL": "CityMETER production building layer",
     "queryCoverage": "complete_six_cached_native_scopes_with_1000m_halo",
     "provider": "citymeter_native",
     "decisionSource": "citymeter_native",
@@ -74,7 +74,7 @@
     "nativeStatus": "boundary_candidate",
     "nativeCoverage": "complete_six_cached_native_scopes_with_1000m_halo",
     "nativeQueryContextComplete": true,
-    "nativeQueryURL": "https://landometer.com/api/v2/citymeter-v3/building/detailMvt/14/12772/7564?inTileType=SUBDISTRICT&inTileId=14647959-5caa-475b-a165-213e6a4f87fc&version=V4&hideWithParts=false",
+    "nativeQueryURL": "CityMETER production building layer",
     "nativeQuerySha256": "b04f089d790eeea244d082437873ed98763456a122bb082ac50d9ae6a5251153",
     "microsoftStatus": "boundary_candidate",
     "referenceStatus": "boundary_candidate",
@@ -90,7 +90,7 @@
     "microsoftComparison": "Complete two cached partitions rechecked at selected point; boundary4.601m. Native boundary retained."
   },
   "nativeEvidence": {
-    "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/detailMvt/14/12772/7564?inTileType=SUBDISTRICT&inTileId=14647959-5caa-475b-a165-213e6a4f87fc&version=V4&hideWithParts=false",
+    "sourceURL": "CityMETER production building layer",
     "sourceSnapshotSHA256": "b04f089d790eeea244d082437873ed98763456a122bb082ac50d9ae6a5251153",
     "sourceGeometrySHA256": "2fe21de9f293d9f811dd0a40db3237ff08f57c6c99ef135553828b3d77aa592b",
     "queryCoverage": {

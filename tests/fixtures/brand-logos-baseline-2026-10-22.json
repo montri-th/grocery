@@ -89,8 +89,8 @@
       "id": "MAXVALU",
       "spriteId": "logo-maxvalu",
       "sourceSHA256": "04d4926d8eba2817bbf9d34eaeaf8edc62e52b89705f92183d477906962f682b",
-      "catalogRecordSHA256": "74e04d98e48bb89d424cf06173b04f26a62f4c073ed5450f2db782b7f029f3b1",
-      "manifestRecordSHA256": "3d2d7e9748f9d62326aa195e4978b0e858cd6255ee0388f0a96b36621d26d22d",
+      "catalogRecordSHA256": "aa1ff908a8872b12d9f206fc9bcafdd7e6db8762d4e285cc3e649eab122313ce",
+      "manifestRecordSHA256": "c36203b6a427a377168f5030294fd9729860621e395c2e7dce5533a89645fd71",
       "symbolSHA256": "a639717e2b2ee04b917505fc5fd13c58030ad2ff4822f74617189dbe6b770dc4"
     },
     {
@@ -141,5 +141,12 @@
       "manifestRecordSHA256": "fae9547a4c9d9b903bcd312f8f610e4ceef9f6596768563f73f8d4905ae3c011",
       "symbolSHA256": "97c8adff2d91f0cd756e00ec39bddad4bd879b4ff635d7757789cf86a8f0a1af"
     }
-  ]
+  ],
+  "publicationRevision": {
+    "on": "2026-12-25",
+    "why": "links named in words and source pages with contact details named by their site (scripts/publication_filter.py); nothing else in the records changed",
+    "brands": [
+      "MAXVALU"
+    ]
+  }
 }

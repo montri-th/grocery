@@ -5,19 +5,19 @@
   "provinces": {
     "10": {
       "sourceStores": 5310,
-      "storesCanonicalSHA256": "5853c5f5f553022041d3526e6af6f357ea46cc57201d3f799d1876d125ad1f39"
+      "storesCanonicalSHA256": "e72354a74d3acb1f31ea2d876e89de1587efeb0ee8ec3f469e6a8ad0e1cbbc7e"
     },
     "11": {
       "sourceStores": 1157,
-      "storesCanonicalSHA256": "ed3ac0531f16b4022d9e8335dfcab7a42385d27c4233c02c1336fbdd7cb98036"
+      "storesCanonicalSHA256": "a269bae11842fb4abc9d248b833785409602a7fecb231c02b0d5753ab866b7b1"
     },
     "12": {
       "sourceStores": 1077,
-      "storesCanonicalSHA256": "f0f34c544b0eda235c48c15f31763020f9dbad1a8156b61687182d94e91c6536"
+      "storesCanonicalSHA256": "ee971222c7bd19a5d88ee558e40a701a3f3db1377b5a2eecfe39a7fd10cc6d71"
     },
     "13": {
       "sourceStores": 987,
-      "storesCanonicalSHA256": "77004a5363be4b6e131288dd81ee4e1fdf089d142c1758828235144180f907ff"
+      "storesCanonicalSHA256": "45041f701c45790f4a184c6458c8c01f3318c418fb680cd52facfe0b8e946f85"
     },
     "14": {
       "sourceStores": 445,
@@ -61,7 +61,7 @@
     },
     "24": {
       "sourceStores": 322,
-      "storesCanonicalSHA256": "d3eb2502c0e835f9cbfced9c9cf32950e745c4f72511e4355dc87467548dd9b7"
+      "storesCanonicalSHA256": "b8fe8d3216c0b791f382e64716e6aebe4fe6eeb736ff854fc612c271c39f105d"
     },
     "25": {
       "sourceStores": 227,
@@ -237,11 +237,11 @@
     },
     "73": {
       "sourceStores": 554,
-      "storesCanonicalSHA256": "20dea3222d554d84020a6f07b58c361c8aac183838d62b368343dccb932de68e"
+      "storesCanonicalSHA256": "fb0c864c98350685f58432dbebe4401ca596a35ab1c3d97b9b70fecab98ba3e9"
     },
     "74": {
       "sourceStores": 475,
-      "storesCanonicalSHA256": "037a1d9b391274ed1386599954b5a16f29f1c5445e66dee2ad8cdeb245676983"
+      "storesCanonicalSHA256": "7b87c18e7cad7f0a636b7c212b4df7b62548063a4ef561bc9dd317bc14bf91c2"
     },
     "75": {
       "sourceStores": 84,
@@ -311,5 +311,18 @@
       "sourceStores": 82,
       "storesCanonicalSHA256": "ff80407d6c7947d6c425cf3cdb5b50f7cffdc97d37b39a7b1209419766a8047a"
     }
+  },
+  "publicationRevision": {
+    "on": "2026-12-25",
+    "why": "links named in words and source pages with contact details named by their site (scripts/publication_filter.py); nothing else in the records changed",
+    "provinces": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "24",
+      "73",
+      "74"
+    ]
   }
 }

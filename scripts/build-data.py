@@ -16,11 +16,13 @@ Outputs:
   data/areas.json            country · 77 provinces · 928 districts · 8,621 local units with population and API counts
   data/geo/provinces.json    simplified province frames
   data/geo/p/<code>.json     districts + local units of one province (loaded on drill-down)
-  data/detail/<code>.json    address and source tile of every store in one province (loaded on store detail)
+  data/detail/<code>.json    address and subdistrict of every store in one province (loaded on store detail)
   data/build-receipt.json    input hashes, reconciliation against the API at every level, simplification settings
 
 Nothing is invented: a store's district comes from the source subdistrict membership (sheet district_code),
-its local unit from the source overlay membership, population from the API. Missing stays missing.
+its local unit from the source overlay membership, population from the API. Missing stays missing. What a published
+file may not carry (contact data, service addresses, area ids nothing reads) is taken out as it is written
+(scripts/publication_filter.py).
 """
 import argparse, collections, csv, hashlib, json, math, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -29,7 +31,8 @@ from urllib.parse import urlparse, parse_qs
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 AS_OF = '2026-10-22'
-API = 'https://landometer.com/api/v2/citymeter-v3'
+sys.path.insert(0, str(ROOT / 'scripts'))
+from publication_filter import clean  # noqa: E402
 SIMPLIFY = {'provinces': ('1.5%', 0.0001), 'districts': ('3%', 0.00001), 'units': ('3%', 0.00001)}
 
 TYPES = [
@@ -82,6 +85,8 @@ def num(value):
 
 def jdump(path, obj, pretty=False):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_relative_to(ROOT):
+        obj = clean(obj, path.relative_to(ROOT).as_posix())
     text = json.dumps(obj, ensure_ascii=False, indent=1 if pretty else None, separators=None if pretty else (',', ':'))
     path.write_text(text + ('\n' if pretty else ''), encoding='utf-8')
     return path
@@ -284,7 +289,7 @@ def main():
         pct, prec = SIMPLIFY[layer]
         logs[layer] = simplify(args.mapshaper, geo / src, pct, prec, tmp / f'{layer}.json')
     receipt['geometry'] = {'tool': 'mapshaper -simplify <pct> weighted keep-shapes', 'settings': {k: {'retain': v[0], 'precision': v[1]} for k, v in SIMPLIFY.items()},
-                           'log': logs, 'source': f'{API}/grocery/info/geom/<id>/<PROVINCE|DISTRICT|MUNICIPALITY|LOCALE>'}
+                           'log': logs, 'source': 'CityMETER production boundary record, one per province, district, municipality or Locale'}
     prov_fc = json.load(open(tmp / 'provinces.json'))
     code_to_pi = {p['code']: i for i, p in enumerate(provinces)}
     out_features = []

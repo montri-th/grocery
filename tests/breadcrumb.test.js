@@ -6,7 +6,7 @@ import {normalizeSelection} from '../js/hierarchy.js';
 
 const m = realModel();
 
-test('crumbs follow ประเทศไทย › จังหวัด › อำเภอ/เขต, or ประเทศไทย › จังหวัด › อปท./ย่าน (owner 2026-11-09 “ก”), then the venue', () => {
+test('crumbs follow ประเทศไทย › จังหวัด › อำเภอ/เขต, or ประเทศไทย › จังหวัด › อปท./ย่าน (at the owner’s request of 2026-11-09), then the venue', () => {
   assert.equal(breadcrumbText(buildBreadcrumb(m, {province: -1, district: -1, unit: -1})), 'ประเทศไทย');
   const unit = m.units.find(u => u.prefix === 'ทม.' && u.name === 'แสนสุข');
   const crumbs = buildBreadcrumb(m, normalizeSelection(m, {unit: unit.index}));

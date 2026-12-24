@@ -248,7 +248,8 @@
    "height": 200,
    "background": "#FEFEFE",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/uev6131o",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0he0dA6GCTOh9ZOCYIXEFFSGV9NHIuFjxXIV5yKS47ZCYkAC9NN1oncCgwN30gXCpMYV8hfH9oNnxx/preview",
    "sourceKind": "official_venue"
   },
@@ -346,7 +347,8 @@
    "height": 200,
    "background": "#DD2027",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/776txukp",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hKdhXDl2PFEtVIQhcX7FrHGlkGiYiDxIDLU8JKnUpSnt9RlIUahRSeid1SHx_EAQVa05ceXFyQitw/preview",
    "sourceKind": "official_venue"
   },
@@ -388,7 +390,8 @@
    "height": 200,
    "background": "#F00019",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/424smzdz",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hzDLCttINJWtxOjl8e-JaPE1_KwYGFCMjCV1oC1Y7eggOAzI7RV06BV09KQ5dX2E1RA45WF06eglb/preview",
    "sourceKind": "official_venue"
   },
@@ -766,7 +769,8 @@
    "height": 200,
    "background": "#FFFFFF",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/287desas",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hFlSa2uLEGUNuGAqBg5hmFFJdFy4ZNh8LFnoCIBxNQnpDKV8VAnZUJEwYEiRAKlgVWnhTJE0eF3EX/preview",
    "sourceKind": "official_venue"
   },
@@ -794,7 +798,8 @@
    "height": 200,
    "background": "#FFFFFF",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/aso1222j",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0h09M8xM8UbxZwQXGNIjcQQUwEYXsHb2leCHAndFxAZS8JcHhASyUiclxEZiUNcCxBGC4hIFBHM3YN/preview",
    "sourceKind": "official_venue"
   },
@@ -850,7 +855,8 @@
    "height": 200,
    "background": "#DD2027",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/713peczi",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0h9D8fqmJBZmsFH3p8D74ZPDlaaAZyMWAjfX4tWnJKbAt6fCJqai5-WXQePl8rLiQ0Oy4hBHQXP1J6/preview",
    "sourceKind": "official_venue"
   },
@@ -1074,7 +1080,8 @@
    "height": 200,
    "background": "#163381",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/xuu3618t",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hmIovEeTvMmZSDx4KmPJNMW5KPAslITQuKmx7AXMLZAYoOX1jbTwuV3QKOFQrNyFlbTp0AHZcPlcs/preview",
    "sourceKind": "official_venue"
   },
@@ -1312,7 +1319,8 @@
    "height": 200,
    "background": "#403C3D",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/gatewayatbangsue",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hmRs0_ngLMn1OSS4xHzdNKnIMPBA5ZzQ1Nih-H2JIOBgxfHQqcS94GWhKaB5gfHJ8Ii0oS2xJbx1i/preview",
    "sourceKind": "official_venue"
   },
@@ -1396,7 +1404,8 @@
    "height": 200,
    "background": "#FFFFFF",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/dcq8282h",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0h-MfR2UkJcmJbK2z5dfoNNWdufA8sBXQqI08_VH8vKAF1G2FgYBo9VCp5fAJ2TDNkb0w5VC14fgB_/preview",
    "sourceKind": "official_venue"
   },
@@ -1424,7 +1433,8 @@
    "height": 200,
    "background": "#3F3D42",
    "role": "venue_specific",
-   "sourcePage": "https://page.line.me/gatewayekamai",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hQNRnP9pWDmFvFxItBpFxNlNSAAwYOQgpF3hJUxlHV1JEcEpiVXdGAUxCB1kXI01kV3BAAUIfAFRE/preview",
    "sourceKind": "official_venue"
   },
@@ -1536,7 +1546,8 @@
    "height": 200,
    "background": "#000000",
    "role": "shared_chain_banner",
-   "sourcePage": "https://page.line.me/367innfi",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
    "assetURL": "https://profile.line-scdn.net/0hUzj9042ZClVXQBTOGjd1AmsFBDggbgwdLyESZCFEUjJydhoBaiZMYCZAVmBzeEUAPC5GMXAXVTZ_/preview",
    "sourceKind": "shared_or_other"
   },

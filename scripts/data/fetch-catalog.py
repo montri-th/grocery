@@ -2,11 +2,14 @@
 
 Writes raw JSON responses (unchanged bytes) under work/api/raw/ and a fetch log
 with URL, HTTP status, byte length and SHA-256 for every request.
+The address of the CityMETER service is not written here: give it in the environment (CITYMETER_SERVICE).
 """
 import hashlib, json, os, sys, time, concurrent.futures as cf
 import requests
 
-BASE = 'https://landometer.com/api/v2/citymeter-v3'
+BASE = os.environ.get('CITYMETER_SERVICE', '').rstrip('/')
+if not BASE.startswith('https://'):
+    sys.exit('set CITYMETER_SERVICE to the address of the CityMETER service (https://…), as the team keeps it')
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 S = requests.Session()

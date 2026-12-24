@@ -30,7 +30,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/d0fcfbbee0f46706",
@@ -44,7 +44,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/8ec7ba24622de178",
@@ -58,7 +58,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/6e611892c069d33e",
@@ -72,7 +72,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/133c8a85dabee8ef",
@@ -86,7 +86,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/5edab9aba3f0c90f",
@@ -100,7 +100,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/781138575/part/9c4c77fd29b358d5",
@@ -114,7 +114,7 @@
       "displayBaseM": 37.5,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157668553",
@@ -156,7 +156,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=81c459b3-d3b7-4fa6-b1b1-a938471aadec"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/1195022785/part/28a04dd8a557061a",
@@ -170,7 +170,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=81c459b3-d3b7-4fa6-b1b1-a938471aadec"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/1195022785/part/dd32927d4b43cd9f",
@@ -184,7 +184,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=81c459b3-d3b7-4fa6-b1b1-a938471aadec"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067",
@@ -212,7 +212,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/4424bcae64936868",
@@ -226,7 +226,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/0fe33f8ef05b4a91",
@@ -240,7 +240,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/bb4d422870ee8bbd",
@@ -254,7 +254,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/d9a01844ff521236",
@@ -268,7 +268,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/a966b5a958c8712e",
@@ -282,7 +282,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/9c899074047f0165",
@@ -296,7 +296,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/a11215c9078ae623",
@@ -310,7 +310,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/9798d1ed9a43be74",
@@ -324,7 +324,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/5f059f165264d0f9",
@@ -338,7 +338,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/98ccd7ca948e1a08",
@@ -352,7 +352,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/ab92b1c6bc967fee",
@@ -366,7 +366,7 @@
       "displayBaseM": 180,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/0ce57c7abf05b1d1",
@@ -380,7 +380,7 @@
       "displayBaseM": 180,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/b57fe0a88ee86cf4",
@@ -394,7 +394,7 @@
       "displayBaseM": 215,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/157482067/part/0fbffabf2633595e",
@@ -408,7 +408,7 @@
       "displayBaseM": 215,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=aba0d3c8-0510-4e13-9b03-9467577763ff"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/318785712",
@@ -478,7 +478,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/1423494591/part/4321948e2cb14f5a",
@@ -492,7 +492,7 @@
       "displayBaseM": 64,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/229875823",
@@ -520,7 +520,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=207b80fc-a6f8-459a-b25f-ffa565dd1005"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/229875823/part/2c7031712bea6c1e",
@@ -534,7 +534,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=207b80fc-a6f8-459a-b25f-ffa565dd1005"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/175552840",
@@ -716,7 +716,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/209a6282ae7facfb",
@@ -730,7 +730,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/51d005100a0c422b",
@@ -744,7 +744,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/e9763d56dff1bc03",
@@ -758,7 +758,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/4fa67ed46eb7db52",
@@ -772,7 +772,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/a44248d0061a787c",
@@ -786,7 +786,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/87515972289b9895",
@@ -800,7 +800,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/63040e33ab5974fe",
@@ -814,7 +814,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/fe8932fdfa545360",
@@ -828,7 +828,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/a5c36d2142928ece",
@@ -842,7 +842,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/bb2e2482225f9422",
@@ -856,7 +856,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/d51919636bea05e2",
@@ -870,7 +870,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/af9dd866e4da5e01",
@@ -884,7 +884,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/0f4aee928b7287c8",
@@ -898,7 +898,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/2a8e7b6ad4f76fc0",
@@ -912,7 +912,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/ce6b5781d7264c7a",
@@ -926,7 +926,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/2266121303544c7a",
@@ -940,7 +940,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/30135300/part/d88b77aed4d874e2",
@@ -954,7 +954,7 @@
       "displayBaseM": 0,
       "renderAs": "extrusion",
       "heightRole": "citymeter_part_height_source",
-      "sourceURL": "https://landometer.com/api/v2/citymeter-v3/building/parts?inTileType=SUBDISTRICT&inTileId=b552990f-6530-46bf-b966-d01dea3703b1"
+      "sourceURL": "CityMETER production building layer"
     },
     {
       "id": "osm:way/96359391",

@@ -3,11 +3,14 @@ and ML unit (municipality outside Bangkok, Locale inside Bangkok).
 
 Each response is stored gzip-compressed with its SHA-256 (of the uncompressed
 response bytes) in a log, so derived simplified layers can cite their source.
+The address of the CityMETER service is not written here: give it in the environment (CITYMETER_SERVICE).
 """
 import gzip, hashlib, json, os, sys, time, concurrent.futures as cf, threading
 import requests
 
-BASE = 'https://landometer.com/api/v2/citymeter-v3/grocery/info/geom'
+BASE = os.environ.get('CITYMETER_SERVICE', '').rstrip('/') + '/grocery/info/geom'
+if not BASE.startswith('https://'):
+    sys.exit('set CITYMETER_SERVICE to the address of the CityMETER service (https://…), as the team keeps it')
 RAW = sys.argv[1]
 OUT = os.path.join(RAW, 'geom')
 os.makedirs(OUT, exist_ok=True)

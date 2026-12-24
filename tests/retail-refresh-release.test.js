@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readJSON} from './helpers.js';
 import {buildModel, filterRows, brandCount} from '../js/model.js';
 import {buildStoreDetail} from '../js/profile-model.js';
-import {configureBrandLogos, getBrandLogo, getFormatLogo} from '../js/brand-logos.js?v=20261025-fp3';
+import {configureBrandLogos, getBrandLogo, getFormatLogo} from '../js/brand-logos.js?v=20261225-r2';
 
 const grocery = readJSON('data/grocery.json'), areas = readJSON('data/areas.json'), refresh = readJSON('data/retail-refresh.json');
 const expected = {

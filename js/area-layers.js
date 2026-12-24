@@ -176,6 +176,12 @@ export function installAreaLayers(map, {onSelect, linesBefore} = {}) {
 }
 
 /**
+ * The areas that get a label: those that hold a store under the filters on view (every filter and the search applied), and
+ * the selected area. An area at zero keeps its zero colour on the map and gets no label: a map of “0” badges says nothing.
+ */
+export const labelledAreas = areas => areas.filter(a => a.count > 0 || a.selected);
+
+/**
  * HTML labels for the compared areas: name + value badge (count or per-capita).
  * Collision-managed against each other and the map chrome; shown within a zoom window.
  */
@@ -218,14 +224,14 @@ export function installAreaLabels(map, container, {onSelect, reservedBottom = ()
   const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(layout); };
 
   /**
-   * areas: [{index, level, key, name, center:[lon,lat], valueLabel, aria, state, quiet, selected, rank (1 = first)}]
+   * areas: [{index, level, key, name, center:[lon,lat], count, valueLabel, aria, state, quiet, selected, rank (1 = first)}]
    * opts: {minZoom, maxZoom, detailZoom}
    */
   function update(areas, {minZoom = 0, maxZoom = Infinity, detailZoom: dz = Infinity} = {}) {
     window_ = {min: minZoom, max: maxZoom}; detailZoom = dz;
     host.replaceChildren();
     labels = [];
-    const ordered = [...areas].sort((a, b) => Number(b.selected) - Number(a.selected) || Number(!b.quiet) - Number(!a.quiet) || (a.rank ?? 1e9) - (b.rank ?? 1e9));
+    const ordered = labelledAreas(areas).sort((a, b) => Number(b.selected) - Number(a.selected) || Number(!b.quiet) - Number(!a.quiet) || (a.rank ?? 1e9) - (b.rank ?? 1e9));
     for (const a of ordered) {
       if (!a.center) continue;
       const button = document.createElement('button');

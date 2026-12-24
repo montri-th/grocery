@@ -2,12 +2,12 @@
  * Breadcrumb — ประเทศไทย › จังหวัด › อำเภอ/เขต, or ประเทศไทย › จังหวัด › อปท./ย่าน, then the venue the reader is in —
  * the CityMETER production hierarchy, through the shared shell (js/shell/breadcrumb.js, citymeter-shell 0.4.1).
  * A local administrative unit (อปท., production M) and a Bangkok locale (ย่าน, production L) divide the province
- * another way, so they follow the province directly (owner 2026-11-09 01:34: “ก”, demo-platform-review §5.3 rule 5);
+ * another way, so they follow the province directly (at the owner's request of 2026-11-09, demo-platform-review §5.3 rule 5);
  * the browser's back button still returns to the district the reader came from. Every administrative crumb carries
  * its production deep link `/v3/citymeter/{province}[/D/{district} | /M/{DOLA code} | /L/{locale uuid}]?d=grocery`;
  * a venue is the last crumb, with no production link; a store is the panel heading, never a crumb.
  */
-import {unitName, districtNoun} from './model.js?v=20261025-fp3';
+import {unitName, districtNoun} from './model.js?v=20261225-r2';
 import {buildBreadcrumb as shellBreadcrumb, renderBreadcrumb, breadcrumbText} from './shell/breadcrumb.js';
 
 /** Production dataset code (`?d=`). */

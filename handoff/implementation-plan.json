@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "implementation-plan",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.8",
+  "productVersion": "0.5.9",
   "updatedOn": "2026-10-22",
   "brief": "product-brief.json",
   "statement": "product-statement.json",
@@ -40,7 +40,7 @@
         "role": "map rendering; loaded after the core data with timeout and retry"
       },
       "productionLinks": {
-        "url": "https://landometer.com/v3/citymeter?d=grocery and /api/v2/citymeter-v3/grocery/overlayMvt (store source tile)",
+        "url": "https://landometer.com/v3/citymeter?d=grocery",
         "role": "outgoing links only; the demo never calls the API at runtime"
       }
     },
@@ -828,7 +828,7 @@
     {
       "id": "AC24",
       "scenario": "Store detail",
-      "expected": "Address/subdistrict/uuid/tile load on open; failure says โหลดที่อยู่ไม่สำเร็จ; source + date + coordinate limit; links to the locator, source, source tile and CityMETER",
+      "expected": "Address/subdistrict/uuid load on open; failure says โหลดที่อยู่ไม่สำเร็จ; source + date + coordinate limit; links to the locator, source and CityMETER",
       "verificationType": "browser"
     },
     {

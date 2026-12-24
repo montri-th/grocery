@@ -13,11 +13,15 @@ Every file is verified against the sheet sha256 before use. Outputs:
 Same contract as CityMETER Luxury Brands: deterministic viewport trim of transparent or solid-neutral outer
 whitespace only (with a safety margin); UI backing = LDS surface-soft stone #E5E9E6 for transparent marks,
 dark #182327 for light marks, the file's own white #FFFFFF for opaque white sources. No recolouring, inversion,
-ink cropping or tracing. Collecting the files is not a trademark licence.
+ink cropping or tracing. Collecting the files is not a trademark licence. A source page whose own address carries a
+contact detail is named by its site (scripts/publication_filter.py).
 """
 import base64, csv, hashlib, json, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STONE, DARK, WHITE = '#E5E9E6', '#182327', '#FFFFFF'
@@ -111,11 +115,11 @@ def main(sheet, files):
             'identityRole': 'Identify each grocery brand in CityMETER Grocery store pins, lists and details',
             'transformation': transformation,
             'rights': 'Brand marks remain the property of their owners. Identification in this owner-requested public demo does not imply endorsement or a trademark license.'}
-    (ROOT / 'data' / 'brand-logos.json').write_text(json.dumps({'meta': meta, 'brands': brands}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ROOT / 'assets' / 'brand-logos-manifest.json').write_text(json.dumps({'version': meta['version'], 'createdOn': '2026-10-22', 'count': len(brands),
+    (ROOT / 'data' / 'brand-logos.json').write_text(json.dumps(clean({'meta': meta, 'brands': brands}, 'data/brand-logos.json'), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ROOT / 'assets' / 'brand-logos-manifest.json').write_text(json.dumps(clean({'version': meta['version'], 'createdOn': '2026-10-22', 'count': len(brands),
         'publicationBasis': {'kind': 'user_requested_brand_identity_display', 'scope': 'Identify brands in the owner-requested public CityMETER Grocery demo: store pins, lists and details.',
                              'rightsStatement': 'Brand marks remain owned by their respective owners. This request and manifest do not grant additional trademark rights, imply endorsement or establish a new image license.'},
-        'transformation': transformation, 'sprite': {'path': 'assets/brand-logos.svg', 'sha256': sprite_sha}, 'files': manifest, 'issues': issues}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        'transformation': transformation, 'sprite': {'path': 'assets/brand-logos.svg', 'sha256': sprite_sha}, 'files': manifest, 'issues': issues}, 'assets/brand-logos-manifest.json'), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'brands {len(brands)} / {len(rows)} · issues {issues} · sprite {len(sprite)} bytes {sprite_sha[:12]}')
     for b in brands: print(f"  {b['id']:16} {b['background']} crop {b['viewportCrop']} {b['sourceKind']}")
 

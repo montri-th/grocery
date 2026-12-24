@@ -1,0 +1,17 @@
+{
+  "about": "What scripts/publication_filter.py reads in this repository, and what it leaves out besides contact data and service addresses.",
+  "files": ["data/**/*.json", "data/**/*.geojson", "assets/*-manifest.json", "tests/fixtures/*.json"],
+  "columns": [
+    {"file": "data/detail/*.json", "drop": ["tile", "tileArea"], "why": "the address of the source tile and the area id inside it; nothing on the page reads them"},
+    {"file": "data/areas.json", "at": "provinces", "drop": ["id"], "why": "a province's id inside CityMETER; the page and its links use the province code"}
+  ],
+  "stamps": [
+    {"file": "data/building-sources.json", "at": "sources.venueReferences.publicSubsetSHA256", "of": "data/venue-reference-buildings.json"}
+  ],
+  "manifests": [
+    {"file": "data/build-receipt.json", "each": "outputs.core.*", "name": ""},
+    {"file": "data/spatial-joins.json", "each": "provinces.*", "name": "url"},
+    {"file": "data/build-receipt.json", "each": "joinRefresh.outputs.*", "name": ""},
+    {"file": "data/build-receipt.json", "each": "retailRefresh.outputs.*", "name": ""}
+  ]
+}

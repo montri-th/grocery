@@ -1,3 +1,16 @@
+# Verification record — Grocery 0.5.9 (2026-12-25)
+
+No label at zero on the map; contact data, service addresses and unread area ids out of the published files; quotations out of the documents. No store, coordinate, building, join or count changes.
+
+- **Labels:** filter แบรนด์ Villa Market, whole country: 6 labels (the six provinces that hold a store); 0.5.8 drew 77, of which 71 read “0”. The zero provinces keep their colour, the legend its zero swatch, the lists their lines (`tests/map-labels.test.js`).
+- **Last step of the data build:** `python3 -I scripts/publication_filter.py` on the files of 0.5.8: 1 brand mark and 11 venue marks whose source is a LINE page name the site; 17,471 service addresses in the building, join and receipt files are named in words; the source tile and the area id in it left 27,607 detail records, and the province ids of CityMETER left `data/areas.json`. A second run changes nothing (`--check`).
+- **Protected baselines** (`tests/fixtures/`): before a new value was written, the old value was checked against the old file and the new file against the old one passed through the filter (245 files). New values: the stores of 7 provinces, one brand record, the area registry, the 76 venue-reference features. Geometry hashes are unchanged.
+- `npm test` — **279/279 passed** (Node 22). `tests/publication-contact.test.js` and `tests/map-labels.test.js` fail on the files of 0.5.8.
+- Family checker (hub `scripts/check-new-demo.mjs`): the same two checks as before this release stay open (English; the 250-file budget is for new demos).
+- Browser (local, Chromium, pinned MapLibre 5.6.2, no basemap tiles in this environment): the labels at 1440 px and 393 px, a store card without the link to a service tile: no page error, no sideways scroll.
+- Not run: the fetch scripts and `scripts/build-data.py` (they need the research export and the address of the CityMETER service); they compile, and the builder writes through the filter.
+- Not checked: the live page (this release is not published yet), Safari and Firefox, real map tiles.
+
 # Verification record — Grocery 0.2, join update and 0.1 baseline (2026-10-22)
 
 Dataset snapshot: 2026-10-22 (what CityMETER production shows). Levels are reported separately: data reconciliation, unit tests, machine contracts, LDS checks, rendered harness, live browser checks and live byte attestation. None of them is a blanket LDS, accessibility or market-completeness certificate.
@@ -62,7 +75,7 @@ Commits: `46b4bb5` venue level + two-point view · `f5db660` colour scales on al
 | Live browser | Chrome on macOS, real tiles: venue level on `46b4bb5` and again on `cd9f074`; colour scales on `cd9f074` — below |
 | Live bytes | `npm run verify:live` on `cd9f074`: **457 ok, 0 failed** (`evidence/live-attestation-cd9f074.json`); the final commit is attested again in `RELEASE_RECEIPT.json` |
 
-### Colour scales on all 41 LDS samples (owner rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”)
+### Colour scales on all 41 LDS samples (at the owner's request)
 
 - **Unit** (`tests/scales.test.js`, 8 tests): both LUTs equal the LDS 0.9.7 fixture sample by sample; `rank-41` on the real 77 provinces — lowest shown value sample 0, highest 40, ascending values never take a lighter sample, closed intervals never overlap, every province sits in the sample its colour says, count uses all 41 samples and per-capita 31 (ties at one decimal), at most 7 provinces share a sample, order-independent; ties share their mean position (1,1,1,3,5,9 → 0/20/30/40); one distinct value → 40; zero = sample 0 + zero outline, unknown = no data; ink on all 41 samples is the better foundation ink and exactly count 27–29 / density.capita 31–35 take a backplate; the legend emits 41 swatches in LUT order with exact HEX, no gradient, marks only the samples in use and ticks 39 · 230 · 5,310 at country level; the machine brief declares the same `rank-41` / 41 / scale versions as the code.
 - **Harness** (state per screenshot: `ramp`, `compare`, `chartRamp`): every view with a choropleth shows 41 swatches and every area fill is an exact LUT sample (`allFillsExact`). Country count 41 samples in use (ticks 39 · 230 · 5,310); country per-capita 31 (1.0 · 2.9 · 11.3); Bangkok districts 39 (20 · 95 · 211); ชลบุรี districts 11 (1 · 70 · 592); store-type matrix of ชลบุรี 18 samples with 2 numbers on a backplate, brand matrix 24 / 4, Bangkok store types (dark) 17 / 4. 390×844 light and dark: legend title + switch on the first row, the ramp on the second, no overlap with the compact Aha card, no horizontal overflow.
