@@ -509,7 +509,6 @@
           "sourceURL": "CityMETER production building layer",
           "sourceSnapshotSHA256": "b04f089d790eeea244d082437873ed98763456a122bb082ac50d9ae6a5251153",
           "sourceRetrievedAtUTC": "2026-10-22T13:06:26.935821+00:00",
-          "sourceAreaId": "14647959-5caa-475b-a165-213e6a4f87fc",
           "tile": "14/12772/7564",
           "sourceExtent": 4096,
           "rawTileRings": [

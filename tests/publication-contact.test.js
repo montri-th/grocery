@@ -41,7 +41,8 @@ const PHONE_IN_TEXT = new RegExp([...FORMS, '(?<![0-9A-Za-z./_-])0[689]\\d{8}(?!
   '(?:โทร(?:ศัพท์)?|เบอร์(?:โทร)?|สายด่วน|[Tt][Ee][Ll](?:ephone)?|[Pp]hone|PHONE|[Mm]obile|MOBILE|[Hh]otline)\\s*[.:]*\\s*\\(?(?:\\+?66|0)[\\d\\s().-]{6,14}\\d(?!\\d)'].join('|'));
 const PHONE_AT_END = new RegExp(`${EDGE}(?:0[2-9]\\d{7,8}|66[2-9]\\d{7,8})(?=/?$|\\.[A-Za-z]{2,5}$)`);
 const PHONE_FIELD = /(?:^|[?&#;])(?:tel|telephone|phone|mobile|msisdn|call|whatsapp|wa)[A-Za-z_]*=\+?[\d\s().-]{6,}/i;
-const EMAIL = /[\w.+-]+@(?![1-4](?:\.\d)?x[._-])(?:[\w-]+\.)+[A-Za-z]{2,}/;   // logo@2x.png is a size and package@5.6.2 a version
+// logo@2x.png and logo@60.png are sizes of a picture and package@5.6.2 is a version
+const EMAIL = /[\w.+-]+@(?!\d(?:\.\d+)?x[._-]|\d+(?:\.\d+)?\.(?:png|jpe?g|webp|gif|svg|avif)\b)(?:[\w-]+\.)+[A-Za-z]{2,}/;
 const LINE_HOST = /(^|\.)(line\.me|lin\.ee|line\.naver\.jp)$/, LINE_IN_TEXT = /(?:line\.me|lin\.ee)\//i;
 const LINE_NAME = /(?:(?<![A-Za-z])line(?:\s*(?:id|oa|official))?|ไลน์)\s*[:：]?\s*@[A-Za-z0-9._-]{3,}/i;
 const HANDLE = /\/@(?!-?\d+\.\d+,)[^/?#]+/;
@@ -188,6 +189,6 @@ test('the patterns catch the Thai telephone forms, encoded ones too, and pass id
   assert.equal(contactIn(`https://page.line${'.me'}/abc`), 'line_id');
   assert.equal(contactIn(`https://example.org/share?u=https%3A%2F%2Flin${'.ee'}%2Fabc`), 'line_id');
   assert.equal(contactIn(`https://example.org/${at}someone/video/1`), 'account_handle');
-  for (const ok of [`https://example.org/newsdetail/00${d(8, '5')}`, `https://maps.example.org/place/x/${at}13.7563,100.5018,17z`, `https://example.org/img/logo${at}2x.png`, `https://example.org/npm/map-library${at}5.6.2/dist/map.js`, 'https://example.org/branch/12']) assert.equal(contactIn(ok), '', ok);
+  for (const ok of [`https://example.org/newsdetail/00${d(8, '5')}`, `https://maps.example.org/place/x/${at}13.7563,100.5018,17z`, `https://example.org/img/logo${at}2x.png`, `https://example.org/img/logo${at}1.25x.png`, `https://example.org/img/logo${at}60.png`, `https://example.org/npm/map-library${at}5.6.2/dist/map.js`, 'https://example.org/branch/12']) assert.equal(contactIn(ok), '', ok);
   for (const ok of ['2026-12-14T07:24:57.012345678+00:00', '0001-4000-8000-0000', 'SC-000256', '13.86080, 100.70917', 'ห้อง 012345678 ชั้น 2', '806ea784cfe90ba335bed1f6bff202776bfa69e167f7c7bd265c4054cd798693', '65,627,487 คน']) assert.equal(contactText(ok), '', ok);
 });

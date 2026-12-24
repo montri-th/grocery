@@ -5,19 +5,19 @@
   "provinces": {
     "10": {
       "sourceStores": 5310,
-      "storesCanonicalSHA256": "e72354a74d3acb1f31ea2d876e89de1587efeb0ee8ec3f469e6a8ad0e1cbbc7e"
+      "storesCanonicalSHA256": "4add8a4c54542eb2c29414da2042316d292ddcecb4579e0f04cb5d692bcad172"
     },
     "11": {
       "sourceStores": 1157,
-      "storesCanonicalSHA256": "a269bae11842fb4abc9d248b833785409602a7fecb231c02b0d5753ab866b7b1"
+      "storesCanonicalSHA256": "627c0918972a9519593274407f161bad84084334830d783bcb7e4be2d6aeb837"
     },
     "12": {
       "sourceStores": 1077,
-      "storesCanonicalSHA256": "ee971222c7bd19a5d88ee558e40a701a3f3db1377b5a2eecfe39a7fd10cc6d71"
+      "storesCanonicalSHA256": "3233953051e46765c46da51ca99c65a89d1841f80365cb1f1b26fef07d6b0333"
     },
     "13": {
       "sourceStores": 987,
-      "storesCanonicalSHA256": "45041f701c45790f4a184c6458c8c01f3318c418fb680cd52facfe0b8e946f85"
+      "storesCanonicalSHA256": "e26b8dca5e648caaa23c22ac76ec218bd99e731436f4c5c232bc4e7bd2fa2db8"
     },
     "14": {
       "sourceStores": 445,
@@ -61,7 +61,7 @@
     },
     "24": {
       "sourceStores": 322,
-      "storesCanonicalSHA256": "b8fe8d3216c0b791f382e64716e6aebe4fe6eeb736ff854fc612c271c39f105d"
+      "storesCanonicalSHA256": "862627781fe9aa8e2ff7512f40a23696a8ae9df171e2f85ab748791b885ac3dd"
     },
     "25": {
       "sourceStores": 227,
@@ -237,11 +237,11 @@
     },
     "73": {
       "sourceStores": 554,
-      "storesCanonicalSHA256": "fb0c864c98350685f58432dbebe4401ca596a35ab1c3d97b9b70fecab98ba3e9"
+      "storesCanonicalSHA256": "048a3c5ce611862562cf7c1e4abb077c9cfffbbfa18d7ce8f3e50505f5ec094a"
     },
     "74": {
       "sourceStores": 475,
-      "storesCanonicalSHA256": "7b87c18e7cad7f0a636b7c212b4df7b62548063a4ef561bc9dd317bc14bf91c2"
+      "storesCanonicalSHA256": "a7b925804a5a2e7967a969847bfd0eb5d3f05540818f46acdbe8f3e29ad3d1c5"
     },
     "75": {
       "sourceStores": 84,
@@ -314,7 +314,7 @@
   },
   "publicationRevision": {
     "on": "2026-12-25",
-    "why": "links named in words and source pages with contact details named by their site (scripts/publication_filter.py); nothing else in the records changed",
+    "why": "links named in words, source pages with contact details named by their site, and the id CityMETER gives the source subdistrict left out (scripts/publication_filter.py); nothing else in the records changed",
     "provinces": [
       "10",
       "11",

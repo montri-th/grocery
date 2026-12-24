@@ -144,7 +144,7 @@
   ],
   "publicationRevision": {
     "on": "2026-12-25",
-    "why": "links named in words and source pages with contact details named by their site (scripts/publication_filter.py); nothing else in the records changed",
+    "why": "links named in words, source pages with contact details named by their site, and the id CityMETER gives the source subdistrict left out (scripts/publication_filter.py); nothing else in the records changed",
     "brands": [
       "MAXVALU"
     ]

@@ -405,16 +405,16 @@
     "sha256": "7d41c98f0a6872f6da2ab6aee048c0997bd06239f1d68f2a1e7aa75e15b54932"
    },
    "data/venue-reference-buildings.json": {
-    "bytes": 123254,
-    "sha256": "1c25946075cc6b7b5ef15432643b4080d0135b4b25d6c88d2997ba1a00c26b04"
+    "bytes": 123200,
+    "sha256": "4f1b5ea60217d666d4965c8bb6c5ec497990acdde220822d08b38ba7a791b3a6"
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "c800c4078dd3c26adc749ba530cd9cdb68b0686d76d253dbfb77ef558d2e0fe9"
+    "sha256": "eeaf7cc0cfc3974ece9b72dacae3525700f852a85365ce2713c534af45d36b0a"
    },
    "data/building-sources.json": {
     "bytes": 109144,
-    "sha256": "8530a7e8d4f4bf9fc9e9adf4824a285b02e7f98c23e1db0f788e2d4b877c12a6"
+    "sha256": "c5ceb10d83d29ebc3766901dcdd8a01eb61139ada270d5c66fa58dd70a0ee08e"
    },
    "data/licenses/CDLA-Permissive-2.0.txt": {
     "bytes": 2354,
@@ -607,16 +607,16 @@
     "sha256": "845a56df06cfac3f06abf1fad3db3825209179b1da3dd9c1c562f8e1140b57e5"
    },
    "data/retail-refresh-spatial.json": {
-    "bytes": 22532,
-    "sha256": "073058a19d4f7190e2f89180b726b694ec79ad69ef03b348f42e04c92cc9c11f"
+    "bytes": 22466,
+    "sha256": "5d680923ce86a155318c4b9fc6f9ec07b25f2958abcccf787fdd4f43d43dbfc3"
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "c800c4078dd3c26adc749ba530cd9cdb68b0686d76d253dbfb77ef558d2e0fe9"
+    "sha256": "eeaf7cc0cfc3974ece9b72dacae3525700f852a85365ce2713c534af45d36b0a"
    },
    "data/building-sources.json": {
     "bytes": 109144,
-    "sha256": "8530a7e8d4f4bf9fc9e9adf4824a285b02e7f98c23e1db0f788e2d4b877c12a6"
+    "sha256": "c5ceb10d83d29ebc3766901dcdd8a01eb61139ada270d5c66fa58dd70a0ee08e"
    },
    "data/brand-logos.json": {
     "bytes": 14768,
@@ -635,16 +635,16 @@
     "sha256": "761fd30ff9a173e548ff3c86f5caffb201672e49bc9717546910eb3cb957bda8"
    },
    "data/venue-reference-buildings.json": {
-    "bytes": 123254,
-    "sha256": "1c25946075cc6b7b5ef15432643b4080d0135b4b25d6c88d2997ba1a00c26b04"
+    "bytes": 123200,
+    "sha256": "4f1b5ea60217d666d4965c8bb6c5ec497990acdde220822d08b38ba7a791b3a6"
    },
    "data/parc-coordinate-correction.json": {
     "bytes": 6903,
     "sha256": "99b148096a86a2c514131ece0503afea98860a2b899d3cd376d1cf247a9db7a9"
    },
    "data/spatial/10.json": {
-    "bytes": 8421048,
-    "sha256": "cdcda5462f9f21dce331114bfb2f11b3d500ba36c89bf0f82e0f244165bb8108"
+    "bytes": 8190036,
+    "sha256": "556f35813b22c206561e7687a3969a327d23cdc720988f2f8eea74703f7ec9ff"
    }
   },
   "verification": {

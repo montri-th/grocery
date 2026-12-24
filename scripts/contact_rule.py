@@ -4,8 +4,8 @@ A link is published only when its own text carries no contact detail. The text i
 it: percent-decoded (up to three rounds), Thai digits as ASCII digits, zero-width characters removed. A link that
 carries a telephone number, an e-mail address, a LINE account or page, or an account handle is withheld: what is
 published is the name of the site (the link's host) and the reason, never the link. A telephone number or an e-mail
-address written into a name or a label is cut from it. The `@2x` of a picture file (logo@2x.png) is a size and
-the `@5.6.2` of a package its version, not an address.
+address written into a name or a label is cut from it. The `@2x` or `@60` of a picture file
+(logo@2x.png) is a size and the `@5.6.2` of a package its version, not an address.
 """
 import re
 from urllib.parse import unquote
@@ -36,7 +36,8 @@ def public_url(v):
 
 
 PHONE = re.compile(r'(?<!\d)(?:\+66|0)\d{1,2}[\s\-.]?\d{3}[\s\-.]?\d{3,4}(?!\d)')
-EMAIL = re.compile(r'[\w.+-]+@(?![1-4](?:\.\d)?x[._-])(?:[\w-]+\.)+[A-Za-z]{2,}')
+PICTURE_SIZE = r'(?!\d(?:\.\d+)?x[._-]|\d+(?:\.\d+)?\.(?:png|jpe?g|webp|gif|svg|avif)\b)'
+EMAIL = re.compile(rf'[\w.+-]+@{PICTURE_SIZE}(?:[\w-]+\.)+[A-Za-z]{{2,}}')
 # A link is published only when its own text carries no contact detail (the demo family's publication rule). The text
 # is read the way the address bar shows it: percent-decoded (up to three rounds), Thai digits as ASCII digits,
 # zero-width characters removed. A link that carries one is withheld: the row names the site (the link's host) without
