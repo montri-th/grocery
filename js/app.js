@@ -64,7 +64,8 @@ import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from '
 import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20261025-fp3';
 import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20261025-fp3';
 import {installVenueXray} from './venue-xray.js?v=20261025-fp3';
-import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget} from './venue-level.js?v=20261025-fp3';
+import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20261025-fp3';
+import {installSiteCampus} from './shell/venue-campus.js';
 
 const $ = id => document.getElementById(id);
 const FIELDS = ['search', 'brand', 'type', 'format'];
@@ -230,6 +231,7 @@ function applyTheme() {
     state.massing?.dispose(); state.massing = null;
     state.joinedBuildings?.dispose(); state.joinedBuildings = null;
     state.xray?.dispose(); state.xray = null;
+    state.campus?.dispose(); state.campus = null;
     state.mapTheme = next;
     state.map.setStyle(buildMapStyle(next), {diff: false});
   }
@@ -919,12 +921,17 @@ function updateSpatialLayers() {
   state.labels?.update(state.showAreas ? labelModel() : [], {minZoom: 0, maxZoom: LABEL_MAX_ZOOM[childLevel] ?? 16, detailZoom: FILL_MAX_ZOOM[childLevel] ?? 14.5});
   updatePins();
   // Buildings drawn as data: the venues in focus at an area level, the selection's own buildings at venue/store level.
-  const joined = displayedBuildings();
+  const own = displayedBuildings(), published = own.features.filter(f => f.properties?.evidence === EVIDENCE.reference);
+  // In a mall with a checked site the whole site is drawn: beside the mall's published footprint, instead of the one point building.
+  state.campus?.update({places: campusPlaces(own), hosts: published.flatMap(outerRings)});
+  const site = state.campus?.rings() || [];
+  const joined = site.length ? {...own, features: published} : own;
   const kinds = buildingKinds(joined);
-  $('legend-venue-building').hidden = !kinds.venue;
+  $('legend-venue-building').hidden = !(kinds.venue || site.length);
   $('legend-joined').hidden = !kinds.point;
   state.joinedBuildings?.update(joined, {view3d: state.view3d});
-  const hosts = joined.features.flatMap(outerRings);
+  const drawn = joined.features.flatMap(outerRings), hosts = site.length ? drawn.concat(site) : drawn;
+  const boxes = site.length ? drawn.concat([site.flat()]) : drawn; // one box round the whole site
   // Context follows a compact local unit and/or the drawn buildings; at most nine z14 tiles.
   const g = province() ? provinceGeoNow(province().code) : null;
   const unit = state.sel.unit >= 0 ? m.units[state.sel.unit] : null;
@@ -933,19 +940,36 @@ function updateSpatialLayers() {
   const detail = state.panel.mode === 'store' || state.panel.mode === 'venue';
   // A detail host must be inside the bounded context tiles so its twin can be hidden: building tiles come first.
   const compactUnit = (!detail || !hosts.length) && uf && ub && ub[2] - ub[0] < 0.08 && ub[3] - ub[1] < 0.08;
-  const hostBoxes = hosts.map(ring => {
+  const hostBoxes = boxes.map(ring => {
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]), d = 0.0012;
     const w = Math.min(...xs) - d, e = Math.max(...xs) + d, s = Math.min(...ys) - d, n = Math.max(...ys) + d;
     return [[w, s], [e, s], [e, n], [w, n], [w, s]];
   });
   const unitRings = compactUnit ? outerRings(uf) : [];
   const regions = hostBoxes.length ? hostBoxes.concat(unitRings) : unitRings;
-  const anchors = compactUnit ? [uf.properties.c] : hosts.length ? hosts.map(ring => {
+  const anchors = compactUnit ? [uf.properties.c] : hosts.length ? boxes.map(ring => {
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
     return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
   }) : spatialSelectionRows().filter(hasPoint).map(r => [r.lon, r.lat]);
   state.massing?.update({regions, hosts, anchors, enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   updateVenueScene(joined);
+}
+
+/** The open store, or the stores of the open venue, each with the buildings it is joined to: js/shell/venue-campus.js finds the mall site there. */
+function campusPlaces(joined) {
+  const {mode, id} = state.panel, v = currentVenue();
+  const rows = mode === 'venue' ? state.filtered.filter(r => r.v === v?.index) : mode === 'store' ? [rowByKey(id)] : [];
+  return rows.filter(r => r && hasPoint(r)).slice(0, 60).map(r => ({id: r.key, label: '', lon: r.lon, lat: r.lat, province: M().provinces[r.p]?.abbr || '', rowIds: [r.key],
+    rings: joined.features.filter(f => (f.properties?.storeKeys || []).includes(r.key)).flatMap(outerRings)}));
+}
+/** The mall's site arrived after the camera did: frame it once it is whole, never after the reader has moved the map. */
+function onCampus() {
+  updateSpatialLayers();
+  clearTimeout(onCampus.timer);
+  const id = `${state.panel.mode}|${state.panel.id}`;
+  onCampus.timer = setTimeout(() => {
+    if (state.map && venueLevel() && !state.moved && id === `${state.panel.mode}|${state.panel.id}` && !(state.framed?.id === id && state.framed.n >= 4)) frameVenue();
+  }, 450);
 }
 
 function installSpatialLayers() {
@@ -962,6 +986,9 @@ function installSpatialLayers() {
     tileUrl: t => (state.tileTemplate ? state.tileTemplate.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y) : ''),
     onResult: result => { $('map-status').dataset.massing = `${result.features || 0}`; },
   });
+  // The whole campus of the mall the open store stands in: every building of its checked site (js/shell/venue-campus.js).
+  state.campus = installSiteCampus(map, {fetchJSON, beforeId: MASSING_BEFORE, colors: () => ({fill: getComputedStyle(document.documentElement).getPropertyValue('--map-active-layer').trim()}),
+    onChange: () => onCampus(), onError: e => console.warn('Venue sites unavailable', e?.message || e)});
   // The venue solid is clickable wherever it is drawn; installed before the areas so it wins over the area under it.
   try {
     state.xray = installVenueXray(map, {beforeId: MASSING_BEFORE, onSelect: () => { const v = currentVenue(); if (v && state.panel.mode !== 'venue') selectVenue(v.index); }});
@@ -1040,6 +1067,7 @@ function initMap() {
     state.map.on('zoomend', () => { if (state.map.getZoom() < LOGO_MIN_ZOOM) $('map-status').textContent = `${num(state.rows.length)} สาขาในโฟกัส · ${num(state.filtered.length)} สาขาตามตัวกรอง`; });
     state.map.on('style.load', installSpatialLayers);
     state.map.on('dragstart', cancelPendingSelectionFit);
+    state.map.on('movestart', e => { if (e.originalEvent) state.moved = true; });
     state.map.on('error', e => console.warn('Map resource', e.error?.message || e));
     // A lost WebGL context (a phone under memory pressure): say so and reload once, lean (js/shell/maplibre-guard.js).
     reloadOnContextLoss(state.map);
@@ -1047,8 +1075,8 @@ function initMap() {
     fetch(TILEJSON_URL).then(r => r.json()).then(j => { state.tileTemplate = j.tiles?.[0] || ''; if (state.loaded) updateSpatialLayers(); }).catch(e => { partial('basemap'); console.warn('TileJSON', e); });
   } catch (e) {
     state.loaded = false; state.initialCameraDone = false;
-    for (const cleanup of [() => state.pins?.dispose(), () => state.labels?.dispose(), () => state.stores?.dispose(), () => state.xray?.dispose(), () => state.joinedBuildings?.dispose(), () => state.areas?.dispose(), () => state.massing?.dispose(), () => state.map?.remove()]) { try { cleanup(); } catch (err) { console.warn('Map cleanup', err); } }
-    state.map = null; state.pins = null; state.labels = null; state.stores = null; state.areas = null; state.massing = null; state.joinedBuildings = null; state.xray = null;
+    for (const cleanup of [() => state.pins?.dispose(), () => state.labels?.dispose(), () => state.stores?.dispose(), () => state.campus?.dispose(), () => state.xray?.dispose(), () => state.joinedBuildings?.dispose(), () => state.areas?.dispose(), () => state.massing?.dispose(), () => state.map?.remove()]) { try { cleanup(); } catch (err) { console.warn('Map cleanup', err); } }
+    state.map = null; state.pins = null; state.labels = null; state.stores = null; state.areas = null; state.massing = null; state.joinedBuildings = null; state.xray = null; state.campus = null;
     throw e;
   }
 }
@@ -1125,7 +1153,8 @@ function currentVenueHosts(joined) {
 
 /** Venue-level scene (Luxury Brands 0.5): quiet, see-through surroundings in the eye view; the venue solid drawn by the x-ray. */
 function updateVenueScene(joined) {
-  state.venueHosts = venueLevel() ? currentVenueHosts(joined) : [];
+  const site = (state.campus?.features() || []).map(f => ({...f, properties: {...f.properties, height: f.properties.display_height_m, base: f.properties.display_base_m}}));
+  state.venueHosts = [...(venueLevel() ? currentVenueHosts(joined) : []), ...site];
   state.massing?.setScene(cameraPreset() === 'eye' ? 'eye' : 'default', venueTargets(state.venueHosts));
   if (!state.xray) return;
   const css = getComputedStyle(document.documentElement);
@@ -1144,7 +1173,9 @@ function updateVenueScene(joined) {
 function frameVenue({instant = false} = {}) {
   const map = state.map;
   if (!map || !state.loaded) return;
-  const venue = currentVenue();
+  const venue = currentVenue(), id = `${state.panel.mode}|${state.panel.id}`;
+  state.framed = {id, n: state.framed?.id === id ? state.framed.n + 1 : 1};
+  if (state.framed.n === 1) state.moved = false;
   const rows = (state.panel.mode === 'venue' ? state.filtered.filter(r => r.v === venue?.index) : [rowByKey(state.panel.id)]).filter(r => r && hasPoint(r));
   const points = rows.map(r => [r.lon, r.lat]);
   const targets = venueTargets(state.venueHosts?.length ? state.venueHosts : currentVenueHosts(displayedBuildings()));
