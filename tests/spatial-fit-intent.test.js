@@ -54,7 +54,7 @@ function harness({loaded = true} = {}) {
     renderPanel() {}, updateSpatialLayers() {}, basemapPalette: () => ({}), theme: () => 'light',
     installStoresLayer: () => ({}), installSpatialBuildings: () => ({}), installAreaLayers: () => ({}), installMassing: () => ({}),
     STORE_LAYERS: {context: 'context'}, MASSING_BEFORE: 'water-name', selectAreaByLevel() {},
-    BUILDING_LAYERS: {fill: 'joined-buildings-plan'}, installVenueXray: () => ({}),
+    BUILDING_LAYERS: {fill: 'joined-buildings-plan'}, installVenueXray: () => ({}), installSiteCampus: () => ({}), fetchJSON: () => Promise.reject(new Error('not read here')),
   });
   const source = [
     between('export function createDeferredSelectionFit(', '/* ---------- small helpers ---------- */').replace('export ', ''),

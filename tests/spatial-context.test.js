@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {realModel, readJSON} from './helpers.js';
 import {outerRings, tilesForRegions, MAX_TILES} from '../js/massing.js';
 import {LABEL_MAX_ZOOM, FILL_MAX_ZOOM} from '../js/area-layers.js';
-import {buildingKinds} from '../js/venue-level.js';
+import {buildingKinds, EVIDENCE} from '../js/venue-level.js';
 
 const model = realModel();
 const venue = model.venues.find(v => v.id === 'GV-9e1d3c678f9b9ae0');
@@ -35,7 +35,7 @@ function contextFor(mode, selectedCollection = collection, areaCollection = none
     $: () => ({}), areaLayerModel: () => ({}), labelModel: () => [], updatePins() {},
     province: () => model.provinces[row.p], provinceGeoNow: () => ({units: new Map([[unit.properties.k, unit]])}),
     spatialSelectionRows: () => detail ? [row] : [], hasPoint: () => true, console,
-    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, updateVenueScene() {}});
+    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, EVIDENCE, updateVenueScene() {}});
   vm.runInContext(productionUpdate + '\nupdateSpatialLayers();', context, {filename: 'production-spatial-context.js'});
   return input;
 }
