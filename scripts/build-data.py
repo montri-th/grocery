@@ -322,7 +322,7 @@ def main():
     meta = {
         'dataset': 'CityMETER Grocery Thailand', 'asOf': AS_OF, 'apiTotal': country['totalCount'], 'pointRows': len(rows),
         'aggregateOnly': [d for d in checks['districts']['differ']],
-        'population': {'total': country['population'], 'source': 'ประชากรตามทะเบียนราษฎร กรมการปกครอง พ.ค. 2569 (ค่าที่ CityMETER ใช้)'},
+        'population': {'total': country['population'], 'source': 'ประชากรตามทะเบียนราษฎร กรมการปกครอง พ.ย. 2569 (บริการประชากรของ CityMETER)'},
         'coordinates': 'ถอดจาก vector tile สาธารณะ z10 (extent 4096) — ตารางประมาณ 9.55 ม. ไม่ใช่พิกัดสำรวจหน้าร้าน',
         'status': 'not_revalidated', 'production': 'https://landometer.com/v3/citymeter?d=grocery',
         'estimates': {t: {'saleAreaSqm': None, 'visitsPerDay': None} for t, *_ in TYPES},

@@ -3,7 +3,7 @@
  * with the shared module's pieces, and the overview that shows it.
  *   file     the address of a selection (country, province, district; none for a local unit) and its URL · a file that
  *            is not the contract or names another measure is refused
- *   numbers  the file's May 2026 is this demo's own ประชากร, for the district, the province and the country
+ *   numbers  the file's November 2026 is this demo's own ประชากร, for the district, the province and the country
  *   view     the section under its heading, the source in the one foot line, no section without the file
  */
 import test from 'node:test';
@@ -16,7 +16,7 @@ const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replac
 const {doc} = readJSON('tests/fixtures/population-context-CBI.json');
 const NAMES = {TH: 'ประเทศไทย', CBI: 'ชลบุรี', 'CBI/D/2001': 'อำเภอเมืองชลบุรี'};
 const nameOf = at => NAMES[at] || at;
-const may = at => doc.areas[at].find(p => p[0] === '2026-05');
+const newest = at => doc.areas[at].find(p => p[0] === '2026-11');
 
 test('the address of a selection and the URL of its file', () => {
   const m = realModel();
@@ -34,13 +34,13 @@ test('the address of a selection and the URL of its file', () => {
   assert.equal(validTrend({...doc, measure: {...doc.measure, id: 'population-age-0-14'}}), false, 'another measure is refused');
 });
 
-test('the file’s May 2026 is this demo’s own ประชากร', () => {
+test('the file’s November 2026 is this demo’s own ประชากร', () => {
   const m = realModel();
   const d = m.districtByCode.get('2001'), p = m.provinceByAbbr.get('CBI');
-  assert.equal(may('CBI/D/2001')[1], d.pop);
-  assert.equal(may('CBI')[1], p.pop);
-  assert.equal(may('TH')[1], m.country.pop);
-  for (const at of ['TH', 'CBI', 'CBI/D/2001']) assert.equal(may(at)[2], 'measured');
+  assert.equal(newest('CBI/D/2001')[1], d.pop);
+  assert.equal(newest('CBI')[1], p.pop);
+  assert.equal(newest('TH')[1], m.country.pop);
+  for (const at of ['TH', 'CBI', 'CBI/D/2001']) assert.equal(newest(at)[2], 'measured');
 });
 
 test('the block and the overview: the section under its heading, the source in the one foot line', () => {

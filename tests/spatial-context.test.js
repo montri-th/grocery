@@ -36,7 +36,7 @@ function contextFor(mode, selectedCollection = collection, areaCollection = none
     $: () => ({}), areaLayerModel: () => ({}), labelModel: () => [], updatePins() {},
     province: () => model.provinces[row.p], provinceGeoNow: () => ({units: new Map([[unit.properties.k, unit]])}),
     spatialSelectionRows: () => detail ? [row] : [], hasPoint: () => true, console,
-    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, EVIDENCE, updateVenueScene() {}});
+    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, EVIDENCE, updateVenueScene() {}, subs: {draw() {}}, bySub: () => false, openSub: () => null, loneOutlet: () => null, loneState: () => null});
   vm.runInContext(productionUpdate + '\nupdateSpatialLayers();', context, {filename: 'production-spatial-context.js'});
   return input;
 }

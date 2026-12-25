@@ -78,6 +78,7 @@ export function buildModel(grocery, areas, refresh = null) {
     country: {...areas.country, level: 'country'}, provinces, districts, units, districtsOf, unitsOf};
   const model = refresh ? applyRetailRefresh(base, refresh) : base;
   for (const r of model.rows) {
+    r.area = districts[r.d].code;                     // the official code of its district (js/sublevel.js)
     const venue = r.v >= 0 ? model.venues[r.v] : null;
     const parent = model.brands.find(b => b.id === r.parentBrandId);
     r.text = lower([r.brand, parent?.name || '', r.name, ...(r.aliases || []), model.formats[r.format] || '', venue?.name || '', ...(venue?.aliases || []),

@@ -51,7 +51,7 @@ test('per-capita is stores per 10,000 residents and never invents a zero for an 
   assert.equal(perCapita(0, 5000), 0);
   assert.equal(perCapita(5, 0), null);
   assert.equal(perCapita(5, null), null);
-  assert.equal(Math.round(perCapita(27607, m.country.pop) * 100) / 100, 4.2);
+  assert.equal(Math.round(perCapita(27607, m.country.pop) * 100) / 100, 4.21);
 });
 
 test('names, kinds, nouns and production links follow CityMETER', () => {

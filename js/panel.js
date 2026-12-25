@@ -157,38 +157,39 @@ export function renderOverview(ctx) {
   // People in the area over time (TS-28): js/trend-view.js composes the reading; its source joins the foot line.
   const trend = ctx.trend?.html ? `<section class="panel-section trend-section"><div class="section-heading">${heading('population', 'บริบทพื้นที่: คนรายเดือน')}<span class="hint">คน · ทะเบียนราษฎร</span></div>${ctx.trend.html}</section>` : '';
   const trendSource = ctx.trend?.html ? ` · ${esc(ctx.trend.source)}` : '';
-  return `${ahaHTML}${metrics}${rankList}${types}${brands}${trend}<p class="hint panel-foot">CityMETER Grocery · ข้อมูล ${esc(thaiDate(ctx.asOf))}${sourceCount} · ${num(ctx.apiTotal)} สาขาตามยอดใน CityMETER${trendSource}</p>`;
+  return `${ahaHTML}${metrics}${ctx.subareas || ''}${rankList}${types}${brands}${trend}<p class="hint panel-foot">CityMETER Grocery · ข้อมูล ${esc(thaiDate(ctx.asOf))}${sourceCount} · ${num(ctx.apiTotal)} สาขาตามยอดใน CityMETER${trendSource}</p>`;
 }
 
 /* ---------- Local unit (อปท. / ย่าน) ---------- */
 
 export function renderUnit(p) {
   if (!p) return '';
-  const ins = p.insight;
+  // `p.sub` (js/sublevel.js#subView): the same reading for a subdistrict, whose people the page does not know.
+  const sub = p.sub || null, ins = p.insight, word = sub ? sub.word : p.kind;
   let compare = '';
   if (ins?.ratio != null && Number.isFinite(ins.ratio)) {
     const r = ins.ratio;
     const word = r >= 1.15 ? `มากกว่าค่าเฉลี่ย${esc(p.districtLabel)} ${DEC1.format(r)} เท่า` : r <= 0.87 ? `น้อยกว่าค่าเฉลี่ย${esc(p.districtLabel)} (${DEC1.format(r)} เท่า)` : `ใกล้ค่าเฉลี่ย${esc(p.districtLabel)}`;
     compare = `<p class="unit-compare">สาขาต่อคน${word}<small>${formatMetric(p.perCapita, 'capita')} เทียบ ${formatMetric(ins.districtPerCapita, 'capita')} ต่อ 1 หมื่นคน</small></p>`;
-  } else if (!p.pop) compare = '<p class="unit-compare is-muted">ไม่มีข้อมูลประชากรของพื้นที่นี้ จึงไม่คิดสาขาต่อคน</p>';
+  } else if (!p.pop && !sub) compare = '<p class="unit-compare is-muted">ไม่มีข้อมูลประชากรของพื้นที่นี้ จึงไม่คิดสาขาต่อคน</p>';
   // สถานที่ is the next crumb below อปท./ย่าน (release 0.2): listed first, each row opens the venue level.
   const venues = p.venues.length ? `<section class="panel-section"><div class="section-heading">${heading('venue', 'สถานที่ตามชื่อสาขา')}<span class="hint">${num(p.venues.length)} แห่ง</span></div>
     <ul class="venue-list">${p.venues.slice(0, 10).map(v => venueRow(v)).join('')}</ul>
     ${p.venues.length > 10 ? `<p class="hint">+ อีก ${num(p.venues.length - 10)} แห่งในตาราง</p>` : ''}</section>` : '';
   return `<section class="detail-head">
       <button type="button" class="btn quiet back" data-action="back">กลับ</button>
-      <p class="eyebrow">${esc(p.kind)}${ins?.rank ? ` · อันดับ ${num(ins.rank)} จาก ${num(ins.siblings)} ใน${esc(p.districtLabel)}` : ''}</p>
-      <h2>${esc(p.name)}</h2><p class="subtle">${areaButton(p.district, p.districtLabel)} · ${areaButton(p.province)}${p.nameEn ? ` · ${esc(p.nameEn)}` : ''}</p>
-      <div class="metrics compact">${metricTile(p.count, 'สาขา', 'store')}${metricTile(p.brands, 'แบรนด์', 'brand')}${metricTile(p.pop, 'ประชากร', 'population', pop(p.pop))}${metricTile(p.perCapita, 'ต่อ 1 หมื่นคน', 'capita', formatMetric(p.perCapita, 'capita'))}</div>
-      ${compare}
+      <p class="eyebrow">${esc(word)}${sub?.rank ? ` · ${esc(sub.rank)}` : ''}${ins?.rank ? ` · อันดับ ${num(ins.rank)} จาก ${num(ins.siblings)} ใน${esc(p.districtLabel)}` : ''}</p>
+      <h2>${esc(sub ? `${word}${p.name}` : p.name)}</h2><p class="subtle">${areaButton(p.district, p.districtLabel)} · ${areaButton(p.province)}${p.nameEn ? ` · ${esc(p.nameEn)}` : ''}</p>
+      <div class="metrics compact">${metricTile(p.count, 'สาขา', 'store')}${metricTile(p.brands, 'แบรนด์', 'brand')}${sub ? '' : metricTile(p.pop, 'ประชากร', 'population', pop(p.pop)) + metricTile(p.perCapita, 'ต่อ 1 หมื่นคน', 'capita', formatMetric(p.perCapita, 'capita'))}</div>
+      ${sub?.note || ''}${compare}
       <div class="detail-actions"><button type="button" class="btn" data-action="open-table">ดูสาขา</button><button type="button" class="btn quiet" data-action="open-charts">เปรียบเทียบใน${esc(p.districtLabel)}</button></div>
     </section>
     ${venues}
     <section class="panel-section"><div class="section-heading">${heading('type', 'ประเภทร้าน')}<span class="hint">สาขา · สัดส่วน</span></div>${typeBars(p.typeMix)}</section>
     ${p.brandMix.length ? `<section class="panel-section"><div class="section-heading">${heading('brand', 'แบรนด์')}<span class="hint">${num(p.brandMix.length)} แบรนด์</span></div>${brandRows(p.brandMix)}</section>` : ''}
     <section class="panel-section boundary"><div class="section-heading"><h3>ขอบเขตพื้นที่</h3><span class="hint">${p.areaKm2 ? `${DEC1.format(p.areaKm2)} ตร.กม.` : ''}</span></div>
-      <p class="subtle">${p.unit.kind === 'L' ? 'ย่าน (Locale) ของกรุงเทพมหานครใน CityMETER' : `รหัส อปท. ${esc(p.unit.key)} (กรมส่งเสริมการปกครองท้องถิ่น)`} · ขอบเขตและประชากรจาก CityMETER</p>
-      <p class="links">${link(p.production, 'ดูพื้นที่นี้ใน CityMETER')}</p>
+      <p class="subtle">${sub ? esc(sub.boundary) : `${p.unit.kind === 'L' ? 'ย่าน (Locale) ของกรุงเทพมหานครใน CityMETER' : `รหัส อปท. ${esc(p.unit.key)} (กรมส่งเสริมการปกครองท้องถิ่น)`} · ขอบเขตและประชากรจาก CityMETER`}</p>
+      <p class="links">${link(sub ? sub.href : p.production, 'ดูพื้นที่นี้ใน CityMETER')}</p>
     </section>`;
 }
 

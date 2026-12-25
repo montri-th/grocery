@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "implementation-plan",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.14",
+  "productVersion": "0.5.15",
   "updatedOn": "2026-10-22",
   "brief": "product-brief.json",
   "statement": "product-statement.json",
@@ -762,7 +762,7 @@
     {
       "id": "AC13",
       "scenario": "Focus + quiet",
-      "expected": "Areas outside the focus outline-only with quiet labels; rows outside the focus grey dots without pins or logos",
+      "expected": "Areas outside the focus keep their colour under a quiet outline, with quiet labels; rows outside the focus grey dots without pins or logos",
       "verificationType": "browser"
     },
     {

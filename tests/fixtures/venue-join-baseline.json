@@ -51,7 +51,7 @@
   },
   "originalVenueCount": 3437,
   "originalVenueIdentitySHA256": "e3df495a091568c6b7907d18ea045e4cda20d411f0f1f64a5dd160e67afaa208",
-  "administrativeRegistrySHA256": "6c27fe7dfc0bb503d1a418b34059e5980e946f65f9bdd3ab763646bc159f6844",
+  "administrativeRegistryWithoutPeopleSHA256": "1cbf97b0980b94ab01e3e9b458de04e5d171e290fc6e6068b29c73e143817aa3",
   "note": "Independent expectations extracted read-only from the pre-join committed release; tests require no Git history or network. Only row venue indexes and appended venue aliases/identities may change.",
   "publicationRevision": {
     "on": "2026-12-25",

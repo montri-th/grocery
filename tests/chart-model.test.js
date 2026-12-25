@@ -21,7 +21,7 @@ test('ranking shares: stores and residents of the compared children each sum to 
 });
 
 test('ranking omits population shares when a compared unit has no population', () => {
-  const r = buildRankingModel(m, m.rows, normalizeSelection(m, {district: m.districtByCode.get('1002').index}), 'count');
+  const r = buildRankingModel(m, m.rows, normalizeSelection(m, {district: m.districtByCode.get('1005').index}), 'count');
   assert.equal(r.popComplete, false);
   assert.ok(r.children.every(c => c.popShare === null));
 });

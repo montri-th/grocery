@@ -6,7 +6,7 @@
  *
  * One pack per province (since citymeter-shell 0.7.4), holding the country, the province and its districts (`TH.json`
  * holds the country alone): `<CODE>.json`, of whose five measures this view reads `population`, people in the register by month — the same series as this demo's own ประชากร (the civil register of
- * May 2026 that CityMETER uses), month by month since January 2013. Shown on the country, a province and a district,
+ * November 2026, the same service), month by month since January 2013. Shown on the country, a province and a district,
  * each against the area above it, under a heading that names it the area's context; a local unit (อปท./ย่าน) has no
  * series of its own, so it shows none. The panel's foot line names the file's source (`trendSource`).
  */

@@ -9,8 +9,8 @@
  *      province → its districts filled          (fill below zoom 12)
  *      district → its units filled              (fill below zoom 14.5)
  *      unit     → its sibling units, the unit itself in focus
- *  - focus + quiet: with a focus (auto top-k, explicit ?areas=, or the open unit)
- *    only focused areas keep their fill; the others keep a quiet outline;
+ *  - every compared area keeps its colour; the areas in focus (auto top-k) have the strong outline and the bright
+ *    labels. Only a focus the reader chose (?areas=, or the open area) leaves the others a quiet outline;
  *  - the selected ancestors keep a selected outline so the drill path stays visible.
  * Fills sit beneath the basemap's first line layer, so roads and labels stay
  * readable above an exact, opaque data colour. Above the fill zoom only the
