@@ -122,17 +122,18 @@ const slice = (start, end) => {
   return app.slice(a, b);
 };
 
-test('camera contract: two-point (eye) by default at venue level, model with ?cam=model, plan in 2D; never elsewhere', () => {
+test('camera contract: two-point (eye) by default for a venue and an open store, model with ?cam=model, plan in 2D; never elsewhere', () => {
   const panel = {classList: {contains: () => false}};
   const context = vm.createContext({state: {view3d: true, twoPoint: true, panel: {mode: 'venue', id: 0}}, presetFor, isVenueLevel,
-    currentVenue: () => ({}), mobilePortrait: () => false, $: () => panel});
+    currentVenue: () => ({}), rowByKey: key => (key === 'x' ? {lon: 100.5, lat: 13.7} : {}), hasPoint: r => Number.isFinite(r.lon), mobilePortrait: () => false, $: () => panel});
   vm.runInContext(slice('// While the mobile sheet covers the map', '/* ---------- URL ---------- */') + '\nglobalThis.api = {cameraPreset, venueLevel, sheetOpen};', context);
   const {state, api} = context;
   assert.equal(api.cameraPreset(), 'eye');
   state.panel = {mode: 'store', id: 'x'}; assert.equal(api.cameraPreset(), 'eye', 'a store inside a venue is the venue level');
-  context.currentVenue = () => null; assert.equal(api.cameraPreset(), 'model', 'a store outside every venue keeps the model view');
+  context.currentVenue = () => null; assert.equal(api.cameraPreset(), 'eye', 'a store outside every venue is looked at the same way');
+  state.panel = {mode: 'store', id: 'no point'}; assert.equal(api.cameraPreset(), 'model', 'a store without a point has nothing to look at');
   context.currentVenue = () => ({});
-  state.panel = {mode: 'unit', id: 3}; assert.equal(api.cameraPreset(), 'model', 'the two-point view is a venue-level camera only');
+  state.panel = {mode: 'unit', id: 3}; assert.equal(api.cameraPreset(), 'model', 'the two-point view belongs to an open venue or store');
   state.panel = {mode: 'overview', id: ''}; assert.equal(api.cameraPreset(), 'city');
   state.panel = {mode: 'venue', id: 0}; state.twoPoint = false; assert.equal(api.cameraPreset(), 'model', '?cam=model');
   state.twoPoint = true; state.view3d = false; assert.equal(api.cameraPreset(), 'plan');

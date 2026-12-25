@@ -1,3 +1,4 @@
+import {LOOK} from './look.js';
 /**
  * Buildings drawn as data, separate from quiet city context: at an area level the
  * reference buildings of the venues in focus (อาคารของสถานที่, js/venue-level.js
@@ -17,7 +18,7 @@ function palette() {
 
 export function installSpatialBuildings(map, {beforeId, onSelect} = {}) {
   const before = beforeId && map.getLayer(beforeId) ? beforeId : undefined;
-  const colors = palette();
+  const colors = palette(), shaper = LOOK.shaper(map);
   map.addSource(BUILDING_LAYERS.source, {type: 'geojson', data: empty()});
   map.addLayer({id: BUILDING_LAYERS.fill, type: 'fill', source: BUILDING_LAYERS.source, minzoom: 13,
     filter: ['!=', ['get', 'renderAs'], 'outline'],
@@ -25,7 +26,7 @@ export function installSpatialBuildings(map, {beforeId, onSelect} = {}) {
   map.addLayer({id: BUILDING_LAYERS.extrusion, type: 'fill-extrusion', source: BUILDING_LAYERS.source, minzoom: 13,
     filter: ['!=', ['get', 'renderAs'], 'outline'],
     paint: {'fill-extrusion-color': colors.fill, 'fill-extrusion-height': ['+', ['coalesce', ['get', 'height'], 0], 0.4],
-      'fill-extrusion-base': ['coalesce', ['get', 'base'], 0], 'fill-extrusion-opacity': 0.88, 'fill-extrusion-vertical-gradient': true}}, before);
+      'fill-extrusion-base': ['coalesce', ['get', 'base'], 0], 'fill-extrusion-opacity': LOOK.place.opacity, 'fill-extrusion-vertical-gradient': true}}, before);
   map.addLayer({id: BUILDING_LAYERS.line, type: 'line', source: BUILDING_LAYERS.source, minzoom: 13,
     paint: {'line-color': colors.line, 'line-width': 1.5, 'line-opacity': 0.9}}, before);
   const click = e => {
@@ -42,7 +43,8 @@ export function installSpatialBuildings(map, {beforeId, onSelect} = {}) {
   function update(collection = empty(), {view3d = true} = {}) {
     // Rendering-only lift prevents z-fighting; exported geometry and height stay raw.
     const flat = value => (Array.isArray(value) ? value.join(',') : value ?? '');
-    const features = (collection.features || []).map(f => ({...f, properties: {...f.properties, storeKeys: flat(f.properties?.storeKeys), venueIndexes: flat(f.properties?.venueIndexes)}}));
+    // In 3D the walls get the corner of the buildings round them (js/look.js); a plan and a flat outline keep the source's line.
+    const features = (collection.features || []).map(f => ({...(view3d && f.properties?.renderAs !== 'outline' ? shaper.shaped(f) : f), properties: {...f.properties, storeKeys: flat(f.properties?.storeKeys), venueIndexes: flat(f.properties?.venueIndexes)}}));
     map.getSource(BUILDING_LAYERS.source)?.setData({type: 'FeatureCollection', features});
     if (map.getLayer(BUILDING_LAYERS.fill)) map.setLayoutProperty(BUILDING_LAYERS.fill, 'visibility', view3d ? 'none' : 'visible');
     if (map.getLayer(BUILDING_LAYERS.line)) { map.setLayoutProperty(BUILDING_LAYERS.line, 'visibility', 'visible'); map.setFilter(BUILDING_LAYERS.line, view3d ? ['==', ['get', 'renderAs'], 'outline'] : ['all']); }

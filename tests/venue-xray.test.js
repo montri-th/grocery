@@ -162,7 +162,7 @@ test('draw order contract: massing tiers sit before the venue buildings, the x-r
   for (const id of [BUILDING_LAYERS.fill, BUILDING_LAYERS.extrusion, BUILDING_LAYERS.line]) map.addLayer({id, type: 'fill-extrusion'}, 'water-name');
   installMassing(map, {beforeId: BUILDING_LAYERS.fill, colors: {}, tileUrl: () => ''});
   installVenueXray(map, {beforeId: 'water-name', toMercator: merc});
-  assert.deepEqual(map.layers, [CITY_LAYER, FOCUS_LAYER, OCCLUDER_LAYER, BUILDING_LAYERS.fill, BUILDING_LAYERS.extrusion, BUILDING_LAYERS.line, XRAY_LAYER, 'water-name']);
+  assert.deepEqual(map.layers, [FOCUS_LAYER, CITY_LAYER, OCCLUDER_LAYER, BUILDING_LAYERS.fill, BUILDING_LAYERS.extrusion, BUILDING_LAYERS.line, XRAY_LAYER, 'water-name']);
 });
 
 test('buildSolid reads the Grocery height / base properties (display_* still wins when present)', () => {

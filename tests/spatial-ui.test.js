@@ -125,7 +125,7 @@ test('store detail renders the footprint source and height status as facts with 
 
 test('building layer preserves raw geometry, keeps outline parents flat, switches 2D/3D and honours store click priority', () => {
   const layers = new Map(), sources = new Map(), handlers = new Map(), selected = [];
-  const map = {layers, data: null, visibility: {}, filters: {},
+  const map = {layers, data: null, visibility: {}, filters: {}, getZoom: () => 16,
     addSource(id) { sources.set(id, {setData: d => { this.data = d; }}); }, getSource: id => sources.get(id),
     addLayer: d => layers.set(d.id, d), getLayer: id => layers.get(id),
     removeLayer: id => layers.delete(id), removeSource: id => sources.delete(id),
