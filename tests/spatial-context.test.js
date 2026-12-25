@@ -6,6 +6,7 @@ import {realModel, readJSON} from './helpers.js';
 import {outerRings, tilesForRegions, MAX_TILES} from '../js/massing.js';
 import {LABEL_MAX_ZOOM, FILL_MAX_ZOOM} from '../js/area-layers.js';
 import {buildingKinds, EVIDENCE} from '../js/venue-level.js';
+import {LOOK} from '../js/look.js';
 
 const model = realModel();
 const venue = model.venues.find(v => v.id === 'GV-9e1d3c678f9b9ae0');
@@ -31,7 +32,7 @@ function contextFor(mode, selectedCollection = collection, areaCollection = none
     map: {getZoom: () => 16, getCenter: () => ({lat: row.lat})}};
   let input;
   state.massing = {update(value) { input = value; return Promise.resolve(); }};
-  const context = vm.createContext({state, M: () => model, outerRings, LABEL_MAX_ZOOM, FILL_MAX_ZOOM,
+  const context = vm.createContext({state, LOOK, M: () => model, outerRings, LABEL_MAX_ZOOM, FILL_MAX_ZOOM,
     $: () => ({}), areaLayerModel: () => ({}), labelModel: () => [], updatePins() {},
     province: () => model.provinces[row.p], provinceGeoNow: () => ({units: new Map([[unit.properties.k, unit]])}),
     spatialSelectionRows: () => detail ? [row] : [], hasPoint: () => true, console,
@@ -40,8 +41,8 @@ function contextFor(mode, selectedCollection = collection, areaCollection = none
   return input;
 }
 
-test('store and venue context includes the Megabangna host tile before the nine-tile cap', () => {
-  const areaPlan = tilesForRegions(outerRings(unit));
+test('store and venue context includes the Megabangna host tile, whatever the cap', () => {
+  const areaPlan = tilesForRegions(outerRings(unit), undefined, 9);
   assert.equal(areaPlan.total, 16); assert.equal(areaPlan.truncated, true);
   assert.ok(!areaPlan.tiles.some(t => tileId(t) === mallTile), 'the old area-first plan omitted the host and could not exclude its context twin');
   const before = JSON.stringify({row, unit, collection});
@@ -63,12 +64,12 @@ test('area views retain their compact-unit context and the existing request cap'
   const input = contextFor('unit'), plan = tilesForRegions(input.regions);
   assert.deepEqual(input.regions, outerRings(unit)); assert.equal(input.hosts.length, 0);
   assert.deepEqual(Array.from(input.anchors), [unit.properties.c]);
-  assert.equal(plan.tiles.length, MAX_TILES); assert.equal(plan.total, 16); assert.equal(plan.truncated, true);
+  assert.equal(plan.total, 16); assert.equal(plan.tiles.length, Math.min(16, MAX_TILES)); assert.equal(plan.truncated, MAX_TILES < 16);
 });
 
 test('an area level that draws venue buildings plans their tiles first, keeps the compact unit as context and stays within the cap', () => {
   const input = contextFor('unit', collection, collection), plan = tilesForRegions(input.regions);
-  assert.ok(plan.tiles.some(t => tileId(t) === mallTile), 'the venue building tile survives the nine-tile cap');
+  assert.ok(plan.tiles.some(t => tileId(t) === mallTile), 'the venue building tile is read first');
   assert.ok(plan.tiles.length <= MAX_TILES);
   assert.deepEqual(input.hosts, collection.features.flatMap(outerRings), 'drawn venue buildings hide their context twins');
   const unitRings = outerRings(unit);

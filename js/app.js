@@ -58,14 +58,15 @@ import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {trendAt} from './trend-view.js?v=20261225-r2';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {LANG} from './shell/i18n.js';
-import {mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
+import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261225-r2';
 import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20261225-r2';
 import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20261225-r2';
 import {installVenueXray} from './venue-xray.js?v=20261225-r2';
 import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20261225-r2';
-import {installSiteCampus} from './shell/venue-campus.js';
+import {installSiteCampus, CAMPUS_LAYER} from './shell/venue-campus.js';
+import {LOOK} from './look.js';
 
 const $ = id => document.getElementById(id);
 const FIELDS = ['search', 'brand', 'type', 'format'];
@@ -86,7 +87,7 @@ const state = {
   scopeRows: [], rows: [], aha: null, compare: null,
   view: 'ranking', page: 0, view3d: true, showAreas: true,
   map: null, loaded: false, mapTheme: '', tileTemplate: '', initialCameraDone: false, skipInitialSelectionFit: false, lastPreset: '',
-  twoPoint: true, venueHosts: [],
+  twoPoint: true, venueHosts: [], framed: null, shaper: null, shapedAt: null,
   pins: null, stores: null, areas: null, labels: null, massing: null, joinedBuildings: null, xray: null, popup: null,
   storeDetail: null,
   spatial: {key: '', loading: false, summary: null},
@@ -140,7 +141,11 @@ const placeOf = r => [...r.u.map(i => unitLabel(M().units[i])), districtLabel(M(
 const sheetOpen = () => mobilePortrait() && $('panel').classList.contains('is-open');
 /** Venue level: a venue panel, or a store whose branch name names a venue (the crumbs end at that venue). */
 const venueLevel = () => isVenueLevel(state.panel, currentVenue());
-const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: state.twoPoint && venueLevel() && !sheetOpen()});
+/** The open store, when it has a point. */
+const openStore = () => { const r = state.panel.mode === 'store' ? rowByKey(state.panel.id) : null; return r && hasPoint(r) ? r : null; };
+/** What the eye-angle camera looks at: a venue, or an open store, in a venue or on its own. */
+const placeOpen = () => venueLevel() || Boolean(openStore());
+const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: state.twoPoint && placeOpen() && !sheetOpen()});
 
 /* ---------- URL ---------- */
 /* ---------- address (citymeter-shell, js/shell/url.js) ---------- */
@@ -824,23 +829,10 @@ function fitBBox(bbox, {instant = false, points = null} = {}) {
 }
 
 function fitCurrent({instant = false} = {}) {
-  // Venue level: the two-point (or model) camera on the venue's buildings and stores.
+  // An open store: the family's camera. Venue level: the two-point (or model) camera on the venue's buildings and stores.
+  if (openStore() && state.loaded) { frameStore(openStore(), {instant}); return; }
   if (venueLevel() && state.loaded) { frameVenue({instant}); return; }
-  if ((state.panel.mode === 'store' || state.panel.mode === 'venue') && state.spatial.summary?.collection.features.length) {
-    const points = spatialSelectionRows().filter(hasPoint).map(r => [r.lon, r.lat]);
-    for (const f of state.spatial.summary.collection.features) for (const ring of outerRings(f)) {
-      const height = Number(f.properties?.height) || 0;
-      for (const [lon, lat] of ring) { points.push([lon, lat]); if (height > 0) points.push([lon, lat, height]); }
-    }
-    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
-    fitBBox([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], {instant, points});
-    return;
-  }
-  if (state.panel.mode === 'store') {
-    const r = rowByKey(state.panel.id);
-    if (r && hasPoint(r)) framePoint(state.map, [r.lon, r.lat], {preset: cameraPreset(), zoom: 16, offset: sheetOffset(), animate: animate() && !instant});
-    return;
-  }
+  if (state.panel.mode === 'store') return;
   if (state.panel.mode === 'venue') {
     const r = state.rows.find(hasPoint);
     if (r) framePoint(state.map, [r.lon, r.lat], {preset: cameraPreset(), zoom: 16, offset: sheetOffset(), animate: animate() && !instant});
@@ -932,25 +924,27 @@ function updateSpatialLayers() {
   state.joinedBuildings?.update(joined, {view3d: state.view3d});
   const drawn = joined.features.flatMap(outerRings), hosts = site.length ? drawn.concat(site) : drawn;
   const boxes = site.length ? drawn.concat([site.flat()]) : drawn; // one box round the whole site
-  // Context follows a compact local unit and/or the drawn buildings; at most nine z14 tiles.
+  // Context follows a compact local unit and/or the drawn buildings, in a bounded number of z14 tiles.
   const g = province() ? provinceGeoNow(province().code) : null;
   const unit = state.sel.unit >= 0 ? m.units[state.sel.unit] : null;
   const uf = unit && g ? g.units.get(unit.key) : null;
   const ub = uf?.properties?.b;
   const detail = state.panel.mode === 'store' || state.panel.mode === 'venue';
+  // What is open stands among solid neighbours (js/look.js): one ring round its stores' points and its buildings.
+  const open = detail ? spatialSelectionRows().filter(hasPoint).map(r => [r.lon, r.lat]) : [], around = detail ? LOOK.around(open.concat(boxes.flat())) : null;
   // A detail host must be inside the bounded context tiles so its twin can be hidden: building tiles come first.
-  const compactUnit = (!detail || !hosts.length) && uf && ub && ub[2] - ub[0] < 0.08 && ub[3] - ub[1] < 0.08;
-  const hostBoxes = boxes.map(ring => {
+  const compactUnit = (!detail || !around) && uf && ub && ub[2] - ub[0] < 0.08 && ub[3] - ub[1] < 0.08;
+  const hostBoxes = around ? [around] : boxes.map(ring => {
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]), d = 0.0012;
     const w = Math.min(...xs) - d, e = Math.max(...xs) + d, s = Math.min(...ys) - d, n = Math.max(...ys) + d;
     return [[w, s], [e, s], [e, n], [w, n], [w, s]];
   });
   const unitRings = compactUnit ? outerRings(uf) : [];
   const regions = hostBoxes.length ? hostBoxes.concat(unitRings) : unitRings;
-  const anchors = compactUnit ? [uf.properties.c] : hosts.length ? boxes.map(ring => {
+  const anchors = compactUnit ? [uf.properties.c] : open.length ? open : hosts.length ? boxes.map(ring => {
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
     return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
-  }) : spatialSelectionRows().filter(hasPoint).map(r => [r.lon, r.lat]);
+  }) : [];
   state.massing?.update({regions, hosts, anchors, enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   updateVenueScene(joined);
 }
@@ -968,13 +962,18 @@ function onCampus() {
   clearTimeout(onCampus.timer);
   const id = `${state.panel.mode}|${state.panel.id}`;
   onCampus.timer = setTimeout(() => {
-    if (state.map && venueLevel() && !state.moved && id === `${state.panel.mode}|${state.panel.id}` && !(state.framed?.id === id && state.framed.n >= 4)) frameVenue();
+    if (!state.map || !placeOpen() || state.moved || id !== `${state.panel.mode}|${state.panel.id}` || (state.framed?.id === id && state.framed.n >= 4)) return;
+    // A store in a mall is seen at its point: the camera has nothing to add when the site arrives.
+    if (!openStore()) frameVenue(); else if (state.framed?.lone && !loneTargets().length) fitCurrent();
   }, 450);
 }
 
 function installSpatialLayers() {
   const map = state.map;
   state.loaded = true;
+  state.shaper = LOOK.shaper(map);
+  // MapLibre 5.6.2 throws in its tile cover when the pitched building camera zooms out through 13–14 (js/shell/maplibre-guard.js).
+  guardRetainedTiles(map, maplibregl.getVersion?.());
   const palette = basemapPalette(theme());
   // Stores first: their click handler must win over the area under a dot.
   state.stores = installStoresLayer(map, {onSelect: key => selectStore(key, {fly: false, showPopup: true, fromPin: true})});
@@ -1081,6 +1080,8 @@ function initMap() {
   }
 }
 function updateMassingOnMove() {
+  // Another zoom step has another corner: the lit buildings are drawn again with it.
+  if (state.shaper && state.shaper.step() !== state.shapedAt) { updateSpatialLayers(); return; }
   state.massing?.update({zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(() => {});
 }
 
@@ -1103,7 +1104,7 @@ function toggle3d() {
   renderLegend();
   updateSpatialLayers();
   if (state.map) {
-    if (state.view3d && venueLevel()) frameVenue();
+    if (state.view3d && placeOpen()) fitCurrent();
     else applyPreset(state.map, state.view3d && state.map.getZoom() >= 11 ? cameraPreset() : 'plan', {animate: animate()});
     state.lastPreset = cameraPreset();
   }
@@ -1116,7 +1117,7 @@ function toggleTwoPoint() {
   state.twoPoint = !state.twoPoint;
   syncEyeToggle();
   updateSpatialLayers();
-  if (state.map && state.view3d && venueLevel()) frameVenue();
+  if (state.map && state.view3d && placeOpen()) fitCurrent();
   state.lastPreset = cameraPreset();
   saveURL();
   announce(state.twoPoint ? 'มุมสถาปนิก: เปอร์สเปกทีฟ 2 จุด' : 'มุมโมเดล');
@@ -1126,7 +1127,7 @@ function syncEyeToggle() {
   const b = $('toggle-eye');
   if (!b) return;
   b.setAttribute('aria-pressed', String(state.twoPoint));
-  b.disabled = !state.view3d || !venueLevel();
+  b.disabled = !state.view3d || !placeOpen();
 }
 
 /* ---------- venue level (Luxury Brands 0.5 form) ---------- */
@@ -1153,13 +1154,43 @@ function currentVenueHosts(joined) {
 
 /** Venue-level scene (Luxury Brands 0.5): quiet, see-through surroundings in the eye view; the venue solid drawn by the x-ray. */
 function updateVenueScene(joined) {
-  const site = (state.campus?.features() || []).map(f => ({...f, properties: {...f.properties, height: f.properties.display_height_m, base: f.properties.display_base_m}}));
-  state.venueHosts = [...(venueLevel() ? currentVenueHosts(joined) : []), ...site];
+  const site = (state.campus?.features() || []).map(({_ring, ...f}) => ({...f, properties: {...f.properties, height: f.properties.display_height_m, base: f.properties.display_base_m}}));
+  state.venueHosts = [...(venueLevel() ? currentVenueHosts(joined) : openStore() ? joined.features : []), ...site];
+  // The lit buildings get the corner of the buildings round them (js/look.js), on the map as in the x-ray.
+  state.shapedAt = state.shaper?.step();
+  state.map.getSource(CAMPUS_LAYER)?.setData({type: 'FeatureCollection', features: site.map(f => state.shaper.shaped(f))});
   state.massing?.setScene(cameraPreset() === 'eye' ? 'eye' : 'default', venueTargets(state.venueHosts));
   if (!state.xray) return;
   const css = getComputedStyle(document.documentElement);
-  state.xray.update(xrayFeatures(state.venueHosts), {colors: {fill: css.getPropertyValue('--map-active-layer').trim(), stroke: css.getPropertyValue('--map-selected-stroke').trim()}});
+  state.xray.update(xrayFeatures(state.venueHosts).map(f => state.shaper.shaped(f)), {colors: {fill: css.getPropertyValue('--map-active-layer').trim(), stroke: css.getPropertyValue('--map-selected-stroke').trim()}});
   state.xray.setEnabled(state.view3d);
+}
+
+/**
+ * Frame the open store as the family does (js/look.js). One in a mall, and one whose building is not known, is seen at its point with
+ * the neighbourhood in view; one that stands alone by its building: walls, roof and its own point.
+ */
+function frameStore(r, {instant = false} = {}) {
+  const id = `${state.panel.mode}|${state.panel.id}`, was = state.framed?.id === id ? state.framed : null;
+  const preset = cameraPreset(), targets = loneTargets(), lone = targets.length > 0 && preset !== 'plan' && !mobilePortrait(), anim = animate() && !instant;
+  if (!was) state.moved = false;
+  state.framed = {id, n: (was?.n || 0) + 1, lone, targets: targets.length};
+  if (lone) frameSolid(targets, {preset, ...LOOK.frameOnOpen('lone'), points: [[r.lon, r.lat]], animate: anim});
+  // A phone does not fit the building above its sheet: it is seen one step closer than a mall.
+  else framePoint(state.map, [r.lon, r.lat], {preset, zoom: LOOK.open.zoom + (mobilePortrait() && targets.length ? 1 : 0), exact: !was || was.lone || !state.moved, offset: sheetOffset(), animate: anim});
+}
+/** The building of an open store that stands alone: the one its point falls in; [] for a store of a venue or on a checked mall site. */
+const loneTargets = () => (venueLevel() || (state.campus?.features() || []).length ? [] : venueTargets(xrayFeatures(displayedBuildings().features)));
+
+/** The walls and the roof of some buildings (`{ring, height}`) and the ground `points` inside the padded view; `side`: the share of the view kept free on each side of a building of its own, which is framed with its roof however tall it is, because its pin stands there. */
+function frameSolid(targets, {preset, maxZoom, points = [], side = 0, animate: anim = animate()} = {}) {
+  const map = state.map, ground = [...targets.flatMap(t => t.ring), ...points].map(([lng, lat]) => [lng, lat, 0]);
+  const roof = targets.flatMap(t => t.ring.map(([lng, lat]) => [lng, lat, t.height]));
+  const bounds = ground.reduce((b, p) => b.extend([p[0], p[1]]), new maplibregl.LngLatBounds([ground[0][0], ground[0][1]], [ground[0][0], ground[0][1]]));
+  const {clientHeight: h, clientWidth: w} = map.getContainer(), free = Math.max(48, Math.round(w * side));
+  const padding = {top: Math.round(h * Math.max(side, preset === 'eye' ? 0.12 : 0.1)), bottom: Math.max(48, Math.round(h * side)), left: free, right: free};
+  const foot = fitPitched(map, bounds, {preset, points: ground, padding, maxZoom, minZoom: 14.5, apply: false});
+  fitPitched(map, bounds, {preset, points: [...ground, ...roof], padding, maxZoom, minZoom: side ? 14.5 : Math.max(14.5, (foot?.zoom ?? maxZoom) - 1), animate: anim});
 }
 
 /**
