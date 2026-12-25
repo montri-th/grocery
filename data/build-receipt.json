@@ -186,10 +186,10 @@
   ],
   "rowDistrictOutsideUnitParent": 69,
   "populationTotals": {
-   "country": 65723008,
-   "provinces": 65723008,
-   "districts": 65723008,
-   "unitsWithoutPopulation": 163
+   "country": 65627487,
+   "provinces": 65627487,
+   "districts": 65627487,
+   "unitsWithoutPopulation": 20
   },
   "typeCounts": {
    "C_STORE": 26336,
@@ -260,12 +260,12 @@
   "count": 157,
   "core": {
    "data/areas.json": {
-    "bytes": 799898,
-    "sha256": "6c27fe7dfc0bb503d1a418b34059e5980e946f65f9bdd3ab763646bc159f6844"
+    "bytes": 799887,
+    "sha256": "2eadce757b4352267b0e48788c10bd750efbb48cf952af8ae3c0dc76c35c89b5"
    },
    "data/grocery.json": {
-    "bytes": 3549036,
-    "sha256": "33c07b062d5446bce73eb3a8c9f42ddc2e58f807d03ea8fbcfed666a549349c7"
+    "bytes": 3549056,
+    "sha256": "cccbde83ad11160d555abe5887d5efcf2efe785f0225b38949ecf4ea3f7871b7"
    }
   },
   "countScope": "Base build-data.py output count only; join artifacts are recorded in joinRefresh."
@@ -393,12 +393,12 @@
   },
   "outputs": {
    "data/grocery.json": {
-    "bytes": 3549036,
-    "sha256": "33c07b062d5446bce73eb3a8c9f42ddc2e58f807d03ea8fbcfed666a549349c7"
+    "bytes": 3549056,
+    "sha256": "cccbde83ad11160d555abe5887d5efcf2efe785f0225b38949ecf4ea3f7871b7"
    },
    "data/areas.json": {
-    "bytes": 799898,
-    "sha256": "6c27fe7dfc0bb503d1a418b34059e5980e946f65f9bdd3ab763646bc159f6844"
+    "bytes": 799887,
+    "sha256": "2eadce757b4352267b0e48788c10bd750efbb48cf952af8ae3c0dc76c35c89b5"
    },
    "data/venue-joins.json": {
     "bytes": 1211104,
@@ -410,7 +410,7 @@
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "eeaf7cc0cfc3974ece9b72dacae3525700f852a85365ce2713c534af45d36b0a"
+    "sha256": "e3fbd87dbebb25386a79c11d10c2c1795d59f0cba683c9f85c846ec45975dae5"
    },
    "data/building-sources.json": {
     "bytes": 109144,
@@ -612,7 +612,7 @@
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "eeaf7cc0cfc3974ece9b72dacae3525700f852a85365ce2713c534af45d36b0a"
+    "sha256": "e3fbd87dbebb25386a79c11d10c2c1795d59f0cba683c9f85c846ec45975dae5"
    },
    "data/building-sources.json": {
     "bytes": 109144,
@@ -1015,6 +1015,39 @@
    "nativeTablesChecked": 14,
    "nativeVerificationSHA256": "60b698629b835e0a3afed371be02056ded07c770bd76a678e0db37155001a4f5",
    "publication": "External exactcommitrelease receipt verifies delivery, notthislocalpreparationrecord."
+  }
+ },
+ "peopleRefresh": {
+  "readOn": "2026-12-25",
+  "month": "2026-11",
+  "previousMonth": "2026-05",
+  "source": "registered people by month, the population service of CityMETER (Department of Provincial Administration)",
+  "scope": "data/areas.json: pop of the country, 77 provinces, 928 districts and 8,621 municipalities and neighbourhoods; data/grocery.json: meta.population. No store row changed; data/spatial-joins.json names the new bytes of data/grocery.json.",
+  "checks": {
+   "provincesEqualToPageInPreviousMonth": 77,
+   "districtsEqualToPageInPreviousMonth": 928,
+   "unitsWithoutPopulationBefore": 163,
+   "unitsGivenAFigure": 143
+  },
+  "priorOutputs": {
+   "data/areas.json": {
+    "bytes": 799898,
+    "sha256": "6c27fe7dfc0bb503d1a418b34059e5980e946f65f9bdd3ab763646bc159f6844"
+   },
+   "data/grocery.json": {
+    "bytes": 3549036,
+    "sha256": "33c07b062d5446bce73eb3a8c9f42ddc2e58f807d03ea8fbcfed666a549349c7"
+   }
+  },
+  "outputs": {
+   "data/areas.json": {
+    "bytes": 799887,
+    "sha256": "2eadce757b4352267b0e48788c10bd750efbb48cf952af8ae3c0dc76c35c89b5"
+   },
+   "data/grocery.json": {
+    "bytes": 3549056,
+    "sha256": "cccbde83ad11160d555abe5887d5efcf2efe785f0225b38949ecf4ea3f7871b7"
+   }
   }
  }
 }

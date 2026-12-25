@@ -19,7 +19,10 @@ test('venue updates preserve every original store coordinate, row, flag and admi
   assert.equal(sha(data.rows.map(r => [r[0], r[5], r[6]])), baseline.coordinateSHA256, 'every coordinate remains exact and in source order');
   assert.equal(sha(data.rows.map(r => [r.slice(0, 10), r.slice(11)])), baseline.immutableRowFieldsSHA256, 'only the venue index may change');
   assert.equal(sha(data.rows.map(r => [r[0], r[7], r[8]])), baseline.administrativeMembershipSHA256);
-  assert.equal(sha(readFileSync(new URL('../data/areas.json', import.meta.url))), baseline.administrativeRegistrySHA256);
+  const registry = read('data/areas.json');                    // names, codes, places and boxes stay; the people of a place change with the month
+  delete registry.country.pop;
+  for (const level of ['provinces', 'districts', 'units']) { const at = registry[level].fields.indexOf('pop'); for (const row of [registry[level].fields, ...registry[level].rows]) row.splice(at, 1); }
+  assert.equal(sha(registry), baseline.administrativeRegistryWithoutPeopleSHA256);
   assert.deepEqual(countAt(1), baseline.brandCounts);
   assert.deepEqual(countAt(2), baseline.typeCounts);
   assert.deepEqual(countAt(3), baseline.formatCounts);

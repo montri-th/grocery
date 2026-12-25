@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-brief",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.14",
+  "productVersion": "0.5.15",
   "updatedOn": "2026-10-22",
   "datasetCheckedOn": "2026-10-22",
   "language": "th-TH",
@@ -221,7 +221,7 @@
       "rule": "popShare = population of the k children ÷ population of all children of the current area, shown only when every child has a registered population",
       "word": "แค่ when round(popShare) < round(share)",
       "missing": "any child without population → ‘ยังไม่มีข้อมูลประชากรครบทุก… จึงไม่เทียบกับจำนวนคน’; never estimated",
-      "source": "registered population (ทะเบียนราษฎร พ.ค. 2569) as used by CityMETER"
+      "source": "registered population (ทะเบียนราษฎร พ.ย. 2569), the population service of CityMETER"
     },
     "defaultFocus": "auto",
     "defaultCamera": "plan preset fitted to Thailand (wider than 0.3°)",
@@ -252,7 +252,7 @@
       "share": 29.8,
       "shareDisplayed": 30,
       "populationTop": 8445076,
-      "populationTotal": 65723008,
+      "populationTotal": 65627487,
       "popShare": 12.85,
       "popShareDisplayed": 13,
       "comparison": "less"
@@ -376,7 +376,7 @@
     "states": {
       "countryAuto": {
         "focus": "top-3 provinces: their 41-sample fill, ink-chip labels with the value; store dots fade in at zoom 7–8 in their type colour",
-        "quiet": "other provinces outline-only with quiet labels; their rows are small grey dots"
+        "quiet": "other provinces keep their colour under a quiet outline, with quiet labels; their rows are small grey dots"
       },
       "all": {
         "focus": "every child filled by its sample (?areas=all); every dot in its type colour",
@@ -384,7 +384,7 @@
       },
       "provinceOrDistrict": {
         "focus": "top-k children of the level: 41-sample fill (district < zoom 12, unit < zoom 14.5), labels, coloured dots, HTML pins from zoom 14",
-        "quiet": "other children outline-only; other provinces outline-only; rows outside the focus grey"
+        "quiet": "other children keep their colour under a quiet outline; other provinces outline-only; rows outside the focus grey"
       },
       "unit": {
         "focus": "the unit's selected outline, its members' dots and pins; the reference buildings of the venues they name in blue (อาคารของสถานที่, click → venue); rounded focus massing in 3D when its bbox is < 0.08°",
@@ -644,8 +644,8 @@
       "rowsOutsideUnits": 19,
       "rowsWithoutAddress": 178,
       "rowsFlaggedOnline": 4,
-      "unitsWithoutPopulation": 163,
-      "population": 65723008,
+      "unitsWithoutPopulation": 20,
+      "population": 65627487,
       "storesPer10k": 4.2,
       "typeCounts": {
         "C_STORE": 26336,
@@ -784,7 +784,7 @@
     },
     {
       "id": "INV11",
-      "rule": "Detail only for the focused part; everything else stays visible but quiet (outline-only areas, quiet labels, grey dots without logos and outside the tab order)"
+      "rule": "Detail only for the focused part; everything else stays visible but quiet (areas keep their colour under a quiet outline, quiet labels, grey dots without logos and outside the tab order)"
     },
     {
       "id": "INV12",
@@ -952,7 +952,7 @@
     "invariants": "the venue name stays the identity; a logo never changes a row, label, coordinate or status; a missing registry only removes the boxes; collecting files is not a trademark licence"
   },
   "delivery": {
-    "cacheTag": "?v=20261225-r7 on every module and stylesheet of the page",
+    "cacheTag": "?v=20261225-r8 on every module and stylesheet of the page",
     "human": [
       "README.md",
       "PRODUCT_BRIEF.md",

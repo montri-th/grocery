@@ -68,7 +68,7 @@ test('the Aha is recomputed at province and district level, and for any filter',
   assert.equal(watthana.nouns.child, 'ย่าน');
   assert.equal(watthana.nouns.area, 'เขต');
   assert.equal(Math.round(watthana.share), 38);
-  assert.equal(Math.round(watthana.popShare), 16);
+  assert.equal(Math.round(watthana.popShare), 19);
   const makro = buildAha(m, filterRows(m.rows, {brand: 'MAKRO'}), NO_SELECTION);
   assert.equal(makro.total, 168);
   assert.equal(makro.top[0].area.code, '10');
@@ -94,15 +94,15 @@ test('stores in two overlapping units count once in the Aha share (union), while
 });
 
 test('population comparison appears only when every compared area has a registered population', () => {
-  const dusit = buildAha(m, m.rows, normalizeSelection(m, {district: D('1002')}));
-  assert.equal(dusit.popComplete, false);
-  assert.equal(dusit.popShare, null);
-  assert.equal(dusit.comparison, null);
-  assert.ok(dusit.missingPopulation >= 1);
+  const bangkhen = buildAha(m, m.rows, normalizeSelection(m, {district: D('1005')}));
+  assert.equal(bangkhen.popComplete, false);
+  assert.equal(bangkhen.popShare, null);
+  assert.equal(bangkhen.comparison, null);
+  assert.ok(bangkhen.missingPopulation >= 1);
 });
 
 test('ranking by per-capita puts areas without population last; the unit insight compares with its district', () => {
-  const kids = summarizeChildren(m, m.rows, normalizeSelection(m, {district: D('1002')}));
+  const kids = summarizeChildren(m, m.rows, normalizeSelection(m, {district: D('1005')}));
   const ranked = rankChildren(kids, 'capita');
   const firstMissing = ranked.findIndex(c => c.perCapita == null);
   assert.ok(firstMissing > 0 && ranked.slice(firstMissing).every(c => c.perCapita == null));
@@ -110,6 +110,6 @@ test('ranking by per-capita puts areas without population last; the unit insight
   const ins = buildUnitInsight(m, m.rows, normalizeSelection(m, {unit: unit.index}));
   assert.equal(ins.count, unit.api, 'the unit counts its source members (= API)');
   assert.equal(ins.rank, 1);
-  assert.ok(ins.ratio > 1.5 && ins.ratio < 2.1);
+  assert.ok(ins.ratio > 1.3 && ins.ratio < 1.9);
   assert.equal(levelNouns(m, normalizeSelection(m, {unit: unit.index})).areaName, 'ทม.แสนสุข');
 });
