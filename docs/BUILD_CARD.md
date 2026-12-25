@@ -24,11 +24,11 @@ Sources: [data/grocery.json](../data/grocery.json) and [data/areas.json](../data
 
 | Default area | Production key | Stores | Registered residents |
 |---|---|---:|---:|
-| กรุงเทพมหานคร | `BKK` | 5,310 | 5,409,726 |
-| ชลบุรี | `CBI` | 1,761 | 1,650,550 |
-| สมุทรปราการ | `SPK` | 1,157 | 1,384,800 |
+| กรุงเทพมหานคร | `BKK` | 5,435 | 5,409,726 |
+| ชลบุรี | `CBI` | 1,789 | 1,650,550 |
+| สมุทรปราการ | `SPK` | 1,173 | 1,384,800 |
 
-These are descriptive shares within the 17 chains CityMETER shows, not a census of grocery stores, a sales measure, a saturation or potential claim, or evidence of consumer behaviour. The pure API returns `{level, childLevel, area, nouns, total, brands, children, top, k, topCount, share, popComplete, popShare, populationTotal, populationTop, comparison, missingPopulation}` and never changes the rows. At the unit level there is no Aha: `buildUnitInsight` compares the unit's stores per 10,000 residents with its district and ranks it among the district's units.
+These are descriptive shares within the 65 chains and brands CityMETER shows, not a census of grocery stores, a sales measure, a saturation or potential claim, or evidence of consumer behaviour. The pure API returns `{level, childLevel, area, nouns, total, brands, children, top, k, topCount, share, popComplete, popShare, populationTotal, populationTop, comparison, missingPopulation}` and never changes the rows. At the unit level there is no Aha: `buildUnitInsight` compares the unit's stores per 10,000 residents with its district and ranks it among the district's units.
 
 If no child has a store in the filter, the panel shows the store count only (no Aha, no focus). An empty selection shows “ไม่พบสาขาตามตัวกรองนี้” with a reset action.
 
@@ -51,7 +51,7 @@ Every colour scale uses all 41 samples of the LDS family it encodes — `count` 
 
 ## Verification scope
 
-[hierarchy.test.js](../tests/hierarchy.test.js) checks selection normalisation, children that cover their parent (77 provinces sum to 27,607 stores and 65,627,487 residents), the country Aha (BKK · CBI · SPK, 30% / 13%, “less”), the recomputed Aha for ชลบุรี (79% / 63%), เขตวัฒนา (38% / 19%) and a brand filter, the k rule, the union of overlapping units, units that straddle a district border keeping their full production count (ทน.แหลมฉบัง 152, คลองบางครุ 5), the omitted population comparison of เขตดุสิต, per-capita ranking with missing population last, and the unit insight of ทม.แสนสุข. Together with the original chart/model/data/map/logo/massing tests, these formed the historical 65-test suite of release 0.1. The join update adds separate name, reference-geometry, containment and UI-contract tests; actual run scope is recorded in [VERIFICATION.md](../handoff/VERIFICATION.md). Unit tests establish numerical and source-selection behaviour; first-paint visibility, map actions, responsive Thai layout, keyboard operation, vendor failure and live deployment require their own evidence.
+[hierarchy.test.js](../tests/hierarchy.test.js) checks selection normalisation, children that cover their parent (77 provinces sum to 28,212 stores and 65,627,487 residents), the country Aha (BKK · CBI · SPK, 30% / 13%, “less”), the recomputed Aha for ชลบุรี (79% / 63%), เขตวัฒนา (38% / 19%) and a brand filter, the k rule, the union of overlapping units, units that straddle a district border keeping their full production count (ทน.แหลมฉบัง 152, คลองบางครุ 5), the omitted population comparison of เขตดุสิต, per-capita ranking with missing population last, and the unit insight of ทม.แสนสุข. Together with the original chart/model/data/map/logo/massing tests, these formed the historical 65-test suite of release 0.1. The join update adds separate name, reference-geometry, containment and UI-contract tests; actual run scope is recorded in [VERIFICATION.md](../handoff/VERIFICATION.md). Unit tests establish numerical and source-selection behaviour; first-paint visibility, map actions, responsive Thai layout, keyboard operation, vendor failure and live deployment require their own evidence.
 
 ## Store, venue and building evidence — 2026-10-22 join update
 

@@ -37,36 +37,36 @@
  * per level (the back button goes up a level), restored on load. Core data first; the map (MapLibre from a CDN), province geometry,
  * building joins and store details are independent and retryable.
  */
-import {buildModel, filterRows, hasPoint, unitName, districtNoun, unitNoun, perCapita, brandCount, withNoun} from './model.js?v=20261225-r2';
-import {NO_SELECTION, normalizeSelection, levelOf, parentSelection, areaRows, childrenOf, summarizeChildren, rankChildren, buildAha, levelNouns, areaKey, CHILD_LEVEL} from './hierarchy.js?v=20261225-r2';
-import {buildScale, classify, formatMetric, METRICS} from './scales.js?v=20261225-r2';
-import {rampHTML} from './ramp-legend.js?v=20261225-r2';
-import {renderInsightChart} from './charts.js?v=20261225-r2';
-import {loadMapLibrary} from './vendors.js?v=20261225-r2';
-import {installStorePins, LOGO_MIN_ZOOM, MAX_PINS} from './pins.js?v=20261225-r2';
-import {installStoresLayer, STORE_LAYERS} from './stores-layer.js?v=20261225-r2';
-import {installAreaLayers, installAreaLabels, FILL_MAX_ZOOM, LABEL_MAX_ZOOM, bboxOfFeature, firstLineLayerId} from './area-layers.js?v=20261225-r2';
-import {configureBrandLogos, brandLogoMarkup} from './brand-logos.js?v=20261225-r2';
-import {configureVenueLogos} from './venue-logos.js?v=20261225-r2';
-import {typeMix, brandMix, buildUnitProfile, buildVenueProfile, buildStoreDetail} from './profile-model.js?v=20261225-r2';
-import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20261225-r2';
-import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './map-style.js?v=20261225-r2';
-import {installMassing, outerRings} from './massing.js?v=20261225-r2';
-import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261225-r2';
-import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js?v=20261225-r2';
+import {buildModel, filterRows, hasPoint, unitName, districtNoun, unitNoun, perCapita, brandCount, withNoun} from './model.js?v=20261226-r1';
+import {NO_SELECTION, normalizeSelection, levelOf, parentSelection, areaRows, childrenOf, summarizeChildren, rankChildren, buildAha, levelNouns, areaKey, CHILD_LEVEL} from './hierarchy.js?v=20261226-r1';
+import {buildScale, classify, formatMetric, METRICS} from './scales.js?v=20261226-r1';
+import {rampHTML} from './ramp-legend.js?v=20261226-r1';
+import {renderInsightChart} from './charts.js?v=20261226-r1';
+import {loadMapLibrary} from './vendors.js?v=20261226-r1';
+import {installStorePins, LOGO_MIN_ZOOM, MAX_PINS} from './pins.js?v=20261226-r1';
+import {installStoresLayer, STORE_LAYERS} from './stores-layer.js?v=20261226-r1';
+import {installAreaLayers, installAreaLabels, FILL_MAX_ZOOM, LABEL_MAX_ZOOM, bboxOfFeature, firstLineLayerId} from './area-layers.js?v=20261226-r1';
+import {configureBrandLogos, brandLogoMarkup} from './brand-logos.js?v=20261226-r1';
+import {configureVenueLogos} from './venue-logos.js?v=20261226-r1';
+import {typeMix, brandMix, buildUnitProfile, buildVenueProfile, buildStoreDetail} from './profile-model.js?v=20261226-r1';
+import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20261226-r1';
+import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './map-style.js?v=20261226-r1';
+import {installMassing, outerRings} from './massing.js?v=20261226-r1';
+import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261226-r1';
+import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js?v=20261226-r1';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {createSubLevel, districtOfCode, provinceOfCode, fitArea} from './sublevel.js';
 import {buildOutletModel, buildSubProfile, levelClasses} from './outlet-level.js';
-import {trendAt} from './trend-view.js?v=20261225-r2';
+import {trendAt} from './trend-view.js?v=20261226-r1';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {LANG} from './shell/i18n.js';
 import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
-import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261225-r2';
-import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20261225-r2';
-import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20261225-r2';
-import {installVenueXray} from './venue-xray.js?v=20261225-r2';
-import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20261225-r2';
+import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261226-r1';
+import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20261226-r1';
+import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20261226-r1';
+import {installVenueXray} from './venue-xray.js?v=20261226-r1';
+import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20261226-r1';
 import {installSiteCampus, installPlaceBuildings, buildingWords, CAMPUS_LAYER} from './shell/venue-campus.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
@@ -527,7 +527,7 @@ function renderPanel() {
     const r = rowByKey(state.panel.id);
     const d = buildStoreDetail(m, r, state.filtered);
     if (d) {
-      const detail = r.supplemental ? {key: r.key, value: r.localDetail} : state.storeDetail?.key === r.key ? state.storeDetail : null;
+      const detail = r.localDetail ? {key: r.key, value: r.localDetail} : state.storeDetail?.key === r.key ? state.storeDetail : null;
       html = renderStore(d, {detail: detail?.value, detailError: detail?.error, building: loneFact() || buildingFact(state.spatial.summary, state.spatial.loading), buildingReference: referenceBuildingFact(state.spatial.summary), districtLabel: districtLabel(d.district), unitLabel, placeOf});
       if (!detail) loadStoreDetail(r);
     }
@@ -542,7 +542,7 @@ function renderPanel() {
       summary: {...summary, focusCount: focusRows.length, focusBrands: brandCount(focusRows)},
       ranking: state.compare.ranked, nouns: {...nouns, childPictogram: {province: 'province', district: 'district', unit: 'area'}[state.compare.childLevel] || 'area'},
       typeMix: typeMix(m, state.scopeRows), brandMix: brandMix(m, state.scopeRows), asOf: m.meta?.asOf || '', apiTotal: m.meta?.apiTotal || m.rows.length,
-      refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows,
+      refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows, register: m.meta?.registerReadOn ? {readOn: m.meta.registerReadOn, rows: m.meta.registerRows, snapshot: m.meta.snapshotRows} : null,
     });
     renderMapAha();
   } else {
@@ -596,7 +596,7 @@ function prepareSpatialSelection({retry = false} = {}) {
 }
 
 function loadStoreDetail(r) {
-  if (r.supplemental) {
+  if (r.localDetail) {
     state.storeDetail = {key: r.key, value: r.localDetail};
     return;
   }
@@ -859,7 +859,7 @@ function renderTable() {
   const m = M(), pageSize = 25, start = state.page * pageSize, rs = state.rows.slice(start, start + pageSize);
   $('result-rows').innerHTML = rs.map(r => {
     const v = r.v >= 0 ? m.venues[r.v] : null;
-    const src = m.sources[r.s];
+    const src = r.proof || m.sources[r.s];
     return `<tr><td><button type="button" class="row-name brand-row" data-id="${esc(r.key)}">${brandLogoMarkup(r.brand, {formatLogoKey: r.formatLogoKey})}<span>${esc(r.brand)}</span></button><small>${esc(r.name)}</small></td>
       <td><i class="category-swatch type-${esc(r.type)}" aria-hidden="true"></i> ${esc(m.types[r.t].th)}</td>
       <td>${esc(placeOf(r))}</td>
@@ -1488,6 +1488,7 @@ const PARTIAL = {
   'subareas': ['ขอบเขตแขวง/ตำบล', 'หน้านี้แสดงได้ถึงระดับเขต/อำเภอ ตัวเลขของเขต/อำเภอยังครบ', 'Subdistrict outlines', 'The page goes down to districts only; the figures of a district are complete'],
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
   'data/brand-logos.json': ['โลโก้แบรนด์', 'แสดงชื่อแทนโลโก้', 'Brand logos', 'Names are shown instead of logos'],
+  'data/register-refresh.json': ['สาขาจากทะเบียนวิจัย', 'แสดงเฉพาะสาขาจากข้อมูลชุดเดิมของ CityMETER', 'Stores from the research register', 'Only the stores of the earlier CityMETER data are shown'],
   'data/venue-logos.json': ['โลโก้สถานที่', 'แสดงชื่อแทนโลโก้', 'Venue logos', 'Names are shown instead of logos'],
   'trend': ['คนในพื้นที่รายเดือน', 'ไม่แสดงคนรายเดือนของพื้นที่ ตัวเลขสาขาและประชากรในแผงยังครบ', 'People in the area by month', 'The monthly count of people in the area is not shown; the store and population figures in the panel are complete'],
 };
@@ -1499,12 +1500,12 @@ function partial(key) {
 
 async function init() {
   try {
-    const resources = ['data/grocery.json', 'data/areas.json', 'data/geo/provinces.json', 'data/brand-logos.json', 'data/venue-logos.json', 'data/retail-refresh.json'];
+    const resources = ['data/grocery.json', 'data/areas.json', 'data/geo/provinces.json', 'data/brand-logos.json', 'data/venue-logos.json', 'data/retail-refresh.json', 'data/register-refresh.json'];
     const results = await Promise.allSettled(resources.map(r => fetchJSON(r)));
     for (const i of [0, 1, 5]) if (results[i].status === 'rejected') throw results[i].reason;
     // A file that did not load is said on the page (citymeter-shell 0.6.0).
     resources.forEach((r, i) => { if (results[i].status === 'rejected') partial(r); });
-    state.model = buildModel(results[0].value, results[1].value, results[5].value);
+    state.model = buildModel(results[0].value, results[1].value, results[5].value, results[6].status === 'fulfilled' ? results[6].value : null);
     if (results[2].status === 'fulfilled' && validProvinceFrames(results[2].value)) state.provinceGeo = results[2].value;
     else { state.provinceGeo = {type: 'FeatureCollection', features: []}; console.warn('Province frames unavailable', results[2].reason || 'invalid'); }
     const coverage = configureBrandLogos(results[3].status === 'fulfilled' ? results[3].value : {brands: []}, state.model.brands.map(b => ({brand: b.name})));
@@ -1513,7 +1514,7 @@ async function init() {
     if (!venueLogos.complete) console.warn('Venue logo registry', venueLogos);
 
     const m = state.model;
-    fillSelect('brand', m.brands.map(b => [b.id, b.name]), 'ทุกแบรนด์');
+    fillSelect('brand', m.brands.filter(b => !b.closed).map(b => [b.id, b.name]), 'ทุกแบรนด์');
     fillSelect('type', m.types.map(t => [t.id, t.th]), 'ทุกประเภท');
     fillSelect('format', m.formatOptions.map(f => [f.id, f.name]), 'ทุกรูปแบบ');
     fillSelect('province', [...m.provinces].sort((a, b) => a.name.localeCompare(b.name, 'th')).map(p => [p.abbr, p.name]), 'ทุกจังหวัด');

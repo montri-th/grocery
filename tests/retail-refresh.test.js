@@ -6,7 +6,7 @@ import {readJSON} from './helpers.js';
 import {buildModel, filterRows, brandCount} from '../js/model.js';
 import {buildStoreDetail, describeStatus, describeGeometry, brandMix} from '../js/profile-model.js';
 import {renderStore, renderOverview, renderFilterChips} from '../js/panel.js';
-import {configureBrandLogos} from '../js/brand-logos.js?v=20261225-r2';
+import {configureBrandLogos} from '../js/brand-logos.js?v=20261226-r1';
 
 const grocery = readJSON('data/grocery.json'), areas = readJSON('data/areas.json');
 const fixture = readJSON('tests/fixtures/retail-refresh.json');
@@ -119,7 +119,7 @@ test('supplemental detail is local and cannot issue a request with a nonexistent
     context.loadDetail(row); assert.equal(state.storeDetail.key, row.key); assert.equal(state.storeDetail.value, row.localDetail);
   }
   assert.equal(calls, 0);
-  assert.match(app, /const detail = r\.supplemental \? \{key: r\.key, value: r\.localDetail\}/, 'first render uses local address without an async loading placeholder');
+  assert.match(app, /const detail = r\.localDetail \? \{key: r\.key, value: r\.localDetail\}/, 'first render uses local address without an async loading placeholder');
   assert.match(app, /for \(const i of \[0, 1, 5\]\)/, 'the tracked refresh file is required, not silently omitted');
 });
 

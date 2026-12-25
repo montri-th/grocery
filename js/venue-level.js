@@ -18,8 +18,8 @@
  * Neither is a tenancy claim, a height measurement or a reason to move a point.
  * Pure functions: no DOM, no map — tested in tests/venue-level.test.js.
  */
-import {outerRings} from './massing.js?v=20261225-r2';
-import {referenceStoreKeys} from './spatial-store.js?v=20261225-r2';
+import {outerRings} from './massing.js?v=20261226-r1';
+import {referenceStoreKeys} from './spatial-store.js?v=20261226-r1';
 
 export const EVIDENCE = Object.freeze({reference: 'venue_reference', point: 'point_inside'});
 /** Display-only height for an extruded footprint without a source height (never quoted as a fact). */

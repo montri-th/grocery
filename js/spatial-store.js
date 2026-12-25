@@ -71,7 +71,7 @@ export function selectSpatialBuildings(model, rows, peek, references = null) {
   for (const row of rows) {
     const code = model.provinces[row.p]?.code;
     const data = code ? peek(code) : null;
-    const match = data?.stores?.[row.key];
+    const match = row.moved ? null : data?.stores?.[row.key];   // the join was made for the former point of a corrected store
     const feature = match?.status === 'point_inside' && match.buildingId ? data.byId.get(String(match.buildingId)) : null;
     if (feature) {
       const id = String(feature.id ?? feature.properties.buildingId);

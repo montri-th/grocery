@@ -4,7 +4,7 @@
  "formatsUpdatedOn": "2026-10-25",
  "version": "2026-10-22-r1",
  "createdOn": "2026-10-22",
- "count": 17,
+ "count": 52,
  "publicationBasis": {
   "kind": "user_requested_brand_identity_display",
   "scope": "Identify brands in the owner-requested public CityMETER Grocery demo: store pins, lists and details.",
@@ -356,6 +356,715 @@
     "width": 220.0,
     "height": 19.0
    }
+  },
+  {
+   "brand": "LOCAL_AMPORN_DEPARTMENT_STORE",
+   "name": "อัมพรดีพาร์ทเมนท์สโตร์",
+   "file": "amporn-department-store.png",
+   "sha256": "1466df1ad3334a3209ada9763b7a2fe056d09fad9d907dcd5bded56a13ec49ed",
+   "bytes": 12978,
+   "mime": "image/png",
+   "sourcePage": "https://ampornayutthaya.com/ourstory.php",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#E5E9E6",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 807.0,
+    "height": 203.0
+   }
+  },
+  {
+   "brand": "LOCAL_BEST_PATTAYA",
+   "name": "เบสท์ ซูเปอร์มาร์เก็ต พัทยา",
+   "file": "best-pattaya.png",
+   "sha256": "96f38e2a1e3642405bab15c9822249c9251dfd435f3b2dc392acc799583c9086",
+   "bytes": 7101,
+   "mime": "image/png",
+   "sourcePage": "https://www.bestpattaya.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 4.02,
+    "y": 36.02,
+    "width": 135.72,
+    "height": 69.09
+   }
+  },
+  {
+   "brand": "LOCAL_CHAIPONG_PLAZA",
+   "name": "ชัยพงษ์พลาซ่า",
+   "file": "chaipong_plaza.jpg",
+   "sha256": "ee6491db73a5e8f0705c78a13734e8ecdb41af44bed788e2f0a818a5ca6c2f61",
+   "bytes": 7802,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/ChaipongPlaza/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 3.45,
+    "y": 51.5,
+    "width": 248.2,
+    "height": 153.38
+   }
+  },
+  {
+   "brand": "LOCAL_CHAISAENG",
+   "name": "ไชยแสง",
+   "file": "chaisaeng-department-store.jpg",
+   "sha256": "5e465fc7ca9e80f7ff5ee83128ab4c0961a827bf985b87189f417c1a34d9ba2e",
+   "bytes": 28912,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/chaisaeng.singburi/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 47.1,
+    "y": 141.15,
+    "width": 569.56,
+    "height": 409.36
+   }
+  },
+  {
+   "brand": "LOCAL_CHALOEM_THAI_DEPARTMENT_STORE",
+   "name": "เฉลิมไทยดีพาร์ทเมนท์สโตร์",
+   "file": "chaloem-thai.png",
+   "sha256": "a04a75ab70c2462473dc1f1381ca7d47867797b376ab7e84e28f378a7af82ce0",
+   "bytes": 69473,
+   "mime": "image/png",
+   "sourcePage": "https://chalermthaishoppingmall.com/",
+   "assetURL": null,
+   "status": "ใช้โลโก้โครงการ/แบนเนอร์ร่วม",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#E5E9E6",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 298.0,
+    "height": 298.0
+   }
+  },
+  {
+   "brand": "LOCAL_DEAR_TUMMY",
+   "name": "เดียร์ ทัมมี่",
+   "file": "dear-tummy.png",
+   "sha256": "c4bd04703cfe965e07ce36d2f3b142d2fe485c3881fe3b1efba7a9cd2017a7bf",
+   "bytes": 11632,
+   "mime": "image/png",
+   "sourcePage": "https://dear-tummy.com/en/contact",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#E5E9E6",
+   "viewportCrop": {
+    "x": 25.43,
+    "y": 8.4,
+    "width": 164.81,
+    "height": 75.11
+   }
+  },
+  {
+   "brand": "LOCAL_DIANA_DEPARTMENT_STORE",
+   "name": "ไดอาน่า",
+   "file": "diana_department_store.jpg",
+   "sha256": "da8aa43212817dc73f4fca0497b4e9b8cc6f5d4acfa9e4c7d28516a00de288e3",
+   "bytes": 43319,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ใช้โลโก้โครงการ/แบนเนอร์ร่วม",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FEFEFE",
+   "viewportCrop": {
+    "x": 141.93,
+    "y": 99.13,
+    "width": 356.54,
+    "height": 440.54
+   }
+  },
+  {
+   "brand": "LOCAL_FAIRY_PLAZA",
+   "name": "แฟรี่พลาซ่า",
+   "file": "fairy_plaza.jpg",
+   "sha256": "b96e83143dd84357c0f3997ab3333f3dc7a50aa50a36f2b544c8449e0be67b00",
+   "bytes": 276974,
+   "mime": "image/jpeg",
+   "sourcePage": "https://fairyplaza.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#E8E8E8",
+   "viewportCrop": {
+    "x": 316.0,
+    "y": 498.0,
+    "width": 1144.0,
+    "height": 807.0
+   }
+  },
+  {
+   "brand": "LOCAL_FOOD_PROMART",
+   "name": "Food Promart",
+   "file": "food-promart.jpg",
+   "sha256": "aa2e3c67834e0643093d78b289e591d2b7316017160d8db20d2fb3d36bf404c3",
+   "bytes": 6800,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#EE5722",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 200.0,
+    "height": 200.0
+   }
+  },
+  {
+   "brand": "LOCAL_FRIENDSHIP_SUPERMARKET_PATTAYA",
+   "name": "เฟรนด์ชิพ ซูเปอร์มาร์เก็ต พัทยา",
+   "file": "friendship-supermarket-pattaya.png",
+   "sha256": "bcc232c8e8d9da76fdb7e9e3aaf2a7ad965d1dcc25b6650aa1d7bb16834623f8",
+   "bytes": 65782,
+   "mime": "image/png",
+   "sourcePage": "https://friendshipmart.com/about-us/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 13.86,
+    "y": 18.86,
+    "width": 1775.28,
+    "height": 1326.28
+   }
+  },
+  {
+   "brand": "LOCAL_GOLDEN_PLACE",
+   "name": "โกลเด้น เพลซ",
+   "file": "golden-place.png",
+   "sha256": "e35dd605c5c9dda9d756efe8760a9f455b7c21a44cf740ce10a064bbdf878b31",
+   "bytes": 3327,
+   "mime": "image/png",
+   "sourcePage": "https://www.goldenplace.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 400.0,
+    "height": 42.0
+   }
+  },
+  {
+   "brand": "LOCAL_HOKKEE",
+   "name": "ฮกกี่",
+   "file": "hokkee.png",
+   "sha256": "e3fd4d68b8dad6b6322f8beeddf0a496cef1e9ee53185bf666db3fba06e746e7",
+   "bytes": 35052,
+   "mime": "image/png",
+   "sourcePage": "https://www.hokkee.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 31.24,
+    "y": 31.24,
+    "width": 1477.52,
+    "height": 1547.52
+   }
+  },
+  {
+   "brand": "LOCAL_JAMPHA",
+   "name": "แจ่มฟ้าเซฟมาร์ท",
+   "file": "jampha-savemart.png",
+   "sha256": "69965025a1ff1eef72aec46c087232a9e513906496cd587da2bc84f363e69161",
+   "bytes": 21271,
+   "mime": "image/png",
+   "sourcePage": "https://jampha.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 468.0,
+    "height": 208.0
+   }
+  },
+  {
+   "brand": "LOCAL_KALASIN_PLAZA",
+   "name": "กาฬสินธุ์พลาซ่า",
+   "file": "kalasin_plaza.png",
+   "sha256": "2993b6a5c2382a65bb4ed13b2796c3bec4efb3d46fcd733adc6d05c4bf2a37fe",
+   "bytes": 115609,
+   "mime": "image/png",
+   "sourcePage": "https://kalasinplaza.com/about",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 800.0,
+    "height": 800.0
+   }
+  },
+  {
+   "brand": "LOCAL_KANOCKAN_DEPARTMENT_STORE",
+   "name": "กนกกาญจน์ ดีพาร์ทเม้นสโตร์",
+   "file": "kanockan-department-store.jpg",
+   "sha256": "ae21edc54c2965d9e5efeb7ef37ce2c36a322c44661f9ccd339dd12279391c9f",
+   "bytes": 31773,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/profile.php?id=100010261515352",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 87.9,
+    "y": 95.55,
+    "width": 518.99,
+    "height": 530.24
+   }
+  },
+  {
+   "brand": "LOCAL_LEMON_FARM",
+   "name": "เลมอนฟาร์ม",
+   "file": "lemon-farm.jpg",
+   "sha256": "8824c97c69fd04b6fc57efce54aad7d8644ff1d037376a1726c1621a2a23a872",
+   "bytes": 54750,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.lemonfarm.com/storelocator/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 60.38,
+    "y": 21.0,
+    "width": 591.5,
+    "height": 186.81
+   }
+  },
+  {
+   "brand": "LOCAL_MAX_MART",
+   "name": "แมกซ์มาร์ท",
+   "file": "max-mart.jpg",
+   "sha256": "4e63a46bd100199da575627af2e9626ad584e2c1cf62173042f67906380d322e",
+   "bytes": 7182,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#91BE3F",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 200.0,
+    "height": 200.0
+   }
+  },
+  {
+   "brand": "LOCAL_MOTHER_MARKET",
+   "name": "มาเธอร์",
+   "file": "mother_supermarket.jpg",
+   "sha256": "dc93c82daa128243e7fb09b22e48494c016e239185d619cadb9321c58ae09354",
+   "bytes": 40748,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/mothersupermarketkrabi",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FAF6EA",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 720.0,
+    "height": 720.0
+   }
+  },
+  {
+   "brand": "LOCAL_OCEAN_CHUMPHON_DEPARTMENT",
+   "name": "โอเชี่ยน ชุมพร",
+   "file": "ocean_chumphon.png",
+   "sha256": "8d8efca3181305f65a044f0c2fcd665fea2afe5a5c0b77373d7992eb76cb508f",
+   "bytes": 79285,
+   "mime": "image/png",
+   "sourcePage": "https://www.oceanchumphon.com/oceanmember",
+   "assetURL": null,
+   "status": "ใช้โลโก้โครงการ/แบนเนอร์ร่วม",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 35.06,
+    "y": 57.06,
+    "width": 698.88,
+    "height": 688.88
+   }
+  },
+  {
+   "brand": "LOCAL_ODEAN_HATYAI",
+   "name": "โอเดียน แฟชั่นมอลล์",
+   "file": "odean_fashion_mall.jpg",
+   "sha256": "863699ce16e3b6dc5d7b10b409e47cdc355c1ebbe5c96ae868725eff4f3523d7",
+   "bytes": 68766,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/odeanfashionmall.hatyai",
+   "assetURL": null,
+   "status": "ใช้โลโก้โครงการ/แบนเนอร์ร่วม",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 720.0,
+    "height": 720.0
+   }
+  },
+  {
+   "brand": "LOCAL_PHUKET_GROCERY",
+   "name": "ภูเก็ตโกรเซอรี่",
+   "file": "phuket-grocery.jpg",
+   "sha256": "49bf3d5cb416a3cb5a44939ccc2b212581cdd27d375d3b317b3942c49848e9c4",
+   "bytes": 30287,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/G.phuketgrocery/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#0EB2B3",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 720.0,
+    "height": 720.0
+   }
+  },
+  {
+   "brand": "LOCAL_SAHATHAI_SURAT",
+   "name": "สหไทย สุราษฎร์ธานี",
+   "file": "sahathai_suratthani.jpg",
+   "sha256": "eb5fcdefc6f5681172db3fc7dfcfcf33857db2724d5a451ee6ab3fb50c45df36",
+   "bytes": 28979,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#EA2328",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 512.0,
+    "height": 512.0
+   }
+  },
+  {
+   "brand": "LOCAL_SENTOSA",
+   "name": "เซ็นโทซ่า",
+   "file": "sentosa-khon-kaen.jpg",
+   "sha256": "6e4e21b8a5fbc5701908f2e09c443549ffb5f51c4508c50ec7b6c67f2351b499",
+   "bytes": 8397,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#C70005",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 200.0,
+    "height": 200.0
+   }
+  },
+  {
+   "brand": "LOCAL_SEREE_LAMPANG",
+   "name": "เสรีสรรพสินค้า",
+   "file": "seree_lampang_white.png",
+   "sha256": "4e9f3dcc94f69e8855f8112900622396aee90c3ec538d372b53fc2ba01e12b95",
+   "bytes": 11272,
+   "mime": "image/png",
+   "sourcePage": "https://sereelampang.com/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 30.3,
+    "y": 16.24,
+    "width": 439.4,
+    "height": 134.71
+   }
+  },
+  {
+   "brand": "LOCAL_SERMTHAI",
+   "name": "เสริมไทย",
+   "file": "sermthai_complex_white.png",
+   "sha256": "9470ddb5eb888f04584a7f54f99773db0ff1b080c5f41ca6f041b62e951488f0",
+   "bytes": 28599,
+   "mime": "image/png",
+   "sourcePage": "https://sermthai.com/",
+   "assetURL": null,
+   "status": "ใช้โลโก้โครงการ/แบนเนอร์ร่วม",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 10.91,
+    "y": 0.0,
+    "width": 930.38,
+    "height": 330.0
+   }
+  },
+  {
+   "brand": "LOCAL_SUNEE_SUPERMARKET",
+   "name": "สุนีย์ซุปเปอร์มาร์เก็ต",
+   "file": "sunee_supermarket.jpg",
+   "sha256": "2026a38615d2a4dc2b566f807b27c76c3aaf18ae0896d54afb20c56a9a35fdb4",
+   "bytes": 49202,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 554.0,
+    "height": 554.0
+   }
+  },
+  {
+   "brand": "LOCAL_SUNSHINE_MARKET",
+   "name": "Sunshine Market",
+   "file": "sunshine-market.png",
+   "sha256": "ba8d826f4f62b669fd990b9ef74883e90726778a8860210006dc5a2aff556454",
+   "bytes": 152107,
+   "mime": "image/png",
+   "sourcePage": "https://sunshinemarket.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#E5E9E6",
+   "viewportCrop": {
+    "x": 6.95,
+    "y": 33.95,
+    "width": 574.47,
+    "height": 531.35
+   }
+  },
+  {
+   "brand": "LOCAL_SURIN_PLAZA",
+   "name": "สุรินทร์พลาซ่า",
+   "file": "surin_plaza.jpg",
+   "sha256": "7981444636940221909e46c11e8267064aafe46d97c0897ea01c90e5f91bd94f",
+   "bytes": 116832,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#EF5323",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 1280.0,
+    "height": 1280.0
+   }
+  },
+  {
+   "brand": "LOCAL_TOPLAND",
+   "name": "ท็อปแลนด์",
+   "file": "topland_plaza.jpg",
+   "sha256": "0cbb50d008a5a590f834b823be6d0e5cab7d3131277eac60c3a9fd5310f854bf",
+   "bytes": 42800,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.facebook.com/ToplandPlazaPhitsanulok/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 21.73,
+    "y": 51.88,
+    "width": 694.98,
+    "height": 632.88
+   }
+  },
+  {
+   "brand": "LOCAL_TURTLE_SHOP",
+   "name": "Turtle Shop",
+   "file": "turtle-shop.jpg",
+   "sha256": "cf837eaeee1250704a205762d429ae9476e7790d34f087e5ae73a2f5e29f865f",
+   "bytes": 4928,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#161616",
+   "viewportCrop": {
+    "x": 29.4,
+    "y": 28.9,
+    "width": 141.2,
+    "height": 141.7
+   }
+  },
+  {
+   "brand": "LOCAL_VITHEETHEP",
+   "name": "วิถีเทพสรรพสินค้า",
+   "file": "vitheethep.jpg",
+   "sha256": "0269469042bfd2da0772f07c24aeca964d690b77778fe9096b5eb7d5ac1c8adb",
+   "bytes": 65083,
+   "mime": "image/jpeg",
+   "sourcePage": "https://vitheethep.com/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 959.0,
+    "height": 956.38
+   }
+  },
+  {
+   "brand": "LOCAL_VOGUE_KRABI",
+   "name": "โวค กระบี่",
+   "file": "vogue_krabi.jpg",
+   "sha256": "1de7c7c4efe5009b8c29e6ad5ce45c76a2693880ce2872fa47ee792026bc9522",
+   "bytes": 91358,
+   "mime": "image/jpeg",
+   "sourceSite": "page.line.me",
+   "sourceWithheld": "line_id",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 149.72,
+    "y": 138.12,
+    "width": 347.36,
+    "height": 314.96
+   }
+  },
+  {
+   "brand": "LOCAL_WAN_SUPERSTORE_RAYONG",
+   "name": "วรรณ ซุปเปอร์สโตร์",
+   "file": "wan-superstore-rayong.jpg",
+   "sha256": "60712d16317f342f33ee6942c8b1d1eb2577114de5775c8eaea9c81f0eea27c4",
+   "bytes": 32572,
+   "mime": "image/jpeg",
+   "sourcePage": "https://www.wan-rayong.com/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#FFFFFF",
+   "viewportCrop": {
+    "x": 26.4,
+    "y": 27.8,
+    "width": 690.94,
+    "height": 342.18
+   }
+  },
+  {
+   "brand": "LOCAL_WISHCO",
+   "name": "วิชโก้",
+   "file": "wishco.png",
+   "sha256": "d3168756dfe8396e9292241f4b814cdf5cadc6710b0e65392210f296d34ef20c",
+   "bytes": 31696,
+   "mime": "image/png",
+   "sourcePage": "https://wishco.com/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#0072BB",
+   "viewportCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 440.0,
+    "height": 220.0
+   }
+  },
+  {
+   "brand": "LOPIA",
+   "name": "LOPIA",
+   "file": "lopia.svg",
+   "sha256": "fa54820088142bf5b4f1d1362b8df1059e8fa85d80a33c29c8abfdd5d21e7ea2",
+   "bytes": 6834,
+   "mime": "image/svg+xml",
+   "sourcePage": "https://lopia.co.th/",
+   "assetURL": null,
+   "status": "ได้ไฟล์จากแบรนด์",
+   "checkedOn": "2026-12-26",
+   "notes": "",
+   "background": "#182327",
+   "viewportCrop": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 233.0,
+    "height": 150.0
+   }
   }
  ],
  "issues": [],
@@ -414,8 +1123,8 @@
     ],
     "sourcePageCTM": [
      1.0217,
-     -3.77e-7,
-     -3.77e-7,
+     -3.77e-07,
+     -3.77e-07,
      0.41667,
      298.68,
      314.4
@@ -428,6 +1137,26 @@
     "checkedOn": "2026-10-25",
     "result": "Compared original source page and complete standalone light/dark renders. Use light backing for black place lettering."
    }
+  }
+ ],
+ "registerCount": 35,
+ "registerUpdatedOn": "2026-12-26",
+ "registerHeld": [
+  {
+   "brand": "LOCAL_FRIDAY_UTTARADIT",
+   "reason": "the file is not published by the brand itself"
+  },
+  {
+   "brand": "LOCAL_ROI_ET_PLAZA",
+   "reason": "the file is not published by the brand itself"
+  },
+  {
+   "brand": "LOCAL_SAHATHAI_NAKHON",
+   "reason": "the file is not published by the brand itself"
+  },
+  {
+   "brand": "LOCAL_SIRIBAN_TRANG",
+   "reason": "the file is not published by the brand itself"
   }
  ]
 }

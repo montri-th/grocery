@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Grocery — where grocery stores concentrate against where people live, from the country down to local administrations and Bangkok Locales",
-  "productVersion": "0.5.15",
+  "productVersion": "0.5.16",
   "updatedOn": "2026-10-22",
   "derivedFrom": "CityMETER Luxury Brands 0.5.0 (same layout, design system and handoff structure)",
   "ldsVersion": "0.9.7",
@@ -72,7 +72,7 @@
     "venueBuildings": "joined-buildings layers (js/spatial-layer.js) in --map-active-layer / --map-selected-stroke: อาคารของสถานที่ (venue_reference, 29 venues) at district/unit/venue level and อาคารตามพิกัดสาขา (point_inside) for a selected store or venue; the x-ray solid uses the same roles"
   },
   "brandIdentity": {
-    "sources": "17 brands: 14 official sources, 3 retailer/reference; source artwork embedded unchanged, outer whitespace cropped in viewport only; backplates measured from the artwork",
+    "sources": "17 first brands: 14 official sources, 3 retailer/reference; 35 brands of the research register, each with its own file from the brand itself; source artwork embedded unchanged, outer whitespace cropped in viewport only; backplates measured from the artwork",
     "fallback": "visible brand names and accessible marker labels retained; logos are identity, not a metric or endorsement",
     "manifest": "assets/brand-logos-manifest.json"
   },

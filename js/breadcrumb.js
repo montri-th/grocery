@@ -7,7 +7,7 @@
  * its production deep link `/v3/citymeter/{province}[/D/{district} | /M/{DOLA code} | /L/{locale uuid}]?d=grocery`;
  * a venue is the last crumb, with no production link; a store is the panel heading, never a crumb.
  */
-import {unitName, districtNoun} from './model.js?v=20261225-r2';
+import {unitName, districtNoun} from './model.js?v=20261226-r1';
 import {levelWord} from './shell/subareas.js';
 import {buildBreadcrumb as shellBreadcrumb, renderBreadcrumb, breadcrumbText} from './shell/breadcrumb.js';
 
