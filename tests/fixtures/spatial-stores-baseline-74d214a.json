@@ -5,19 +5,19 @@
   "provinces": {
     "10": {
       "sourceStores": 5310,
-      "storesCanonicalSHA256": "5853c5f5f553022041d3526e6af6f357ea46cc57201d3f799d1876d125ad1f39"
+      "storesCanonicalSHA256": "4add8a4c54542eb2c29414da2042316d292ddcecb4579e0f04cb5d692bcad172"
     },
     "11": {
       "sourceStores": 1157,
-      "storesCanonicalSHA256": "ed3ac0531f16b4022d9e8335dfcab7a42385d27c4233c02c1336fbdd7cb98036"
+      "storesCanonicalSHA256": "627c0918972a9519593274407f161bad84084334830d783bcb7e4be2d6aeb837"
     },
     "12": {
       "sourceStores": 1077,
-      "storesCanonicalSHA256": "f0f34c544b0eda235c48c15f31763020f9dbad1a8156b61687182d94e91c6536"
+      "storesCanonicalSHA256": "3233953051e46765c46da51ca99c65a89d1841f80365cb1f1b26fef07d6b0333"
     },
     "13": {
       "sourceStores": 987,
-      "storesCanonicalSHA256": "77004a5363be4b6e131288dd81ee4e1fdf089d142c1758828235144180f907ff"
+      "storesCanonicalSHA256": "e26b8dca5e648caaa23c22ac76ec218bd99e731436f4c5c232bc4e7bd2fa2db8"
     },
     "14": {
       "sourceStores": 445,
@@ -61,7 +61,7 @@
     },
     "24": {
       "sourceStores": 322,
-      "storesCanonicalSHA256": "d3eb2502c0e835f9cbfced9c9cf32950e745c4f72511e4355dc87467548dd9b7"
+      "storesCanonicalSHA256": "862627781fe9aa8e2ff7512f40a23696a8ae9df171e2f85ab748791b885ac3dd"
     },
     "25": {
       "sourceStores": 227,
@@ -237,11 +237,11 @@
     },
     "73": {
       "sourceStores": 554,
-      "storesCanonicalSHA256": "20dea3222d554d84020a6f07b58c361c8aac183838d62b368343dccb932de68e"
+      "storesCanonicalSHA256": "048a3c5ce611862562cf7c1e4abb077c9cfffbbfa18d7ce8f3e50505f5ec094a"
     },
     "74": {
       "sourceStores": 475,
-      "storesCanonicalSHA256": "037a1d9b391274ed1386599954b5a16f29f1c5445e66dee2ad8cdeb245676983"
+      "storesCanonicalSHA256": "a7b925804a5a2e7967a969847bfd0eb5d3f05540818f46acdbe8f3e29ad3d1c5"
     },
     "75": {
       "sourceStores": 84,
@@ -311,5 +311,18 @@
       "sourceStores": 82,
       "storesCanonicalSHA256": "ff80407d6c7947d6c425cf3cdb5b50f7cffdc97d37b39a7b1209419766a8047a"
     }
+  },
+  "publicationRevision": {
+    "on": "2026-12-25",
+    "why": "links named in words, source pages with contact details named by their site, and the id CityMETER gives the source subdistrict left out (scripts/publication_filter.py); nothing else in the records changed",
+    "provinces": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "24",
+      "73",
+      "74"
+    ]
   }
 }

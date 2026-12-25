@@ -12,7 +12,7 @@
 | ChatGPT join สาขากับ venue เพิ่ม (commit `037ff18`) | ใช้ผล join ทั้งหมดตามเดิม ไม่สร้าง join ใหม่: ชื่อสาขา → venue 3,625 แถว (3,542 identities), รูปทรงอ้างอิงตามชื่อ 29 venue / 76 features, พิกัดอยู่ในอาคาร 806 / ชิดขอบ 9,328 / ไม่พบรูปทรงครอบ 17,473 | `data/venue-joins.json`, `data/venue-reference-buildings.json`, `data/spatial/`, `js/spatial-store.js` |
 | แสดง venue เป็นอีกระดับหนึ่งของ breadcrumb | สถานที่เป็นระดับที่ห้าทั้งใน breadcrumb และบนแผนที่: ระดับอำเภอ/อปท. วาด “อาคารของสถานที่” ของสถานที่ในโฟกัส กดแล้วเข้าระดับสถานที่; แผง อปท./ย่าน เรียง “สถานที่ตามชื่อสาขา” ขึ้นก่อน; ร้านที่ชื่อสาขาระบุสถานที่จบ crumb ที่สถานที่นั้น; ที่ระดับสถานที่ เฉพาะอาคารของสถานที่นั้นเป็นสีน้ำเงิน | `js/venue-level.js`, `js/app.js#displayedBuildings`, `js/panel.js#renderUnit`, `js/spatial-layer.js` |
 | 2-point perspective แบบเดียวกับ Luxury Brands | preset `eye` (มุมสถาปนิก, pitch 75 / FOV 24) เป็นค่าเริ่มต้นที่ระดับสถานที่ ปุ่มในแถบเครื่องมือ (`?cam=model` ปิด); จัดกรอบ footprint + หลังคา + จุดสาขา; ฉาก `SCENE.eye` ทำให้อาคารรอบข้างจางและอาคารที่บังโปร่งใส; venue x-ray วาดอาคารของสถานที่ทับทุกอย่างและกดได้ทุกจุด; มือถือรอจน sheet ปิด | `js/camera.js`, `js/app.js#frameVenue`, `#toggleTwoPoint`, `js/massing.js#setScene`, `js/venue-xray.js` |
-| “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ” | ทุกสเกลสีใช้ครบ 41 ขั้นของ LDS: แผนที่ คำอธิบายแผนที่ กราฟอันดับ และตาราง (วิธี `rank-41` ตามลำดับค่า) legend เป็นแถบ 41 ช่องสีจริง ขีดใต้ขั้นที่มีค่า และค่าน้อยสุด · ค่ากลาง · มากสุด; เลิกใช้ชุด 5 ระดับเป็นสเกล | `js/scales.js#buildScale`, `js/ramp-legend.js`, `AGENTS.md` |
+| ทุกสเกลสีใช้ 41 ขั้นตาม LDS | ทุกสเกลสีใช้ครบ 41 ขั้นของ LDS: แผนที่ คำอธิบายแผนที่ กราฟอันดับ และตาราง (วิธี `rank-41` ตามลำดับค่า) legend เป็นแถบ 41 ช่องสีจริง ขีดใต้ขั้นที่มีค่า และค่าน้อยสุด · ค่ากลาง · มากสุด; เลิกใช้ชุด 5 ระดับเป็นสเกล | `js/scales.js#buildScale`, `js/ramp-legend.js`, `AGENTS.md` |
 | handoff + brief + plan แบบ human + machine ให้ vibe coding ต่อได้ | เอกสารชุดนี้ (MD + JSON ตาม schema 1.1.0) พร้อม task card ที่ส่งให้ coding agent ได้ทันที | `handoff/` |
 
 ## สิ่งที่ทำในรุ่น 0.1 (คำสั่งเจ้าของ 22 ต.ค. 2569)
@@ -61,7 +61,7 @@
 | สาขา | `data/grocery.json` | 27,607 แถว: key, แบรนด์, ประเภท, รูปแบบ, ชื่อ, พิกัด, อำเภอ, อปท./ย่าน (0–2), แหล่งข้อมูล, สถานที่ตามชื่อ, ธง |
 | พื้นที่ | `data/areas.json` | ประเทศ · 77 จังหวัด · 928 อำเภอ/เขต · 8,621 อปท./ย่าน: รหัส production, ชื่อ, ประชากร, พื้นที่ ตร.กม., ยอด API, กรอบ, จุดป้าย |
 | ขอบเขต | `data/geo/provinces.json`, `data/geo/p/<code>.json` | จังหวัดโหลดตอนเริ่ม; อำเภอ + อปท./ย่าน โหลดเมื่อเปิดจังหวัด (ย่อเพื่อแสดงผล ไม่ใช่ขอบเขตทางปกครอง) |
-| รายละเอียดสาขา | `data/detail/<code>.json` | uuid เต็ม ที่อยู่ ตำบล tile ต้นทาง (โหลดเมื่อเปิดสาขา) |
+| รายละเอียดสาขา | `data/detail/<code>.json` | uuid เต็ม ที่อยู่ ตำบล (โหลดเมื่อเปิดสาขา) |
 | อัตลักษณ์แบรนด์ | `data/brand-logos.json`, `assets/brand-logos.svg` | โลโก้ 17 แบรนด์ (ไบต์ต้นฉบับ ตัดขอบว่างเท่านั้น) |
 | อัตลักษณ์สถานที่ | `data/venue-logos.json`, `assets/venue-logos/` | 128 ไฟล์ ผูกกับสถานที่ใน `data/grocery.json → venues[].logo/role` |
 | มวลอาคารเมือง | OpenFreeMap tiles (`building`) | บริบท 3 มิติ ไม่ใช่ข้อมูลของชุดนี้ |

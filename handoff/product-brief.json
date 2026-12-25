@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-brief",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.8",
+  "productVersion": "0.5.9",
   "updatedOn": "2026-10-22",
   "datasetCheckedOn": "2026-10-22",
   "language": "th-TH",
@@ -43,7 +43,7 @@
     "เห็นข้อค้นพบ ‘X% ของสาขาอยู่ใน k พื้นที่นี้ ซึ่งมีคน[แค่] Y%’ บนแผนที่ที่โฟกัส k พื้นที่นั้นทันที ไม่ต้องตั้งค่าตัวกรอง",
     "สลับสีแผนที่และอันดับเป็นสาขาต่อ 1 หมื่นคนในคลิกเดียว หรือดูทุกพื้นที่ (ดูทุก…)",
     "กดจังหวัด → อำเภอ/เขต → อปท./ย่าน: คำถามเดิมคำนวณใหม่ทุกระดับ; ที่ อปท./ย่านเทียบสาขาต่อคนกับค่าเฉลี่ยของอำเภอ",
-    "เจาะสาขา: สถานะ ที่อยู่ ตำบล สถานที่ตามชื่อ พิกัดและความแม่น แหล่งข้อมูลและวันที่ tile ต้นทาง ลิงก์ CityMETER",
+    "เจาะสาขา: สถานะ ที่อยู่ ตำบล สถานที่ตามชื่อ พิกัดและความแม่น แหล่งข้อมูลและวันที่ ลิงก์ CityMETER",
     "เปรียบเทียบพื้นที่ด้วยกราฟสาขาเทียบคน / ประเภทร้าน / แบรนด์ และตาราง แล้วคัดพื้นที่ไปสำรวจ"
   ],
   "ownerDecisions": [
@@ -626,7 +626,7 @@
     "core": "data/grocery.json (rows [key8, brand, type, format, name, lon, lat, district, unit (int | [a, b] | -1), source, venue?, flags?]; brands, types, formats, sources, venues, meta)",
     "areas": "data/areas.json (country, provinces, districts, units: codes, names, population, km², API counts, bbox, label point)",
     "geometry": "data/geo/provinces.json; data/geo/p/<code>.json (districts 'd'+code, units 'u'+key)",
-    "detail": "data/detail/<code>.json (uuid, address, subdistrict, subdistrictCode, tile, tileArea)",
+    "detail": "data/detail/<code>.json (uuid, address, subdistrict, subdistrictCode)",
     "receipt": "data/build-receipt.json (input hashes without private URLs, fetch windows, reconciliation at every level)",
     "snapshot": {
       "rows": 27607,
@@ -952,7 +952,7 @@
     "invariants": "the venue name stays the identity; a logo never changes a row, label, coordinate or status; a missing registry only removes the boxes; collecting files is not a trademark licence"
   },
   "delivery": {
-    "cacheTag": "?v=20261225-r1 on the index.html entry files and import map",
+    "cacheTag": "?v=20261225-r2 on every module and stylesheet of the page",
     "human": [
       "README.md",
       "PRODUCT_BRIEF.md",

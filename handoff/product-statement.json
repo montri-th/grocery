@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-statement",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.8",
+  "productVersion": "0.5.9",
   "updatedOn": "2026-10-22",
   "humanDocument": "../PRODUCT_STATEMENT.md",
   "standard": "Product Brief — CityMETER v6 §1.6.3 metadata block; Master Brand Brief v0.5.3 §7.2 / §3.7 (same structure as CityMETER Luxury Brands 0.5)",
@@ -126,7 +126,7 @@
       "ตัวเลขทุกพื้นที่ตรงกับ CityMETER production (ต่างได้เฉพาะที่อธิบายไว้)",
       "ถามคำถามเดิมได้ทุกระดับภายใน 2 คลิก และกลับขึ้นได้จาก breadcrumb",
       "สลับจำนวน ↔ ต่อคน โดยไม่เสียตำแหน่งที่กำลังดู",
-      "ทุกสาขาตรวจย้อนได้ถึงแหล่งข้อมูล วันที่ และ tile ต้นทาง",
+      "ทุกสาขาตรวจย้อนได้ถึงแหล่งข้อมูลและวันที่",
       "ไม่มีค่า 0 ปลอมแทนข้อมูลที่ไม่มี",
       "ใช้ได้บนมือถือ 390 px และฉายในห้องประชุมได้ทั้งสองธีม"
     ]
@@ -228,7 +228,7 @@
     {
       "name": "CityMETER production API (counts, population, boundaries, unit membership)",
       "owner": "Landometer",
-      "url_or_reference": "https://landometer.com/api/v2/citymeter-v3/ (base/info, grocery/info, grocery/info/geom, grocery/overlayMvt)",
+      "url_or_reference": "https://landometer.com/v3/citymeter?d=grocery (the service behind this page; its address is not published)",
       "data_type": "derived"
     },
     {
@@ -283,9 +283,7 @@
       "uuid",
       "address",
       "subdistrict",
-      "subdistrictCode",
-      "tile",
-      "tileArea"
+      "subdistrictCode"
     ],
     "calculated_metrics": [
       "stores (rows)",

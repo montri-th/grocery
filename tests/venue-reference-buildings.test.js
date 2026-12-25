@@ -58,7 +58,7 @@ test('venue references preserve the original source geometry, height roles and e
   }
   assert.equal(Object.keys(reference.venues).length, reference.meta.venueCount);
   assert.deepEqual([...used].sort(), [...originals.keys()].sort(), 'no original geometry is orphaned');
-  assert.equal(hashGeometry(reference.buildings.features.filter(f => originals.has(f.id))), '8e60d41d7b8c4b8cb008e8b70f81d36617e23364bb4a92ed58f25417eb95c7b5', 'all 76 original complete feature objects and ordering stay unchanged');
+  assert.equal(hashGeometry(reference.buildings.features.filter(f => originals.has(f.id))), 'd9ce97add66537938e599569ca94fc72830dc01768e5208b375e96b8aa4181eb', 'all 76 original complete feature objects and ordering stay unchanged');
   assert.equal(hashGeometry(Object.fromEntries(Object.entries(reference.venues).filter(([id]) => Object.hasOwn(source.venues, id)))), '1d1192b8e58bed8c67455d73a89a229dcdffae1cb4a2a3224e987ab20168f27b', 'all 29 original complete crosswalk objects and ordering stay unchanged');
   assert.doesNotMatch(JSON.stringify(reference), /POS-[0-9a-f]+|"(?:outlet_ids|outletIds|pos_ids)"/i);
 });

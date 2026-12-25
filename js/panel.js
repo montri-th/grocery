@@ -13,11 +13,11 @@
  * Metric tiles and section headings carry pictograms (Material Symbols Rounded
  * subset, js/navigation.js PICTOGRAM_CONTRACT); the text is the meaning.
  */
-import {safeURL, withNoun} from './model.js?v=20261025-fp3';
-import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261025-fp3';
-import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261025-fp3';
-import {formatMetric} from './scales.js?v=20261025-fp3';
-import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261025-fp3';
+import {safeURL, withNoun} from './model.js?v=20261225-r2';
+import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261225-r2';
+import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261225-r2';
+import {formatMetric} from './scales.js?v=20261225-r2';
+import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261225-r2';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 const DEC1 = new Intl.NumberFormat('th-TH', {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -244,7 +244,6 @@ export function renderStore(d, extra = {}) {
     areaButton(d.district, extra.districtLabel || d.district.name),
     areaButton(d.province),
   ].join(' · ');
-  const tile = extra.detail?.tile ? `https://landometer.com/api/v2/citymeter-v3/grocery/overlayMvt/10/${extra.detail.tile}?inTileType=SUBDISTRICT&inTileId=${encodeURIComponent(extra.detail.tileArea || '')}` : '';
   const nearbyTitle = d.nearbyScope === 'unit' ? `${r.brand} อื่นในพื้นที่เดียวกัน` : `${r.brand} อื่นในอำเภอเดียวกัน`;
   return `<section class="detail-head store">
       <button type="button" class="btn quiet back" data-action="back">กลับ</button>
@@ -267,7 +266,7 @@ export function renderStore(d, extra = {}) {
         ${r.supplemental && r.refresh?.evidence?.contactStatusType === 'inactive' ? `<dt>สถานะในแหล่งข้อมูล</dt><dd>${esc(d.status.detail)}</dd>` : ''}
         ${extra.detail?.uuid ? `<dt>รหัส</dt><dd><span class="data-number id-text">${esc(extra.detail.uuid)}</span></dd>` : ''}
       </dl>
-      <p class="links">${link(d.brand.locatorURL, 'ค้นหาสาขาของแบรนด์')} ${link(d.source?.url && d.source.url !== d.brand.locatorURL ? d.source.url : '', 'แหล่งข้อมูล')} ${link(tile, 'tile ต้นทาง')} ${link(d.production, 'ดูใน CityMETER')}</p>
+      <p class="links">${link(d.brand.locatorURL, 'ค้นหาสาขาของแบรนด์')} ${link(d.source?.url && d.source.url !== d.brand.locatorURL ? d.source.url : '', 'แหล่งข้อมูล')} ${link(d.production, 'ดูใน CityMETER')}</p>
     </section>
     <section class="panel-section"><div class="section-heading">${heading('store', nearbyTitle)}<span class="hint">${num(d.nearbyCount)} สาขา · ${num(d.brandInProvince)} ใน${esc(d.province.name)}</span></div>
       ${d.nearby.length ? `<ul class="outlet-list">${d.nearby.slice(0, 10).map(s => `<li><button type="button" class="brand-row" data-action="select-store" data-id="${esc(s.key)}"><span><strong>${esc(s.name)}</strong><br><span class="small muted">${esc(extra.placeOf?.(s) || '')}</span></span></button></li>`).join('')}</ul>` : '<p class="hint">ไม่มี</p>'}

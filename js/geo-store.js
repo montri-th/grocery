@@ -48,7 +48,7 @@ export async function ensureProvinceGeo(code) {
   return value;
 }
 
-/** Store details of one province: Map(key → {uuid, address, subdistrict, subdistrictCode, tile, tileArea}). */
+/** Store details of one province: Map(key → {uuid, address, subdistrict, subdistrictCode}). */
 export function loadProvinceDetail(code) {
   return cached(detail, code, async () => {
     const d = await fetchJSON(`data/detail/${encodeURIComponent(code)}.json`);

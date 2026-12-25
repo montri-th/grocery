@@ -1,11 +1,14 @@
 """Fetch source-native store membership per ML unit (municipality or Bangkok Locale) from the
 production overlay vector tiles: grocery/overlayMvt/10/{x}/{y}?inTileType={MUNICIPALITY|LOCALE}&inTileId={id}.
-Only units whose API aggregate count is > 0 are fetched; tiles cover the unit's extent at z10."""
+Only units whose API aggregate count is > 0 are fetched; tiles cover the unit's extent at z10.
+The address of the CityMETER service is not written here: give it in the environment (CITYMETER_SERVICE)."""
 import gzip, hashlib, json, math, os, sys, time, threading, concurrent.futures as cf
 import requests
 RAW = sys.argv[1]
 OUT = os.path.join(RAW, 'ml-overlay'); os.makedirs(OUT, exist_ok=True)
-B = 'https://landometer.com/api/v2/citymeter-v3/grocery/overlayMvt/10/{x}/{y}?inTileType={t}&inTileId={id}'
+B = os.environ.get('CITYMETER_SERVICE', '').rstrip('/') + '/grocery/overlayMvt/10/{x}/{y}?inTileType={t}&inTileId={id}'
+if not B.startswith('https://'):
+    sys.exit('set CITYMETER_SERVICE to the address of the CityMETER service (https://…), as the team keeps it')
 S = requests.Session(); S.headers['User-Agent'] = 'CityMETER-Grocery-demo-build (+https://github.com/montri-th/grocery)'
 R = 6378137
 def lonlat(x, y): return (x / R * 180 / math.pi, (2 * math.atan(math.exp(y / R)) - math.pi / 2) * 180 / math.pi)

@@ -11,11 +11,15 @@ lives in data/grocery.json (venues[].logo / role); this registry only approves t
 
 UI backing per mark (measured in Chromium by scripts/measure-logos.mjs): transparent marks on the LDS
 surface-soft stone #E5E9E6, light transparent marks on dark #182327, opaque files on their own background.
-Collecting the files is not a trademark licence; shared operator/department-store banners keep their role.
+Collecting the files is not a trademark licence; shared operator/department-store banners keep their role. A source
+page whose own address carries a contact detail is named by its site (scripts/publication_filter.py).
 """
 import csv, hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from publication_filter import clean  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / 'assets' / 'venue-logos'
@@ -92,8 +96,8 @@ def main(sheet, files):
             'backgroundRule': f'transparent marks on {STONE} (LDS surface-soft stone), light transparent marks on {DARK}, opaque files on their own background; artwork bytes unchanged',
             'licenseNote': 'การรวบรวมไฟล์ไม่ใช่ใบอนุญาตเครื่องหมายการค้า สิทธิ์ยังเป็นของเจ้าของ; แสดงเพื่อช่วยจำสถานที่ที่ชื่อสาขาอ้างถึงเท่านั้น',
             'venueLink': 'venue candidates come from an explicit phrase in the branch name or address (name_based_needs_review); not a confirmed inside relationship'}
-    (ROOT / 'data' / 'venue-logos.json').write_text(json.dumps({'meta': meta, 'assets': assets, 'issues': issues}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ROOT / 'assets' / 'venue-logos-manifest.json').write_text(json.dumps({'checkedOn': '2026-10-22', 'source': meta['registry'], 'status': meta['status'], 'files': manifest, 'issues': issues}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ROOT / 'data' / 'venue-logos.json').write_text(json.dumps(clean({'meta': meta, 'assets': assets, 'issues': issues}, 'data/venue-logos.json'), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ROOT / 'assets' / 'venue-logos-manifest.json').write_text(json.dumps(clean({'checkedOn': '2026-10-22', 'source': meta['registry'], 'status': meta['status'], 'files': manifest, 'issues': issues}, 'assets/venue-logos-manifest.json'), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'assets {len(assets)} of {len(by_key)} · issues {len(issues)} {issues[:3]}')
     bg = {}
     for a in assets: bg[a['background']] = bg.get(a['background'], 0) + 1

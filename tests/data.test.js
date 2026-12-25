@@ -25,7 +25,7 @@ test('every province has a geometry file holding all its districts and local uni
   }
 });
 
-test('every store has a detail record (full source uuid, address, source tile) in its province file', () => {
+test('every store has a detail record (full source uuid, address, subdistrict) in its province file, without a tile or an area id', () => {
   const byProvince = new Map();
   for (const r of m.rows) {
     const code = m.provinces[r.p].code;
@@ -34,8 +34,9 @@ test('every store has a detail record (full source uuid, address, source tile) i
     const rec = d.rows[r.key];
     assert.ok(rec, r.key);
     assert.ok(rec[0].replace(/-/g, '').startsWith(r.key), 'short key = first 8 hex digits of the uuid');
-    assert.match(rec[4], /^\d+\/\d+$/, 'z10 tile x/y');
+    assert.equal(rec.length, d.fields.length);
   }
+  for (const d of byProvince.values()) assert.deepEqual(d.fields, ['uuid', 'address', 'subdistrict', 'subdistrictCode']);
   const blank = m.rows.filter(r => r.flags & 2).length;
   assert.equal(blank, 178, 'blank source addresses stay blank (sheet audit A07)');
 });

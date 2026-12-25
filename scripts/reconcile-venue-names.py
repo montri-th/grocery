@@ -4,16 +4,17 @@
 Inputs are the public Grocery research master and a public Shopping Center
 catalogue snapshot. A name/point match remains distinct from building containment
 and from tenant/operating-status confirmation. Only exact aliases are considered;
-no nearest-venue assignment and no pooling by a shared logo/operator.
+no nearest-venue assignment and no pooling by a shared logo/operator. The address of the CityMETER service
+(CITYMETER_SERVICE) is read only when a detail record is fetched.
 """
-import argparse,collections,concurrent.futures,hashlib,json,math,re,sys,time,unicodedata,urllib.request
+import argparse,collections,concurrent.futures,hashlib,json,math,os,re,sys,time,unicodedata,urllib.request
 from pathlib import Path
 
 REPO=Path(__file__).resolve().parents[1]
 WORK=REPO.parent
 WS=REPO.parents[2]
 ROOT=WS/'work/grocery-refresh'
-BASE='https://landometer.com/api/v2/citymeter-v3/shopping-center'
+BASE=os.environ.get('CITYMETER_SERVICE','').rstrip('/')+'/shopping-center'
 BRAND_PREFIX=re.compile(r"^(?:Tops(?!\s*Plaza)(?:\s+(?:Food\s*Hall|Daily|Flavour))?|MaxVal(?:ue|u)|Big\s*C(?:\s*Mini)?|Mini\s*Big\s*C|Foodland|Villa\s*Market|Lawson\s*108|Pure|โลตัส(?:\s*โก\s*เฟรช)?|Lotus[’']?s?(?:\s*Go\s*Fresh)?|ริมปิง|ถูกดี\s*มีมาตรฐาน|ท็อปส์(?:\s*เดลี่)?)(?:\s|[\-:()])+",re.I)
 RETAIL_ENTITY=re.compile(r"^(?:[\"' ]*)(?:ท็อปส์|ทอปส์|tops\b|โลตัส|lotus|big\s*c\b|บิ๊กซี|mini\s*big|makro\b|แม็คโคร|go\s*wholesale|ฟู้ดแลนด์|foodland\b|villa\s*market|แม็กซ์แวลู|lawson\b|7\s*eleven|เซเว่น)",re.I)
 NEARBY=re.compile(r'ตรงข้าม|ฝั่งตรงข้าม|ก่อนถึง|ใกล้|ทางเข้า|ข้าง(?:โรงพยาบาล|โรงเรียน|โรงแรม|มหาวิทยาลัย|ห้าง)|หน้า(?:โรงพยาบาล|โรงเรียน|โรงแรม|มหาวิทยาลัย|สนามบิน|ห้าง)|หลัง(?:โรงพยาบาล|โรงเรียน|โรงแรม|มหาวิทยาลัย|ห้าง)',re.I)
