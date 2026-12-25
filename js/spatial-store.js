@@ -124,7 +124,7 @@ function footprintSource(properties) {
   } else if (/citymeter/.test(provider) || /^citymeter_/.test(p.heightRole || '')) {
     label = 'CityMETER'; fallbackURL = 'https://landometer.com/v3/citymeter?d=building';
   } else if (/microsoft|msml|globalml/.test(provider)) {
-    label = 'Microsoft'; fallbackURL = 'https://github.com/microsoft/GlobalMLBuildingFootprints';
+    label = 'Microsoft';
   } else {
     label = String(p.sourceLabel || p.provider || '').trim();
     if (label.length > 60) label = 'แหล่งข้อมูลอาคาร';

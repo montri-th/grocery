@@ -106,19 +106,19 @@ test('Microsoft missing height is not upgraded by the 3m display fallback or a r
   Object.assign(microsoft.properties, {provider: 'Microsoft GlobalMLBuildingFootprints', height: 3, rawHeight: -1, heightRole: 'unknown_display_fallback', sourceURL: 'https://example.org/large.geojsonl.gz', sourcePageURL: 'https://example.org/large.geojsonl.gz'});
   const fact = buildingFact({total: 1, matched: 1, buildingCount: 1, pointBuildings: [microsoft]});
   assert.equal(fact.heightLabel, 'ยังไม่มีความสูงอาคาร');
-  assert.deepEqual(fact.sources, [{label: 'Microsoft', url: 'https://github.com/microsoft/GlobalMLBuildingFootprints'}]);
+  assert.deepEqual(fact.sources, [{label: 'Microsoft', url: ''}]);
   microsoft.properties.heightRole = 'predicted'; microsoft.properties.rawHeight = 12; microsoft.properties.height = 12;
   assert.equal(buildingFact({total: 1, matched: 1, buildingCount: 1, pointBuildings: [microsoft]}).heightLabel, 'ความสูงเป็นค่าประมาณจากแหล่งข้อมูล');
 });
 
-test('store detail renders the footprint source and height status as facts with an official page link', () => {
+test('store detail renders the footprint source and height status as facts, the source on GitHub in words', () => {
   const model = realModel(), row = model.rows.find(r => r.brandId === 'SEVEN_ELEVEN'), detail = buildStoreDetail(model, row, model.rows);
   const feature = polygon('msml-one');
   Object.assign(feature.properties, {provider: 'Microsoft', height: 3, heightRole: 'unknown_display_fallback'});
   const fact = buildingFact({total: 1, matched: 1, buildingCount: 1, pointBuildings: [feature]});
   const html = renderStore(detail, {building: fact, buildingReference: {label: 'อาคารของสถานที่ตามชื่อสาขา', state: 'reference'}});
   assert.match(html, /ยังไม่มีความสูงอาคาร/);
-  assert.match(html, /แหล่งอาคาร: <a[^>]*href="https:\/\/github.com\/microsoft\/GlobalMLBuildingFootprints"[^>]*>Microsoft<\/a>/);
+  assert.match(html, /แหล่งอาคาร: Microsoft</);
   assert.match(html, /อาคารสถานที่<\/dt><dd><span>อาคารของสถานที่ตามชื่อสาขา/);
   assert.doesNotMatch(html, /3 ม\.|3 เมตร|\.gz/);
 });
