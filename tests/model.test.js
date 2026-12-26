@@ -9,7 +9,7 @@ test('the model carries every source row, brand, type and area of the snapshot',
   assert.equal(m.rows.length, 27607, 'one row per source point (API aggregate 27,608 minus one aggregate-only record)');
   assert.equal(m.meta.apiTotal, 27608);
   assert.equal(m.brands.length, 17);
-  assert.deepEqual(m.types.map(t => t.id), TYPE_ORDER);
+  assert.deepEqual(m.types.map(t => t.id), TYPE_ORDER.filter(t => t !== 'DEPARTMENT_STORE'), 'the sixth type comes with the research register (tests/register-refresh.test.js)');
   assert.equal(m.provinces.length, 77);
   assert.equal(m.districts.length, 928);
   assert.equal(m.units.length, 8621);

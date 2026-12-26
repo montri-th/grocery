@@ -8,8 +8,8 @@
  * - a unit's stores are its source members (production overlay membership)
  * - population is the registered population the production uses; missing stays missing
  */
-import {TYPE_ORDER, FLAG_ONLINE, FLAG_NO_ADDRESS, unitName, unitKind, perCapita, brandCount, productionURL, hasPoint} from './model.js?v=20261225-r2';
-import {buildUnitInsight} from './hierarchy.js?v=20261225-r2';
+import {TYPE_ORDER, FLAG_ONLINE, FLAG_NO_ADDRESS, unitName, unitKind, perCapita, brandCount, productionURL, hasPoint} from './model.js?v=20261226-r1';
+import {buildUnitInsight} from './hierarchy.js?v=20261226-r1';
 
 /** Store-type mix in the fixed series order (types with no store are left out). */
 export function typeMix(model, rows) {
@@ -39,8 +39,23 @@ export function venueRanking(model, rows) {
     .sort((a, b) => b.count - a.count || b.brands - a.brands || a.venue.name.localeCompare(b.venue.name));
 }
 
+/** What the research register rests on for a store it adds (js/register-refresh.js). */
+const REGISTER_STATUS = Object.freeze({
+  brand: {tone: 'listed', label: 'อยู่ในรายการสาขาของแบรนด์', detail: 'รายการจากเว็บไซต์ของแบรนด์ ยังไม่ได้ตรวจหน้าร้าน'},
+  news: {tone: 'listed', label: 'แบรนด์ประกาศเปิดสาขา', detail: 'จากประกาศของแบรนด์ ยังไม่ได้ตรวจหน้าร้าน'},
+  public: {tone: 'listed', label: 'มีในข้อมูลของหน่วยงานรัฐ', detail: 'หน่วยงานรัฐระบุชื่อสาขานี้ ยังไม่ได้ตรวจหน้าร้าน'},
+  map: {tone: 'neutral', label: 'มีชื่อใน OpenStreetMap', detail: 'ชื่อและตำแหน่งจากแผนที่ OpenStreetMap ยังไม่ได้ยืนยันกับแบรนด์'},
+  other: {tone: 'neutral', label: 'พบในแหล่งอื่น', detail: 'พบสาขานี้ในสื่อหรือทำเนียบธุรกิจ ยังไม่ได้ยืนยันกับแบรนด์'},
+});
+/** Whose point a register row stands on. */
+const REGISTER_POINT = Object.freeze({
+  brand: 'พิกัดจากหน้าสาขาของแบรนด์', map: 'พิกัดจาก OpenStreetMap', host: 'จุดของอาคารที่ตั้ง', other: 'จุดอ้างอิงของร้าน',
+});
+
 /** Thai reading of the status every row carries in this snapshot (no branch was re-checked one by one). */
 export function describeStatus(row = {}) {
+  if (row.rebanner) return {tone: 'listed', label: `เดิมคือ ${row.rebanner.from}`, detail: 'อยู่ในรายการสาขาของแบรนด์ปัจจุบันแล้ว'};
+  if (row.register) return REGISTER_STATUS[row.register.evidence];
   if (row.supplemental && row.refresh?.evidence?.contactStatusType === 'inactive') return {tone: 'neutral', label: 'รอยืนยันสถานะสาขา', detail: 'ระบบติดต่อระบุ inactive; ไม่ได้ยืนยันว่าปิด'};
   if (row.supplemental) return {tone: 'listed', label: 'อยู่ในรายการสาขาของแบรนด์', detail: 'รายการจากทำเนียบสาขาของแบรนด์ ยังไม่ได้ตรวจยืนยันการเปิดให้บริการที่หน้างาน'};
   if (row.flags & FLAG_ONLINE) return {tone: 'neutral', label: 'ชื่อสาขามีคำว่าออนไลน์', detail: 'แหล่งข้อมูลตั้งชื่อสาขาด้วยคำว่าออนไลน์ อาจเป็นช่องทางขายมากกว่าหน้าร้าน'};
@@ -105,6 +120,8 @@ export function readCoordinateSelection(row) {
 export function describeGeometry(model, row = {}) {
   const source = model.sources[row.s];
   if (!hasPoint(row)) return {level: 'none', label: 'ยังไม่มีพิกัด', note: 'รายการยังอยู่ในตารางและจำนวน'};
+  if (row.moved) return {level: 'checked', label: 'แก้พิกัดแล้ว', note: 'จุดเดิมไม่ตรงกับที่อยู่ของสาขา'};
+  if (row.register) return {level: 'register', label: REGISTER_POINT[row.register.point] || REGISTER_POINT.other, note: 'ไม่ใช่พิกัดสำรวจหน้าร้าน', ...(row.register.point === 'map' ? {creditURL: 'https://www.openstreetmap.org/copyright'} : {})};
   const selection = readCoordinateSelection(row);
   if (selection) return {level: 'owner_confirmed_maps', label: 'พิกัด Maps ที่ผู้ใช้ยืนยัน',
     note: 'ใช้จุด Maps ตามการยืนยันของผู้ใช้ เก็บพิกัดจากแบรนด์เดิมแยกไว้ ไม่ใช่ค่าความแม่นจากการสำรวจ',
@@ -153,10 +170,10 @@ export function buildStoreDetail(model, row, rows = []) {
   const unitSet = new Set(row.u);
   const sameBrand = rows.filter(r => r.b === row.b);
   const nearby = sameBrand.filter(r => r.key !== row.key && (row.u.length ? r.u.some(i => unitSet.has(i)) : r.d === row.d));
-  const coLocated = rows.filter(r => r.key !== row.key && r.lon === row.lon && r.lat === row.lat).length;
+  const coLocated = hasPoint(row) ? rows.filter(r => r.key !== row.key && r.lon === row.lon && r.lat === row.lat).length : 0;
   return {
     row, brand: model.brands[row.b], type: model.types[row.t], format: row.format >= 0 ? model.formats[row.format] : '',
-    source: model.sources[row.s], venue: row.v >= 0 ? model.venues[row.v] : null,
+    source: row.proof || model.sources[row.s], venue: row.v >= 0 ? model.venues[row.v] : null,
     district, province, units, status: describeStatus(row), geometry: describeGeometry(model, row),
     nearby: nearby.slice(0, 12), nearbyCount: nearby.length, nearbyScope: row.u.length ? 'unit' : 'district',
     brandInProvince: sameBrand.filter(r => r.p === row.p).length, coLocated,
@@ -164,7 +181,7 @@ export function buildStoreDetail(model, row, rows = []) {
     formatEvidence: row.refresh && !row.supplemental ? {name: model.formats[row.format], ...row.refresh.evidence, sourceFormat: row.sourceFacts?.format} : null,
     operationalEvidence: row.supplemental ? readOperationalEvidence(row.localDetail?.operationalEvidence) : null,
     hostLocationEvidence: row.supplemental ? readHostLocationEvidence(row.localDetail?.hostLocationEvidence) : null,
-    production: row.supplemental ? '' : units.length ? productionURL(model, {unit: units[0].index}) : productionURL(model, {province: province.index}),
+    production: row.supplemental || row.register || row.moved ? '' : units.length ? productionURL(model, {unit: units[0].index}) : productionURL(model, {province: province.index}),
     estimate: model.meta?.estimates?.[row.type] || null,
   };
 }

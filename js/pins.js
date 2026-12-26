@@ -9,15 +9,15 @@
  * every other pin, label and UI obstacle (placeBrandLogos). Hidden logos never
  * hide a pin: the store-type-coloured dot always remains.
  */
-import {hasPoint} from './model.js?v=20261225-r2';
-import {brandLogoMarkup, getBrandLogo, getFormatLogo} from './brand-logos.js?v=20261225-r2';
+import {hasPoint} from './model.js?v=20261226-r1';
+import {brandLogoMarkup, getBrandLogo, getFormatLogo} from './brand-logos.js?v=20261226-r1';
 
 export const MAX_LOGOS = 250;
 /** Logos (and full-size pins) only from this zoom: the 3D overview stays calm. */
 export const LOGO_MIN_ZOOM = 14;
 /** At most this many HTML pins at once (the rows nearest the view centre). */
 export const MAX_PINS = 450;
-const TYPE_TH = {C_STORE: 'ร้านสะดวกซื้อ', SUPERMARKET: 'ซูเปอร์มาร์เก็ต', HYPERMARKET: 'ไฮเปอร์มาร์เก็ต', WHOLESALE: 'ค้าส่ง', PHARMACY: 'ร้านขายยา'};
+const TYPE_TH = {C_STORE: 'ร้านสะดวกซื้อ', SUPERMARKET: 'ซูเปอร์มาร์เก็ต', HYPERMARKET: 'ไฮเปอร์มาร์เก็ต', WHOLESALE: 'ค้าส่ง', PHARMACY: 'ร้านขายยา', DEPARTMENT_STORE: 'ห้างสรรพสินค้า'};
 const intersects = (a, b, gap = 0) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
 const inside = (p, b) => p.x >= b.left && p.x <= b.right && p.y >= b.top && p.y <= b.bottom;
 const pointBox = (x, y, size) => ({left: x - size / 2, right: x + size / 2, top: y - size / 2, bottom: y + size / 2});

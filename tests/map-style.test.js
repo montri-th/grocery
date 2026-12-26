@@ -40,7 +40,7 @@ test('store dots: one feature per row, focus swaps filters only, type colours fa
   assert.deepEqual(focusExpression({level: 'none'}), ['any']);
   assert.deepEqual(focusExpression({level: 'province', ids: [0, 10]}), ['in', ['get', 'p'], ['literal', [0, 10]]]);
   assert.deepEqual(focusExpression({level: 'unit', ids: [7]}), ['any', ['in', ['get', 'u0'], ['literal', [7]]], ['in', ['get', 'u1'], ['literal', [7]]]]);
-  assert.deepEqual(Object.keys(typeColors()), ['C_STORE', 'SUPERMARKET', 'HYPERMARKET', 'WHOLESALE', 'PHARMACY']);
+  assert.deepEqual(Object.keys(typeColors()), ['C_STORE', 'SUPERMARKET', 'HYPERMARKET', 'WHOLESALE', 'PHARMACY', 'DEPARTMENT_STORE']);
   assert.equal(typeColors().C_STORE, '#49C0BC', 'outside a browser the fallback is series 7 (light)');
   assert.equal(DOT_DETAIL_ZOOM, 14, 'HTML pins with logos take over at street level');
   assert.equal(STORE_LAYERS.focus, 'stores-focus');

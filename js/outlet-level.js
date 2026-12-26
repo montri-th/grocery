@@ -4,9 +4,9 @@
  * Pure: no DOM, no map. People are not read here: the page knows them for local units and districts, not for subdistricts,
  * so a subdistrict has no figure per person, and the page says none.
  */
-import {buildScale, classify} from './scales.js?v=20261225-r2';
-import {brandCount} from './model.js?v=20261225-r2';
-import {typeMix, brandMix, venueRanking} from './profile-model.js?v=20261225-r2';
+import {buildScale, classify} from './scales.js?v=20261226-r1';
+import {brandCount} from './model.js?v=20261226-r1';
+import {typeMix, brandMix, venueRanking} from './profile-model.js?v=20261226-r1';
 
 /** Outlets per area with their colour: the model js/sublevel.js, the map and its key read. */
 export function buildOutletModel(rows, index, {metric = 'count'} = {}) {

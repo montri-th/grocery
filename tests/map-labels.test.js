@@ -7,10 +7,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {realModel} from './helpers.js';
-import {filterRows} from '../js/model.js?v=20261225-r2';
-import {summarizeChildren} from '../js/hierarchy.js?v=20261225-r2';
-import {buildScale, classify} from '../js/scales.js?v=20261225-r2';
-import {labelledAreas} from '../js/area-layers.js?v=20261225-r2';
+import {filterRows} from '../js/model.js?v=20261226-r1';
+import {summarizeChildren} from '../js/hierarchy.js?v=20261226-r1';
+import {buildScale, classify} from '../js/scales.js?v=20261226-r1';
+import {labelledAreas} from '../js/area-layers.js?v=20261226-r1';
 
 const text = rel => fs.readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 const model = realModel(), COUNTRY = {province: -1, district: -1, unit: -1};

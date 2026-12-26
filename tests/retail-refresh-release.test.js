@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readJSON} from './helpers.js';
 import {buildModel, filterRows, brandCount} from '../js/model.js';
 import {buildStoreDetail} from '../js/profile-model.js';
-import {configureBrandLogos, getBrandLogo, getFormatLogo} from '../js/brand-logos.js?v=20261225-r2';
+import {configureBrandLogos, getBrandLogo, getFormatLogo} from '../js/brand-logos.js?v=20261226-r1';
 
 const grocery = readJSON('data/grocery.json'), areas = readJSON('data/areas.json'), refresh = readJSON('data/retail-refresh.json');
 const expected = {
@@ -78,7 +78,7 @@ test('shipped points retain official source checkpoints and only PARC selects th
 test('shipped format/logo registry uses one Big C parent brand and one Foodplace format identity', () => {
   const catalog = readJSON('data/brand-logos.json'), model = buildModel(grocery, areas, refresh);
   const coverage = configureBrandLogos(catalog, model.brands.map(b => b.name));
-  assert.equal(coverage.complete, true); assert.equal(catalog.brands.length, grocery.brands.length);
+  assert.equal(coverage.complete, true); assert.equal(catalog.brands.filter(b => !b.file).length, grocery.brands.length);
   assert.equal(model.brands.length, 17); assert.equal(model.brandById.has('BIG_C_FOODPLACE'), false);
   assert.equal(getBrandLogo('Big C Foodplace'), null);
   assert.equal(getFormatLogo('BIG_C_FOODPLACE').parentBrandId, 'BIG_C');

@@ -2,7 +2,7 @@ import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import {configureBrandLogos, getBrandLogo, getFormatLogo, brandLogoMarkup, normalizeBrandLabel} from '../js/brand-logos.js?v=20261225-r2';
+import {configureBrandLogos, getBrandLogo, getFormatLogo, brandLogoMarkup, normalizeBrandLabel} from '../js/brand-logos.js?v=20261226-r1';
 import {readJSON} from './helpers.js';
 
 const catalog = readJSON('data/brand-logos.json');
@@ -11,7 +11,11 @@ const manifest = readJSON('assets/brand-logos-manifest.json');
 const baseline = readJSON('tests/fixtures/brand-logos-baseline-2026-10-22.json');
 const sprite = fs.readFileSync(new URL('../assets/brand-logos.svg', import.meta.url), 'utf8');
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
-const symbolFor = id => sprite.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))?.[0];
+const symbolIn = (text, id) => text.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))?.[0];
+const symbolFor = id => symbolIn(sprite, id);
+const register = readJSON('data/register-refresh.json');
+const first = catalog.brands.filter(b => !b.file), own = catalog.brands.filter(b => b.file);
+const fileOf = b => fs.readFileSync(new URL(`../${b.file}`, import.meta.url), 'utf8');
 beforeEach(() => configureBrandLogos(catalog, grocery.brands.map(b => ({brand: b.name}))));
 
 test('catalog brands resolve by name and id while source baseline identities stay intact', () => {
@@ -19,7 +23,8 @@ test('catalog brands resolve by name and id while source baseline identities sta
   assert.equal(coverage.complete, true);
   assert.equal(coverage.catalogBrands, catalog.brands.length);
   assert.equal(catalog.meta.count, catalog.brands.length);
-  assert.equal(catalog.brands.length, baseline.count, 'Foodplace is a subformat, not another brand');
+  assert.equal(first.length, baseline.count, 'Foodplace is a subformat, not another brand');
+  assert.equal(own.length, catalog.meta.registerCount);
   assert.equal(coverage.catalogFormats, catalog.formats.length);
   assert.equal(catalog.meta.formatCount, catalog.formats.length);
   assert.equal(grocery.brands.length, baseline.count);
@@ -28,7 +33,7 @@ test('catalog brands resolve by name and id while source baseline identities sta
   for (const b of grocery.brands) assert.equal(getBrandLogo(b.name)?.id, b.id, 'baseline source identity unchanged');
   const refreshed = configureBrandLogos(catalog, [...grocery.brands.map(b => ({brand: b.name})), {brand: 'Big C', formatLogoKey: 'BIG_C_FOODPLACE'}]);
   assert.equal(refreshed.complete, true);
-  assert.equal(refreshed.matchedIdentities, catalog.brands.length);
+  assert.equal(refreshed.matchedIdentities, first.length);
   assert.equal(getBrandLogo('BIG_C_FOODPLACE'), null, 'format key never becomes a brand identity');
   assert.equal(getBrandLogo('Big C Foodplace'), null);
   assert.equal(getFormatLogo('BIG_C_FOODPLACE')?.parentBrandId, 'BIG_C');
@@ -41,7 +46,7 @@ test('catalog brands resolve by name and id while source baseline identities sta
 
 test('the sprite embeds each catalog artwork byte-for-byte', () => {
   assert.equal(sha256(sprite), catalog.meta.spriteSHA256);
-  for (const b of [...catalog.brands, ...catalog.formats]) {
+  for (const b of [...first, ...catalog.formats]) {
     const symbol = symbolFor(b.spriteId);
     assert.ok(symbol, b.id);
     const uri = symbol.match(/href="data:([^;]+);base64,([^"]+)"/);
@@ -84,8 +89,8 @@ test('Foodplace embeds the verified local SVG and separates its derivative hash 
   assert.equal(record.sourceKind, 'official_brand');
   assert.equal(record.parentBrandId, 'BIG_C');
   assert.equal(record.entityType, 'retail_subformat');
-  assert.equal(manifest.count, baseline.count);
-  assert.equal(manifest.files.length, baseline.count);
+  assert.equal(manifest.count, catalog.brands.length);
+  assert.equal(manifest.files.length, catalog.brands.length);
   assert.equal(manifest.formatCount, catalog.formats.length);
   assert.equal(source.status, 'official_source_derivative');
   assert.equal(record.background, '#FFFFFF', 'black place lettering keeps a light backing in both themes');
@@ -105,7 +110,7 @@ test('Foodplace artwork is selected only for its Big C parent, by name or id', (
   bad.formats[0].parentBrandId = 'unknown';
   const coverage = configureBrandLogos(bad);
   assert.equal(coverage.complete, false);
-  assert.equal(coverage.catalogBrands, baseline.count);
+  assert.equal(coverage.catalogBrands, catalog.brands.length);
   assert.equal(getFormatLogo('BIG_C_FOODPLACE'), null, 'unapproved parent cannot claim format artwork');
 });
 
@@ -113,10 +118,33 @@ test('markup uses only the local sprite and stays inside the 320×160 symbol', (
   for (const b of catalog.brands) {
     const markup = brandLogoMarkup(b.name);
     const href = markup.match(/href="([^"]+)"/)[1];
-    assert.ok(href.startsWith(`assets/brand-logos.svg?v=${catalog.meta.spriteRevision}#logo-`));
+    assert.equal(href, b.file ? `${b.file}?v=${b.fileRevision}#${b.spriteId}` : `assets/brand-logos.svg?v=${catalog.meta.spriteRevision}#${b.spriteId}`);
     const [x, y, w, h] = markup.match(/viewBox="([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)"/).slice(1).map(Number);
     assert.ok(x >= 0 && y >= 0 && x + w <= 320.001 && y + h <= 160.001);
     assert.match(markup, /aria-hidden="true"/);
   }
   assert.match(brandLogoMarkup('Tops', {decorative: false}), /role="img" aria-label="โลโก้ Tops"/);
+});
+
+test('a brand of the register has its own file: the brand’s own artwork, byte for byte, loaded only when it is shown', () => {
+  const names = new Map(register.brands.map(b => [b.id, b.name]));
+  assert.ok(own.length >= 30 && own.length === new Set(own.map(b => b.file)).size);
+  for (const b of own) {
+    assert.equal(b.name, names.get(b.id), `${b.id} is a brand of the register, under the register's name`);
+    assert.equal(b.file, `assets/brand-logos/register/${b.id.toLowerCase()}.svg`);
+    const text = fileOf(b), symbol = symbolIn(text, b.spriteId), uri = symbol.match(/href="data:([^;]+);base64,([^"]+)"/);
+    assert.equal(sha256(text).slice(0, 12), b.fileRevision, b.id);
+    assert.equal(uri[1], b.mime);
+    assert.equal(sha256(Buffer.from(uri[2], 'base64')), b.sourceSHA256, b.id);
+    assert.ok(['official_brand', 'official_group'].includes(b.sourceKind), 'only a file the brand itself publishes');
+    assert.doesNotMatch(text, /<script\b|<foreignObject\b|\son\w+\s*=/i);
+    assert.match(brandLogoMarkup(b.name), new RegExp(`href="${b.file.replace(/\./g, '\\.')}\\?v=${b.fileRevision}#${b.spriteId}"`));
+  }
+  // every brand of the register either has its logo or is listed as one without
+  assert.deepEqual([...own.map(b => b.id), ...catalog.meta.registerWithout].sort(), register.brands.map(b => b.id).sort());
+  for (const id of catalog.meta.registerWithout) assert.equal(brandLogoMarkup(names.get(id)), '', `${id} shows its name`);
+  // a record that points anywhere else is refused
+  const bad = structuredClone(catalog);
+  bad.brands.at(-1).file = 'https://example.com/x.svg';
+  assert.equal(configureBrandLogos(bad).catalogBrands, catalog.brands.length - 1);
 });

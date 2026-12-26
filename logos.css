@@ -1,8 +1,8 @@
-/* Brand identity artwork and the categorical series of the five store types.
+/* Brand identity artwork and the categorical series of the six store types.
    Logos keep their source bytes (sprite assets/brand-logos.svg) on a neutral
    backing. Store-type colours are a stable assignment of the LDS categorical
    series landometer-series-10-v8 (assets/theme.css): convenience = series 7,
-   supermarket = 3, hypermarket = 2, wholesale = 8, pharmacy = 1. The map dots
+   supermarket = 3, hypermarket = 2, wholesale = 8, pharmacy = 1, department store = 4. The map dots
    (js/stores-layer.js) read the same custom properties, so pins, swatches, bars
    and dots always agree. Type labels always travel with the colour. */
 
@@ -12,6 +12,7 @@
   --type-hypermarket: var(--series-2-fill);
   --type-wholesale: var(--series-8-fill);
   --type-pharmacy: var(--series-1-fill);
+  --type-department-store: var(--series-4-fill);
 }
 
 .brand-logo { display: block; width: 80px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 2px; overflow: hidden; background: transparent; }
@@ -27,8 +28,10 @@
 .store-pin[data-type="HYPERMARKET"], .type-HYPERMARKET { --pin-fill: var(--type-hypermarket); }
 .store-pin[data-type="WHOLESALE"], .type-WHOLESALE { --pin-fill: var(--type-wholesale); }
 .store-pin[data-type="PHARMACY"], .type-PHARMACY { --pin-fill: var(--type-pharmacy); }
+.store-pin[data-type="DEPARTMENT_STORE"], .type-DEPARTMENT_STORE { --pin-fill: var(--type-department-store); }
 .mix-fill.type-C_STORE { background: var(--type-c-store); }
 .mix-fill.type-SUPERMARKET { background: var(--type-supermarket); }
 .mix-fill.type-HYPERMARKET { background: var(--type-hypermarket); }
 .mix-fill.type-WHOLESALE { background: var(--type-wholesale); }
 .mix-fill.type-PHARMACY { background: var(--type-pharmacy); }
+.mix-fill.type-DEPARTMENT_STORE { background: var(--type-department-store); }

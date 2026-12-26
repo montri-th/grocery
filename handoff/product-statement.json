@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-statement",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.15",
+  "productVersion": "0.5.16",
   "updatedOn": "2026-10-22",
   "humanDocument": "../PRODUCT_STATEMENT.md",
   "standard": "Product Brief — CityMETER v6 §1.6.3 metadata block; Master Brand Brief v0.5.3 §7.2 / §3.7 (same structure as CityMETER Luxury Brands 0.5)",
@@ -22,7 +22,7 @@
   "outcome_layer": "Local Decisions",
   "status": "prototype",
   "positioning": {
-    "one_line_highlight": "แผนที่สาขาร้านค้าปลีกอาหาร 17 เชนที่บอกว่าร้านกระจุกที่ไหนเมื่อเทียบกับคน ตั้งแต่ระดับประเทศถึง อปท. และย่าน พร้อมแหล่งข้อมูลรายสาขา",
+    "one_line_highlight": "แผนที่สาขาร้านค้าปลีก 65 แบรนด์ที่บอกว่าร้านกระจุกที่ไหนเมื่อเทียบกับคน ตั้งแต่ระดับประเทศถึง อปท. และย่าน พร้อมแหล่งข้อมูลรายสาขา",
     "unique_advantage": "คำถามเดียว (ส่วนแบ่งสาขาของพื้นที่อันดับต้นเทียบส่วนแบ่งประชากร) คำนวณใหม่ได้ทุกระดับด้วยตัวเลขที่ตรงกับ CityMETER production และสลับเป็นสาขาต่อ 1 หมื่นคนได้ในคลิกเดียว",
     "unique_vs_other_citymeter_datasets": "ชุดเดียวที่ลงถึงสาขาของเชนค้าปลีกอาหารพร้อมแหล่งข้อมูลรายแถว; Population ให้ตัวหาร, Shopping Center ให้สถานที่ แต่ไม่รู้ว่าร้านใดอยู่ที่ไหนเทียบกับคน",
     "unique_vs_competitors": "locator ทีละเชน, Google Maps ทีละจุด, สถิติราชการระดับจังหวัด — ไม่มีแหล่งใดรวมทุกเชน เทียบกับคน ลงถึง อปท./ย่าน และตรงกับระบบที่ลูกค้าเห็น"
@@ -311,7 +311,7 @@
     "limitation_summary": "not a census of grocery stores; Lotus's from legacy positions (site lists 58 more); some locators may keep closed stores; 163 units without population; 19 Bangkok stores outside every Locale"
   },
   "known_limitations": [
-    "ไม่ใช่สำมะโนร้านขายของชำทั้งประเทศ — 17 เชนตามที่ CityMETER แสดง",
+    "ไม่ใช่สำมะโนร้านขายของชำทั้งประเทศ — 65 แบรนด์ตามที่ CityMETER แสดง บางแบรนด์ท้องถิ่นยังไม่ครบทุกสาขา",
     "อยู่ในรายการของแบรนด์ ≠ ยืนยันว่าเปิดอยู่",
     "Lotus's ใช้ตำแหน่งจากข้อมูลเดิม (เว็บมีมากกว่า 58 สาขา)",
     "พิกัดจาก vector tile (ตาราง ~10 ม.) ไม่ใช่จุดสำรวจหน้าร้าน",

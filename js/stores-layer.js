@@ -13,8 +13,8 @@
  */
 export const STORE_LAYERS = Object.freeze({source: 'stores', context: 'stores-context', focus: 'stores-focus', selected: 'stores-selected'});
 export const DOT_DETAIL_ZOOM = 14;
-const TYPES = ['C_STORE', 'SUPERMARKET', 'HYPERMARKET', 'WHOLESALE', 'PHARMACY'];
-const TYPE_VAR = {C_STORE: '--type-c-store', SUPERMARKET: '--type-supermarket', HYPERMARKET: '--type-hypermarket', WHOLESALE: '--type-wholesale', PHARMACY: '--type-pharmacy'};
+const TYPES = ['C_STORE', 'SUPERMARKET', 'HYPERMARKET', 'WHOLESALE', 'PHARMACY', 'DEPARTMENT_STORE'];
+const TYPE_VAR = {C_STORE: '--type-c-store', SUPERMARKET: '--type-supermarket', HYPERMARKET: '--type-hypermarket', WHOLESALE: '--type-wholesale', PHARMACY: '--type-pharmacy', DEPARTMENT_STORE: '--type-department-store'};
 
 function cssVar(name, fallback) {
   const value = typeof getComputedStyle === 'function' && typeof document !== 'undefined' ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : '';
@@ -23,7 +23,7 @@ function cssVar(name, fallback) {
 
 /** Resolve the store-type colours from CSS (var() chains resolve in computed style). */
 export function typeColors() {
-  const fallback = {C_STORE: '#49C0BC', SUPERMARKET: '#EAC578', HYPERMARKET: '#E39B6E', WHOLESALE: '#6196D1', PHARMACY: '#D88381'};
+  const fallback = {C_STORE: '#49C0BC', SUPERMARKET: '#EAC578', HYPERMARKET: '#E39B6E', WHOLESALE: '#6196D1', PHARMACY: '#D88381', DEPARTMENT_STORE: '#BECE7E'};
   return Object.fromEntries(TYPES.map(t => [t, cssVar(TYPE_VAR[t], fallback[t])]));
 }
 

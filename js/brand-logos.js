@@ -1,7 +1,8 @@
 /**
  * Brand logos — identity support for store pins, lists and details.
  * Registry: data/brand-logos.json + sprite assets/brand-logos.svg (scripts/build-brand-logos.py,
- * 17 grocery brands from tab 01_BRANDS, sha256-verified, original bytes embedded unchanged).
+ * 17 grocery brands from tab 01_BRANDS, sha256-verified, original bytes embedded unchanged). A brand of the research
+ * register has a small file of its own, loaded only when the brand is on screen (scripts/append-register-logos.py).
  * Format artwork is a separate catalog collection with an explicit parent brand;
  * it can identify Foodplace without creating another grocery brand.
  * Lookup by the exact brand name or id (normalised: NFKC, case, quotes, dashes, spaces); no fuzzy matching.
@@ -9,6 +10,7 @@
 // Approved identity aliases only (none are needed for the 17 grocery brands; kept as the extension point).
 const ALIASES = [['Lotuss', "Lotus's"], ['Seven Eleven', '7-Eleven'], ['ถูกดี', 'ถูกดี มีมาตรฐาน']];
 const SPRITE_PATH = 'assets/brand-logos.svg';
+const OWN_FILE = /^assets\/brand-logos\/register\/[a-z0-9_-]+\.svg$/;
 const MIME_TYPES = new Set(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp']);
 let registry = new Map(), byId = new Map(), formatRegistry = new Map(), formatById = new Map(), ambiguous = new Set(), issues = [], configured = false, spriteRevision = null;
 
@@ -39,10 +41,12 @@ function approvedRecord(item) {
   const width = Number(item.width), height = Number(item.height);
   if (!(sourceURL || sourceSite) || (item.assetURL && !assetURL) || !/^[a-f0-9]{64}$/i.test(item.sourceSHA256 || '') ||
     !MIME_TYPES.has(item.mime) || !Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) return null;
+  // A record with its own file names it by the brand's id and says which bytes it means; anything else is no record.
+  if (item.file !== undefined && (!OWN_FILE.test(item.file) || !/^[a-f0-9]{12}$/.test(item.fileRevision || ''))) return null;
   const crop=item.viewportCrop,cropValid=crop&&[crop.x,crop.y,crop.width,crop.height].every(Number.isFinite)&&crop.x>=0&&crop.y>=0&&crop.width>0&&crop.height>0&&crop.x+crop.width<=width+.01&&crop.y+crop.height<=height+.01;
   const ratio=cropValid?crop.width/crop.height:width/height,artWidth=Math.min(296,136*ratio),artHeight=Math.min(136,296/ratio);
   const presentation={x:160-artWidth/2-8,y:80-artHeight/2-8,width:artWidth+16,height:artHeight+16};
-  return Object.freeze({presentation:Object.freeze(presentation),displayRatio:presentation.width/presentation.height,id: item.id, name: item.name.trim(), spriteId: item.spriteId,
+  return Object.freeze({presentation:Object.freeze(presentation),displayRatio:presentation.width/presentation.height,file: item.file ? `${item.file}?v=${item.fileRevision}` : '',id: item.id, name: item.name.trim(), spriteId: item.spriteId,
     sourceURL, publicsourceURL: sourceURL, sourceSite, assetURL, sourceSHA256: item.sourceSHA256.toLowerCase(),
     mime: item.mime, width, height, background: /^#[0-9a-f]{6}$/i.test(item.background || '') ? item.background : null,
     sourceKind: typeof item.sourceKind === 'string' ? item.sourceKind : '',
@@ -115,7 +119,7 @@ function logoMarkup(logo, {className = '', decorative = true} = {}) {
   const classes = escapeMarkup(['brand-logo', typeof className === 'string' ? className.trim() : ''].filter(Boolean).join(' '));
   const accessible = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${escapeMarkup(logo.altTh || logo.altEn || logo.name)}"`;
   const title = decorative ? '' : `<title>${escapeMarkup(logo.name)}</title>`;
-  const spritePath = spriteRevision ? `${SPRITE_PATH}?v=${spriteRevision}` : SPRITE_PATH;
+  const spritePath = logo.file || (spriteRevision ? `${SPRITE_PATH}?v=${spriteRevision}` : SPRITE_PATH);
   const box=logo.presentation,viewBox=[box.x,box.y,box.width,box.height].map(n=>Number(n.toFixed(3))).join(' ');
   return `<svg class="${classes}" viewBox="${viewBox}" style="--logo-ratio:${logo.displayRatio.toFixed(4)};--logo-backing:${logo.background||'#FFFFFF'}" ${accessible} focusable="false">${title}<use width="320" height="160" href="${spritePath}#${logo.spriteId}"></use></svg>`;
 }

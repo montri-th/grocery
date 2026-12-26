@@ -58,6 +58,7 @@
 .brand-mix { list-style: none; padding: 0; display: grid; gap: 4px; }
 .brand-mix-row { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) 64px; }
 .brand-mix-row .mix-logo { width: 56px; height: 28px; }
+.brand-partial { font-weight: 400; color: var(--text-muted, var(--muted)); }
 .brand-mix-name { font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mix-fill.brand-fill { background: var(--scale-count-3); }
 .rank-row.is-quiet .rank-name { color: var(--text-secondary); }

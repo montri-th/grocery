@@ -13,11 +13,11 @@
  * Metric tiles and section headings carry pictograms (Material Symbols Rounded
  * subset, js/navigation.js PICTOGRAM_CONTRACT); the text is the meaning.
  */
-import {safeURL, withNoun} from './model.js?v=20261225-r2';
-import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261225-r2';
-import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261225-r2';
-import {formatMetric} from './scales.js?v=20261225-r2';
-import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261225-r2';
+import {safeURL, withNoun} from './model.js?v=20261226-r1';
+import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261226-r1';
+import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261226-r1';
+import {formatMetric} from './scales.js?v=20261226-r1';
+import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261226-r1';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 const DEC1 = new Intl.NumberFormat('th-TH', {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -70,7 +70,7 @@ export function brandRows(mix, limit = 8) {
   return `<ul class="brand-mix" aria-label="แบรนด์ (สาขา)">${mix.slice(0, limit).map(b => `
     <li><button type="button" class="brand-mix-row" data-action="filter-brand" data-value="${esc(b.brand.id)}" aria-label="${esc(b.brand.name)} ${num(b.count)} สาขา (${pct(b.share * 100)}) กดเพื่อดูเฉพาะแบรนด์นี้">
       ${getBrandLogo(b.brand.name) ? brandLogoMarkup(b.brand.name, {className: 'mix-logo'}) : '<span class="mix-logo"></span>'}
-      <span class="brand-mix-name">${esc(b.brand.name)}</span>
+      <span class="brand-mix-name">${esc(b.brand.name)}${b.brand.partial ? ' <small class="brand-partial" title="รายชื่อบางส่วนจาก OpenStreetMap ยังไม่ครบทุกสาขา">บางส่วน</small>' : ''}</span>
       <span class="mix-track" aria-hidden="true"><span class="mix-fill brand-fill" style="width:${Math.max(2, Math.round((b.count / max) * 100))}%"></span></span>
       <span class="mix-value data-number" aria-hidden="true">${num(b.count)}<small>${pct(b.share * 100)}</small></span></button></li>`).join('')}</ul>
     ${mix.length > limit ? `<p class="hint">อีก ${num(mix.length - limit)} แบรนด์ในตาราง</p>` : ''}`;
@@ -153,7 +153,7 @@ export function renderOverview(ctx) {
   </section>` : '';
   const types = `<section class="panel-section"><div class="section-heading">${heading('type', 'ประเภทร้าน')}<span class="hint">สาขา · สัดส่วน</span></div>${typeBars(ctx.typeMix)}</section>`;
   const brands = ctx.brandMix.length ? `<section class="panel-section"><div class="section-heading">${heading('brand', 'แบรนด์')}<span class="hint">${num(ctx.brandMix.length)} แบรนด์</span></div>${brandRows(ctx.brandMix)}</section>` : '';
-  const sourceCount = ctx.supplementalPointRows ? ` · ${num(ctx.sourcePointRows)} จุดจาก CityMETER + ${num(ctx.supplementalPointRows)} สาขาเพิ่มจากแบรนด์ (${esc(thaiDate(ctx.refreshCheckedOn))})` : '';
+  const sourceCount = ctx.register ? ` · ${num(ctx.register.snapshot)} สาขาจาก CityMETER + ${num(ctx.register.rows)} สาขาจากทะเบียนวิจัย (อ่าน ${esc(thaiDate(ctx.register.readOn))})` : ctx.supplementalPointRows ? ` · ${num(ctx.sourcePointRows)} จุดจาก CityMETER + ${num(ctx.supplementalPointRows)} สาขาเพิ่มจากแบรนด์ (${esc(thaiDate(ctx.refreshCheckedOn))})` : '';
   // People in the area over time (TS-28): js/trend-view.js composes the reading; its source joins the foot line.
   const trend = ctx.trend?.html ? `<section class="panel-section trend-section"><div class="section-heading">${heading('population', 'บริบทพื้นที่: คนรายเดือน')}<span class="hint">คน · ทะเบียนราษฎร</span></div>${ctx.trend.html}</section>` : '';
   const trendSource = ctx.trend?.html ? ` · ${esc(ctx.trend.source)}` : '';
@@ -238,7 +238,7 @@ export function renderStore(d, extra = {}) {
   const coordinateSelection = readCoordinateSelection(r);
   const coords = Number.isFinite(r.lat) ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : 'ยังไม่มีพิกัด';
   const address = extra.detail
-    ? (extra.detail.address ? esc(extra.detail.address) : '<span class="hint">แหล่งข้อมูลไม่ระบุที่อยู่</span>')
+    ? (extra.detail.address ? esc(extra.detail.address) : `<span class="hint">${['other', 'public', 'news'].includes(r.register?.evidence) ? 'แบรนด์ยังไม่ได้เผยแพร่ที่อยู่เอง ดูพื้นที่ด้านล่าง' : 'แหล่งข้อมูลไม่ระบุที่อยู่'}</span>`)
     : (extra.detailError ? '<span class="hint">โหลดที่อยู่ไม่สำเร็จ</span>' : '<span class="hint">กำลังโหลดที่อยู่…</span>');
   const place = [
     ...d.units.map(u => areaButton(u, extra.unitLabel?.(u) || u.name)),
@@ -260,7 +260,7 @@ export function renderStore(d, extra = {}) {
         ${d.venue ? `<dt>สถานที่</dt><dd class="fact-venue">${venueLogoMarkup(d.venue, {size: 'md'})}<span><button type="button" class="link-button" data-action="select-venue" data-id="${d.venue.index}">${esc(d.venue.name)}</button><br><span class="hint">${esc(d.venue.typeTh)} · ตามชื่อสาขา</span></span></dd>` : ''}
         ${extra.buildingReference ? `<dt>อาคารสถานที่</dt><dd>${buildingFactMarkup(extra.buildingReference)}</dd>` : ''}
         ${extra.building ? `<dt>อาคารตามพิกัด</dt><dd>${buildingFactMarkup(extra.building)}</dd>` : ''}
-        <dt>พิกัด</dt><dd><span class="data-number">${esc(coords)}</span><br><span class="hint" title="${esc(d.geometry.note)}">${coordinateSelection ? `${link(coordinateSelection.sourceURL, d.geometry.label)} · ${esc(thaiDate(coordinateSelection.checkedOn))}` : esc(d.geometry.label)}${d.coLocated ? ` · ร่วมพิกัดกับอีก ${num(d.coLocated)} สาขา` : ''}</span></dd>
+        <dt>พิกัด</dt><dd><span class="data-number">${esc(coords)}</span><br><span class="hint" title="${esc(d.geometry.note)}">${coordinateSelection ? `${link(coordinateSelection.sourceURL, d.geometry.label)} · ${esc(thaiDate(coordinateSelection.checkedOn))}` : d.geometry.creditURL ? link(d.geometry.creditURL, d.geometry.label) : `${esc(d.geometry.label)}${r.moved ? ` · ตรวจ ${esc(thaiDate(r.moved.checkedOn))}` : ''}`}${d.coLocated ? ` · ร่วมพิกัดกับอีก ${num(d.coLocated)} สาขา` : ''}</span></dd>
         <dt>แหล่งข้อมูล</dt><dd>${esc(d.source?.label || '')}${d.source?.date ? `<br><span class="hint">${esc(d.source.date)}</span>` : ''}</dd>
         ${d.formatEvidence ? `<dt>ข้อมูลรูปแบบร้าน</dt><dd>${link(d.formatEvidence.url, d.formatEvidence.name)} · ${esc(thaiDate(d.formatEvidence.checkedOn))}${d.formatEvidence.sourceFormat && d.formatEvidence.sourceFormat !== d.format ? `<br><span class="hint">รูปแบบในข้อมูลเดิม: ${esc(d.formatEvidence.sourceFormat)}</span>` : ''}</dd>` : ''}
         ${activity ? `<dt>กิจกรรมล่าสุด</dt><dd title="ประกาศรับสมัครของนายจ้าง ไม่ใช่การตรวจยืนยันการเปิดหน้าร้าน">${link(activity.url, 'รับสมัครพนักงานสาขานี้')} · ${esc(thaiDate(activity.sourcePublishedOn))}</dd>` : ''}

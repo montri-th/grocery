@@ -1,9 +1,9 @@
 {
   "name": "citymeter-grocery",
-  "version": "0.5.15",
+  "version": "0.5.16",
   "private": true,
   "type": "module",
-  "description": "CityMETER · Grocery — where 27,607 stores of 17 grocery chains concentrate against where people live, from the country down to local administrations and Bangkok Locales",
+  "description": "CityMETER · Grocery — where 28,212 stores of 65 grocery chains and brands concentrate against where people live, from the country down to local administrations and Bangkok Locales",
   "engines": {
     "node": ">=20.0.0"
   },
