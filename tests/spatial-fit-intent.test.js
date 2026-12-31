@@ -19,7 +19,7 @@ function harness({loaded = true} = {}) {
   ];
   const state = {panel: {mode: 'overview', id: ''}, filtered: rows, loaded,
     initialCameraDone: loaded, skipInitialSelectionFit: false, lastPreset: 'eye',
-    spatial: {key: '', loading: false, summary: null}, map: {getLayer: () => null}, tileTemplate: ''};
+    spatial: {key: '', loading: false, summary: null}, map: {getLayer: () => null}, tileTemplate: '', parts: {whole: true, follow() {}}};
   const caches = new Map(), requests = new Map(), fits = [];
   const model = {provinces: [{code: '10'}, {code: '20'}]};
   const spatialData = {
@@ -36,7 +36,7 @@ function harness({loaded = true} = {}) {
   };
   let api;
   const context = vm.createContext({
-    state, spatialData, M: () => model, Promise,
+    state, spatialData, M: () => model, Promise, waitFor: () => false, // every part of the register is here
     rowByKey: key => rows.find(r => r.key === key), venueByIndex: index => index >= 0 && index < 2 ? {} : null,
     hasPoint: row => Number.isFinite(row.lon) && Number.isFinite(row.lat),
     pushHistory() {}, storeSelection: row => ({province: row.p}), cameraPreset: () => 'eye',
