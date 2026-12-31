@@ -25,7 +25,7 @@
  * share (union). The population comparison is shown only when every child has
  * a registered population; otherwise it is absent, never estimated.
  */
-import {perCapita, brandCount, unitName, districtNoun, unitNoun} from './model.js?v=20261231-r5';
+import {perCapita, brandCount, unitName, districtNoun, unitNoun} from './model.js?v=20261231-r7';
 
 export const NO_SELECTION = Object.freeze({province: -1, district: -1, unit: -1});
 
