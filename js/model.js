@@ -18,8 +18,8 @@
  * Counting units: สาขา = one source row; แบรนด์ = distinct brands (never summed
  * across areas); population is the registered population the production uses.
  */
-import {applyRetailRefresh} from './retail-refresh.js?v=20261231-r1';
-import {applyRegisterRefresh} from './register-refresh.js?v=20261231-r1';
+import {applyRetailRefresh} from './retail-refresh.js?v=20261231-r5';
+import {applyRegisterRefresh} from './register-refresh.js?v=20261231-r5';
 
 export const TYPE_ORDER = Object.freeze(['C_STORE', 'SUPERMARKET', 'HYPERMARKET', 'WHOLESALE', 'PHARMACY', 'DEPARTMENT_STORE']);
 /** Short Thai labels for dense surfaces (matrix columns, chips). */

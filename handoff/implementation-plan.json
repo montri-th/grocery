@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "implementation-plan",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.18",
+  "productVersion": "0.5.19",
   "updatedOn": "2026-12-31",
   "brief": "product-brief.json",
   "statement": "product-statement.json",

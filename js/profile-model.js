@@ -8,8 +8,8 @@
  * - a unit's stores are its source members (production overlay membership)
  * - population is the registered population the production uses; missing stays missing
  */
-import {TYPE_ORDER, FLAG_ONLINE, FLAG_NO_ADDRESS, unitName, unitKind, perCapita, brandCount, productionURL, hasPoint} from './model.js?v=20261231-r1';
-import {buildUnitInsight} from './hierarchy.js?v=20261231-r1';
+import {TYPE_ORDER, FLAG_ONLINE, FLAG_NO_ADDRESS, unitName, unitKind, perCapita, brandCount, productionURL, hasPoint} from './model.js?v=20261231-r5';
+import {buildUnitInsight} from './hierarchy.js?v=20261231-r5';
 
 /** Store-type mix in the fixed series order (types with no store are left out). */
 export function typeMix(model, rows) {

@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Grocery — where grocery stores concentrate against where people live, from the country down to local administrations and Bangkok Locales",
-  "productVersion": "0.5.18",
+  "productVersion": "0.5.19",
   "updatedOn": "2026-12-31",
   "derivedFrom": "CityMETER Luxury Brands 0.5.0 (same layout, design system and handoff structure)",
   "ldsVersion": "0.9.7",
@@ -23,7 +23,7 @@
     "categorical": "store types: C_STORE series-7, SUPERMARKET series-3, HYPERMARKET series-2, WHOLESALE series-8, PHARMACY series-1 (logos.css --type-*)",
     "notDistributed": "full LDS library, other analytical families, Location Intelligence profile scales",
     "scaleRule": {
-      "owner": "Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ (2026-10-22)",
+      "owner": "always use all 41 LDS colour samples (2026-10-22)",
       "method": "rank-41: display-rounded positive values take their mid-rank among the compared values; sample = round(40 × (rank − rankLowest) / (rankHighest − rankLowest)); ties share a sample; one distinct value → sample 40",
       "why": "rank rather than linear magnitude: Bangkok holds 5,310 of 27,607 branches, so a linear ramp would put 70 of 77 provinces in samples 0–4",
       "states": "measured_zero = sample 0 + zero outline; no_data = neutral #D5DAD6; out_of_scope = not drawn",
@@ -34,7 +34,7 @@
   "firstAha": "share of the area's stores held by its top children against their share of registered residents — ‘30% ของสาขาอยู่ใน 3 จังหวัดนี้ ซึ่งมีคนแค่ 13% ของประเทศ’ by default — recomputed at every drill level and filter; the map focuses those children automatically and keeps the rest quiet",
   "areaUnit": "production hierarchy (owner choice ‘A+อปท’ 2026-10-22): ประเทศไทย › จังหวัด › อำเภอ/เขต › อปท./ย่าน; DOLA local administrations outside Bangkok, CityMETER Locales inside; membership, boundaries and population from production",
   "focusAndQuiet": {
-    "ownerInstruction": "carried over from Luxury Brands (2026-10-22): show detail only for the focused part; keep the rest quiet",
+    "ownerInstruction": "follow Luxury Brands (2026-10-22) by detailing only the focused part and subduing the rest",
     "implementation": "app.js focus modes (auto/explicit/none) and fixed focus (unit, venue); area-layers.js focused/quiet fills, outlines and labels; stores-layer.js focus vs grey context dots; pins.js only for rows in focus from zoom 14"
   },
   "geometryAndMetricContract": "one source row per dot; production membership for every area; distinct brands never summed across areas; the Aha share is a union; missing population is no data, never zero",
