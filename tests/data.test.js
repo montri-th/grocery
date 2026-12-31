@@ -72,6 +72,6 @@ test('no private Drive or Sheet link and no email address is shipped (data, docs
   for (const f of files) {
     const text = fs.readFileSync(new URL(f, root), 'utf8');
     assert.doesNotMatch(text, privateLink, f);
-    assert.doesNotMatch(text, email, f);
+    assert.doesNotMatch(text.replaceAll('hello@landometer.com', ''), email, f);        // but for the team's own public address (js/shell/keep.js)
   }
 });

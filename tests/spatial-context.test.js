@@ -32,11 +32,11 @@ function contextFor(mode, selectedCollection = collection, areaCollection = none
     map: {getZoom: () => 16, getCenter: () => ({lat: row.lat})}};
   let input;
   state.massing = {update(value) { input = value; return Promise.resolve(); }};
-  const context = vm.createContext({state, LOOK, M: () => model, outerRings, LABEL_MAX_ZOOM, FILL_MAX_ZOOM,
+  const context = vm.createContext({state, litRings: () => [], LOOK, M: () => model, outerRings, LABEL_MAX_ZOOM, FILL_MAX_ZOOM,
     $: () => ({}), areaLayerModel: () => ({}), labelModel: () => [], updatePins() {},
     province: () => model.provinces[row.p], provinceGeoNow: () => ({units: new Map([[unit.properties.k, unit]])}),
     spatialSelectionRows: () => detail ? [row] : [], hasPoint: () => true, console,
-    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, EVIDENCE, updateVenueScene() {}, subs: {draw() {}}, bySub: () => false, openSub: () => null, loneOutlet: () => null, loneState: () => null});
+    displayedBuildings: () => (detail ? state.spatial.summary.collection : areaCollection), buildingKinds, EVIDENCE, updateVenueScene() {}, subs: {draw() {}}, bySub: () => false, openSub: () => null, loneOutlets: () => [], loneStates: () => null});
   vm.runInContext(productionUpdate + '\nupdateSpatialLayers();', context, {filename: 'production-spatial-context.js'});
   return input;
 }
@@ -52,7 +52,7 @@ test('store and venue context includes the Megabangna host tile, whatever the ca
     assert.ok(tileIds.includes(mallTile), `${mode} includes the actual host tile`);
     assert.ok(plan.tiles.length <= MAX_TILES); assert.equal(plan.truncated, false);
     assert.equal(new Set(tileIds).size, tileIds.length, 'overlapping host regions do not duplicate tile requests');
-    assert.deepEqual(input.hosts, collection.features.flatMap(outerRings), 'the original host ring remains available for context exclusion');
+    assert.deepEqual(Array.from(input.hosts), collection.features.flatMap(outerRings), 'the original host ring remains available for context exclusion');
     const overlappingPart = {...collection.features[0], id: 'test-overlapping-display-part'};
     const overlapping = contextFor(mode, {...collection, features: [...collection.features, overlappingPart]});
     assert.deepEqual(tilesForRegions(overlapping.regions).tiles.map(tileId), tileIds, 'an overlapping display part shares the same bounded tile requests');
@@ -71,7 +71,7 @@ test('an area level that draws venue buildings plans their tiles first, keeps th
   const input = contextFor('unit', collection, collection), plan = tilesForRegions(input.regions);
   assert.ok(plan.tiles.some(t => tileId(t) === mallTile), 'the venue building tile is read first');
   assert.ok(plan.tiles.length <= MAX_TILES);
-  assert.deepEqual(input.hosts, collection.features.flatMap(outerRings), 'drawn venue buildings hide their context twins');
+  assert.deepEqual(Array.from(input.hosts), collection.features.flatMap(outerRings), 'drawn venue buildings hide their context twins');
   const unitRings = outerRings(unit);
   assert.deepEqual(Array.from(input.regions).slice(-unitRings.length), unitRings, 'the compact unit remains the context region');
   assert.deepEqual(Array.from(input.anchors), [unit.properties.c]);
