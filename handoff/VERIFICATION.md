@@ -1,5 +1,7 @@
 # Verification record — Grocery 0.5.9 (2026-12-25)
 
+**Release 0.5.18 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, an open store, and each store of an open place, stands on the building the base map has at its point or on the nearest one within 25 m where the page has none of its own, also at a filling station or in a hospital, an open record without a point shows the area it is in, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point and shows the neighbourhoods where this kind of business gathers. No data file changes. This demo's own tests pass.
+
 No label at zero on the map; contact data, service addresses and unread area ids out of the published files; quotations out of the documents. No store, coordinate, building, join or count changes.
 
 - **Labels:** filter แบรนด์ Villa Market, whole country: 6 labels (the six provinces that hold a store); 0.5.8 drew 77, of which 71 read “0”. The zero provinces keep their colour, the legend its zero swatch, the lists their lines (`tests/map-labels.test.js`).
