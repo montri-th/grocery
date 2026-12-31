@@ -37,27 +37,28 @@
  * per level (the back button goes up a level), restored on load. Core data first; the map (MapLibre from a CDN), province geometry,
  * building joins and store details are independent and retryable.
  */
-import {buildModel, filterRows, hasPoint, unitName, districtNoun, unitNoun, perCapita, brandCount, withNoun} from './model.js?v=20261231-r7';
-import {NO_SELECTION, normalizeSelection, levelOf, parentSelection, areaRows, childrenOf, summarizeChildren, rankChildren, buildAha, levelNouns, areaKey, CHILD_LEVEL} from './hierarchy.js?v=20261231-r7';
-import {buildScale, classify, formatMetric, METRICS} from './scales.js?v=20261231-r7';
-import {rampHTML} from './ramp-legend.js?v=20261231-r7';
-import {renderInsightChart} from './charts.js?v=20261231-r7';
-import {loadMapLibrary} from './vendors.js?v=20261231-r7';
-import {installStorePins, LOGO_MIN_ZOOM, MAX_PINS} from './pins.js?v=20261231-r7';
-import {installStoresLayer, STORE_LAYERS} from './stores-layer.js?v=20261231-r7';
-import {installAreaLayers, installAreaLabels, FILL_MAX_ZOOM, LABEL_MAX_ZOOM, bboxOfFeature, firstLineLayerId} from './area-layers.js?v=20261231-r7';
-import {configureBrandLogos, brandLogoMarkup} from './brand-logos.js?v=20261231-r7';
-import {configureVenueLogos} from './venue-logos.js?v=20261231-r7';
-import {typeMix, brandMix, buildUnitProfile, buildVenueProfile, buildStoreDetail} from './profile-model.js?v=20261231-r7';
-import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20261231-r7';
-import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './map-style.js?v=20261231-r7';
-import {installMassing, outerRings} from './massing.js?v=20261231-r7';
-import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20261231-r7';
-import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js?v=20261231-r7';
+import {buildModel, filterRows, hasPoint, unitName, districtNoun, unitNoun, perCapita, brandCount, withNoun} from './model.js?v=20270101-r1';
+import {NO_SELECTION, normalizeSelection, levelOf, parentSelection, areaRows, childrenOf, summarizeChildren, rankChildren, buildAha, levelNouns, areaKey, CHILD_LEVEL} from './hierarchy.js?v=20270101-r1';
+import {buildScale, classify, formatMetric, METRICS} from './scales.js?v=20270101-r1';
+import {rampHTML} from './ramp-legend.js?v=20270101-r1';
+import {renderInsightChart} from './charts.js?v=20270101-r1';
+import {loadMapLibrary} from './vendors.js?v=20270101-r1';
+import {installStorePins, LOGO_MIN_ZOOM, MAX_PINS} from './pins.js?v=20270101-r1';
+import {installStoresLayer, STORE_LAYERS} from './stores-layer.js?v=20270101-r1';
+import {installAreaLayers, installAreaLabels, FILL_MAX_ZOOM, LABEL_MAX_ZOOM, bboxOfFeature, firstLineLayerId} from './area-layers.js?v=20270101-r1';
+import {configureBrandLogos, brandLogoMarkup} from './brand-logos.js?v=20270101-r1';
+import {configureVenueLogos} from './venue-logos.js?v=20270101-r1';
+import {typeMix, brandMix, buildUnitProfile, buildVenueProfile, buildStoreDetail} from './profile-model.js?v=20270101-r1';
+import {renderOverview, renderUnit, renderVenue, renderStore, renderFilterChips, link, esc, num} from './panel.js?v=20270101-r1';
+import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE} from './map-style.js?v=20270101-r1';
+import {installMassing, outerRings} from './massing.js?v=20270101-r1';
+import {presetFor, applyPreset, fitPitched, framePoint} from './camera.js?v=20270101-r1';
+import {buildBreadcrumb, renderBreadcrumb, breadcrumbText, DATASET} from './breadcrumb.js?v=20270101-r1';
 import {createCodec, createNavigator, parseTime} from './shell/url.js';
 import {createSubLevel, districtOfCode, provinceOfCode, fitArea} from './sublevel.js';
+import {openParts, allParts} from './shell/parts.js';
 import {buildOutletModel, buildSubProfile, levelClasses} from './outlet-level.js';
-import {trendAt} from './trend-view.js?v=20261231-r7';
+import {trendAt} from './trend-view.js?v=20270101-r1';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {LANG} from './shell/i18n.js';
 import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
@@ -67,11 +68,11 @@ import {subjectHead} from './shell/subject.js';
 import {zoneOpen, watchZone} from './shell/zones.js';
 import {installLitPlaces} from './shell/lit-places.js';
 import * as FIND from './find.js';
-import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20261231-r7';
-import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20261231-r7';
-import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20261231-r7';
-import {installVenueXray} from './venue-xray.js?v=20261231-r7';
-import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20261231-r7';
+import {fetchJSON, ensureProvinceGeo, provinceGeoNow, loadProvinceDetail} from './geo-store.js?v=20270101-r1';
+import {createSpatialStore, selectSpatialBuildings, buildingFact, referenceBuildingFact} from './spatial-store.js?v=20270101-r1';
+import {installSpatialBuildings, BUILDING_LAYERS} from './spatial-layer.js?v=20270101-r1';
+import {installVenueXray} from './venue-xray.js?v=20270101-r1';
+import {isVenueLevel, areaVenueBuildings, tagVenueFeatures, buildingKinds, venueHostFeatures, venueTargets, xrayFeatures, venueFramePoints, buildingClickTarget, EVIDENCE} from './venue-level.js?v=20270101-r1';
 import {installSiteCampus, installPlaceBuildings, buildingWords, CAMPUS_LAYER} from './shell/venue-campus.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
@@ -271,7 +272,7 @@ function applyTheme() {
 
 /* ---------- อำเภอ/เขต → ตำบล/แขวง (js/sublevel.js, js/outlet-level.js, js/shell/subareas.js) ---------- */
 const subs = createSubLevel({
-  fetchJSON, lang: LANG, dataset: DATASET, index: () => ({}), buildModel: buildOutletModel,
+  fetchJSON: outlineJSON, lang: LANG, dataset: DATASET, index: () => ({}), buildModel: buildOutletModel,
   pointOf: r => (hasPoint(r) ? [r.lon, r.lat] : null),
   opens: metric => metric === 'count',
   words: {
@@ -353,6 +354,45 @@ function rowInFocus(r, focus) {
   }
 }
 
+// ---- the register arrives in parts (js/shell/parts.js): the exact points of a province come when it is looked into ----
+/** The provinces of some records, and of what stands round them. */
+const partsOf = rows => [...rows.map(r => (r && r.p >= 0 ? M().provinces[r.p].abbr : '')), ...state.parts.near(rows.map(r => [r?.lon, r?.lat]))];
+/** A place opens with its exact point, and those round it: their parts are read first. True while they are on their way. */
+function waitFor(rows, again) {
+  if (!state.parts || state.parts.whole || state.parts.has(partsOf(rows))) return false;
+  $('panel').setAttribute('aria-busy', 'true');
+  state.parts.need(partsOf(rows)).then(() => { $('panel').removeAttribute('aria-busy'); again(); });
+  return true;
+}
+/** What the view looks into: the open province. The map asks for what it shows by itself (parts.follow). */
+const lookInto = () => (!state.parts || state.parts.whole ? null : state.parts.need([province()?.abbr]));
+const openRows = () => (state.panel.mode === 'store' ? [rowByKey(state.panel.id)].filter(Boolean) : []);
+/** Parts of the snapshot have come: the same stores say their points exactly now; one the register moved keeps its newer place. */
+function onParts([rows]) {
+  for (const i of rows) {
+    const [key, , , , , lon, lat] = state.raw.rows[i], r = M().rowByKey.get(key);
+    if (!r) continue;
+    if (!r.moved) { r.lon = lon; r.lat = lat; }
+    if (r.sourceFacts) r.sourceFacts = Object.freeze({...r.sourceFacts, longitude: lon, latitude: lat});
+  }
+  drawAgain();
+}
+/** The same for the stores the register added. */
+function onRegisterParts([rows]) {
+  for (const i of rows) { const [key, , , , , lon, lat] = state.rawRegister.rows[i], r = M().rowByKey.get(key); if (r) { r.lon = lon; r.lat = lat; } }
+  drawAgain();
+}
+function drawAgain() {
+  if (!state.started || !state.loaded) return;
+  updatePins();
+  updateSpatialLayers();
+}
+/** The outlines of a province are read after its places are here in full, so its subdistricts are counted once and rightly. */
+async function outlineJSON(resource, options) { await state.parts?.need([/([A-Z]{3})\.json$/.exec(resource)?.[1]]); return fetchJSON(resource, options); }
+/** The longest the page waits, at its start, for the exact points of what it opens on. */
+const PART_WAIT_MS = 2500;
+const forParts = asked => Promise.race([asked, new Promise(resolve => setTimeout(resolve, PART_WAIT_MS))]);
+
 function update({fit = false} = {}) {
   const m = M();
   const fkey = JSON.stringify(state.filters);
@@ -395,6 +435,7 @@ function update({fit = false} = {}) {
   }
   drawChart();
   renderTable();
+  lookInto();
   saveURL();
   ensureGeometry();
   announce(`${breadcrumbText(currentCrumbs())}: ${num(state.scopeRows.length)} สาขา`);
@@ -677,6 +718,7 @@ function selectAreaByLevel(lvl, index, opts) {
 function selectStore(key, {fly = true, showPopup = false, fromPin = false} = {}) {
   const r = rowByKey(key);
   if (!r) return;
+  if (waitFor([r], () => selectStore(key, {fly, showPopup, fromPin}))) return;
   cancelPendingSelectionFit();
   if (!(state.panel.mode === 'store' && state.panel.id === key)) pushHistory();
   state.panel = {mode: 'store', id: key};
@@ -1104,6 +1146,7 @@ function onCampus() {
 function installSpatialLayers() {
   const map = state.map;
   state.loaded = true;
+  state.parts.follow(state.map);
   state.shaper = LOOK.shaper(map);
   // MapLibre 5.6.2 throws in its tile cover when the pitched building camera zooms out through 13–14 (js/shell/maplibre-guard.js).
   guardRetainedTiles(map, maplibregl.getVersion?.());
@@ -1231,7 +1274,9 @@ function updateMassingOnMove() {
 
 async function startMap() {
   const el = $('map-failure');
-  try { await loadMapLibrary(); el.hidden = true; initMap(); }
+  // The places in view are drawn on their exact points: they come while the map's own code does.
+  const near = lookInto();
+  try { await loadMapLibrary(); await forParts(near); el.hidden = true; initMap(); }
   catch (e) {
     el.hidden = false;
     el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(e.message || '')}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
@@ -1462,6 +1507,7 @@ function restoreFromHistory() {
   for (const k of FIELDS) state.filters[k] = '';
   Object.assign(state, {sel: {...NO_SELECTION}, sub: '', metric: 'count', view: 'ranking', focusKeys: [], autoFocus: true, panel: {mode: 'overview', id: ''}, history: [], t: ''});
   restoreFromURL();
+  if (waitFor(openRows(), restoreFromHistory)) return;
   state.popup?.remove(); state.popup = null;
   $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
   update({fit: true});
@@ -1526,6 +1572,7 @@ function wireEvents() {
  * address. The words live here, by file: [Thai name, Thai effect, English name, English effect].
  */
 const PARTIAL = {
+  'parts': ['จุดละเอียดของบางจังหวัด', 'จุดของจังหวัดนั้นอาจคลาดได้ราวหนึ่งกิโลเมตร ชื่อและจำนวนยังใช้ได้', 'Exact points of some provinces', 'Points there may be off by about a kilometre; names and counts still hold'],
   'data/geo/provinces.json': ['กรอบจังหวัด', 'แผนที่ไม่แสดงขอบจังหวัด', 'Province outlines', 'The map shows no province outlines'],
   'subareas': ['ขอบเขตแขวง/ตำบล', 'หน้านี้แสดงได้ถึงระดับเขต/อำเภอ ตัวเลขของเขต/อำเภอยังครบ', 'Subdistrict outlines', 'The page goes down to districts only; the figures of a district are complete'],
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
@@ -1547,6 +1594,9 @@ async function init() {
     for (const i of [0, 1, 5]) if (results[i].status === 'rejected') throw results[i].reason;
     // A file that did not load is said on the page (citymeter-shell 0.6.0).
     resources.forEach((r, i) => { if (results[i].status === 'rejected') partial(r); });
+    [state.raw, state.rawRegister] = [results[0].value, results[6].status === 'fulfilled' ? results[6].value : null];
+    state.parts = allParts([openParts(state.raw, {fetchJSON, onChange: onParts, onError: e => { partial('parts'); console.warn('Part of the register unavailable', e?.message || e); }})]);
+    if (state.rawRegister) state.parts.add(openParts(state.rawRegister, {fetchJSON, onChange: onRegisterParts, onError: e => { partial('parts'); console.warn('Part of the register unavailable', e?.message || e); }}));
     state.model = buildModel(results[0].value, results[1].value, results[5].value, results[6].status === 'fulfilled' ? results[6].value : null);
     if (results[2].status === 'fulfilled' && validProvinceFrames(results[2].value)) state.provinceGeo = results[2].value;
     else { state.provinceGeo = {type: 'FeatureCollection', features: []}; console.warn('Province frames unavailable', results[2].reason || 'invalid'); }
@@ -1563,6 +1613,8 @@ async function init() {
     $('category-items').innerHTML = m.types.map(t => `<span><i class="category-swatch type-${esc(t.id)}" aria-hidden="true"></i>${esc(t.th)}</span>`).join('');
 
     restoreFromURL();
+    // A link to a place opens on its exact point: its part is waited for a moment, never longer.
+    if (openRows().length) await forParts(state.parts.need(partsOf(openRows())));
     $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
     try { $('theme').value = localStorage.getItem('citymeter-grocery-theme') || 'auto'; } catch {}
     applyTheme();
@@ -1577,6 +1629,7 @@ async function init() {
     update();
     if (state.panel.mode === 'store' || state.panel.mode === 'venue') armSelectionFit();
     if (state.panel.mode !== 'overview') openMobilePanel();
+    state.started = true;
     window.dispatchEvent(new CustomEvent('citymeter:ready'));
     startMap();
   } catch (e) {

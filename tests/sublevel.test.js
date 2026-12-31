@@ -31,7 +31,7 @@ function pageLevel({missing = false, lang = 'th'} = {}) {
   const made = /const subs = createSubLevel\((\{[\s\S]*?\n\})\);/.exec(app)?.[1];
   assert.ok(made, 'the page makes its level in js/app.js');
   const fetchJSON = async url => { const code = url.replace(SUBAREA_BASE, '').replace('.json', ''); if (missing || !cut[code]) throw Object.assign(new Error('not found'), {status: 404}); return cut[code]; };
-  const scope = {fetchJSON, LANG: lang, DATASET, buildOutletModel, hasPoint: model.hasPoint, onOutlines() {}, partial() {}, console: {warn() {}}};
+  const scope = {fetchJSON, outlineJSON: fetchJSON, LANG: lang, DATASET, buildOutletModel, hasPoint: model.hasPoint, onOutlines() {}, partial() {}, console: {warn() {}}};
   return createSubLevel(new Function(...Object.keys(scope), `return (${made});`)(...Object.values(scope)));
 }
 const world = async options => { const subs = pageLevel(options); for (const d of DISTRICTS) await subs.ensure(d); return subs; };

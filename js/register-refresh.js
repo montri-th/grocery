@@ -25,6 +25,8 @@ function requireValue(ok, message) {
   throw error;
 }
 
+/** The same coordinate: exactly, or rounded to two decimals where the snapshot is read in parts (js/shell/parts.js). */
+const isAt = (a, b) => a === b || (a === Math.round(a * 100) / 100 && Math.abs(a - b) < 0.0051);
 export function applyRegisterRefresh(model, refresh) {
   requireValue(refresh?.schema === REGISTER_SCHEMA && day(refresh.readOn), 'invalid schema/date');
   const added = model.rows.filter(r => r.supplemental).length;
@@ -46,7 +48,7 @@ export function applyRegisterRefresh(model, refresh) {
   const rows = model.rows.filter(r => !gone.has(r.key)).map(r => {
     const row = {...r, ...plain}, m = moved.get(r.key), b = rebanner.get(r.key);
     if (m) {
-      requireValue(r.lat === m.from[0] && r.lon === m.from[1], `${r.key}: the former point is another one`);
+      requireValue(isAt(r.lat, m.from[0]) && isAt(r.lon, m.from[1]), `${r.key}: the former point is another one`);
       Object.assign(row, place(m.district, m.units, r.key), {lat: m.to[0], lon: m.to[1], name: m.name || r.name, moved: {from: m.from, checkedOn: m.checkedOn},
         proof: {label: 'เว็บไซต์ของแบรนด์ (หน้าสาขา)', date: `ตรวจ ${day(m.checkedOn)}`, url: model.sources[r.s].url, limitation: ''}});
     }
