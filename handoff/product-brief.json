@@ -3,7 +3,7 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-brief",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.18",
+  "productVersion": "0.5.19",
   "updatedOn": "2026-12-31",
   "datasetCheckedOn": "2026-10-22",
   "language": "th-TH",
@@ -13,7 +13,7 @@
   "derivedFrom": {
     "product": "CityMETER · Luxury Brands 0.5.0",
     "repository": "https://github.com/montri-th/luxurybrands",
-    "ownerInstruction": "2026-10-22: do the same for CityMETER: Grocery and publish at github.com/montri-th/grocery, using the Grocery research sheet",
+    "ownerInstruction": "replicate and publish CityMETER Grocery using its research sheet as requested on 2026-10-22",
     "changesFromLuxuryBrands": [
       "analytical neighborhood cores → production administrative hierarchy (js/hierarchy.js); no area, boundary or id is invented",
       "first Aha: share of distinct brands in 3 neighborhoods → share of stores in the top-k children vs their share of residents, at every level",
@@ -26,7 +26,7 @@
       "pictogram subset re-cut with 9 glyphs (npm material-symbols 0.27.0)",
       "venue logos: 128 files for 2,547 venue names (mostly shared operator banners, role caption shown)"
     ],
-    "ownerInstructionRelease02": "2026-10-22 (second round): compare with Luxury Brands, show venue as another breadcrumb level and the 2-point perspective in the same form as Luxury Brands; hand off brief + plan + handoff, human and machine readable, ready for vibe coding"
+    "ownerInstructionRelease02": "on 2026-10-22, round 2 requested comparison with Luxury Brands, matching venue breadcrumbs and 2-point perspective, plus a coding-ready brief, plan and handoff for humans and machines"
   },
   "productStatement": {
     "human": "../PRODUCT_STATEMENT.md",
@@ -84,7 +84,7 @@
     {
       "date": "2026-10-22",
       "topic": "colour scale (release 0.2)",
-      "choice": "Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ",
+      "choice": "always use all 41 LDS colour samples",
       "meaning": "every colour scale — map, legend, rankings, matrices — uses all 41 exact LDS samples (method rank-41); the five-class projections are no longer a scale; standing rule for later work (AGENTS.md)",
       "rejected": [
         "quantile 5 classes (0.1)",
@@ -315,7 +315,7 @@
   },
   "metricContract": {
     "module": "js/scales.js (COUNT_SCALE, CAPITA_SCALE, SCALES, METRICS, STEPS, METHOD, sampleIndexes, buildScale, classify, displayValue, formatMetric, inkFor, contrastRatio) + js/ramp-legend.js (rampHTML)",
-    "ownerRule": "Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ (2026-10-22): every colour scale uses all 41 samples; never a 3/5/7/9-class projection, a CSS gradient or an interpolated colour",
+    "ownerRule": "always use 41 LDS samples, never 3/5/7/9 classes, CSS gradients or interpolation (2026-10-22)",
     "method": "rank-41",
     "steps": 41,
     "metrics": {
@@ -952,7 +952,7 @@
     "invariants": "the venue name stays the identity; a logo never changes a row, label, coordinate or status; a missing registry only removes the boxes; collecting files is not a trademark licence"
   },
   "delivery": {
-    "cacheTag": "?v=20261231-r1 on every module and stylesheet of the page",
+    "cacheTag": "?v=20261231-r5 on every module and stylesheet of the page",
     "human": [
       "README.md",
       "PRODUCT_BRIEF.md",

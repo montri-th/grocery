@@ -13,7 +13,7 @@
  *
  * Pure: entries from the model (js/model.js#buildModel); no DOM, no numbers shown (a row names what it is and where).
  */
-import {unitName, unitKind, districtNoun, TYPE_SHORT, buildModel} from './model.js?v=20261231-r1';
+import {unitName, unitKind, districtNoun, TYPE_SHORT, buildModel} from './model.js?v=20261231-r5';
 
 export const SEARCH_KINDS = Object.freeze([
   {id: 'locale', level: 'locale', auto: true}, {id: 'unit', auto: true},

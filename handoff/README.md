@@ -13,7 +13,7 @@ Live: [Grocery](https://montri-th.github.io/grocery/) · Source: [GitHub](https:
 | คนอ่าน | เครื่องอ่าน | ใช้ทำอะไร |
 |---|---|---|
 | [../PRODUCT_STATEMENT.md](../PRODUCT_STATEMENT.md) | [product-statement.json](product-statement.json) | Winning strategy: Who / What / Which / How, quality bar, ป้ายหลักฐาน, hypotheses — อ่านก่อนเปลี่ยนสิ่งที่หน้าแรกบอก |
-| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | [product-brief.json](product-brief.json) | การตัดสินใจของเจ้าของ, ลำดับชั้นพื้นที่ + membership, ขอบเขตข้อมูลสามชั้น + focus modes, Aha “สาขากระจุกเทียบคน”, ตัวชี้วัดและสี, focus/quiet, basemap, มวลอาคาร, กล้อง, breadcrumb, แผงสี่โหมด, กราฟ, โลโก้, invariants INV01–INV23 |
+| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | [product-brief.json](product-brief.json) | การตัดสินใจของเจ้าของ, ลำดับชั้นพื้นที่ + membership, ขอบเขตข้อมูลสามชั้น + focus modes, Aha ความหนาแน่นสาขาเทียบจำนวนประชากร, ตัวชี้วัดและสี, focus/quiet, basemap, มวลอาคาร, กล้อง, breadcrumb, แผงสี่โหมด, กราฟ, โลโก้, invariants INV01–INV23 |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | [implementation-plan.json](implementation-plan.json) | โมดูลและข้อต่อ, สายการสร้างข้อมูล, งาน P01–P16 + J01–J04, ผลตรวจเทียบ Luxury Brands G01–G16, backlog N01–N23, acceptance AC01–AC33, วิธีทดสอบ, prompt + task card สำหรับ coding agent, release |
 | [VERIFICATION.md](VERIFICATION.md) | [handoff-manifest.json](handoff-manifest.json) | ผลตรวจแยกระดับ (unit / rendered / live) และ hash ของทุกไฟล์ |
 | README นี้ | [handoff.schema.json](handoff.schema.json) | สัญญาโครงสร้างของ JSON ทั้งสี่ (schema 1.1.0: บังคับ venueLevelContract, buildingEvidenceContract, metricContract แบบ `rank-41` / 41 ขั้น, parityAudit, agentTaskCards, vibeCoding) |
