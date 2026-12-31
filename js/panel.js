@@ -13,11 +13,11 @@
  * Metric tiles and section headings carry pictograms (Material Symbols Rounded
  * subset, js/navigation.js PICTOGRAM_CONTRACT); the text is the meaning.
  */
-import {safeURL, withNoun} from './model.js?v=20261231-r5';
-import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261231-r5';
-import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261231-r5';
-import {formatMetric} from './scales.js?v=20261231-r5';
-import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261231-r5';
+import {safeURL, withNoun} from './model.js?v=20261231-r7';
+import {brandLogoMarkup, getBrandLogo} from './brand-logos.js?v=20261231-r7';
+import {venueLogoMarkup, getVenueLogo} from './venue-logos.js?v=20261231-r7';
+import {formatMetric} from './scales.js?v=20261231-r7';
+import {readOperationalEvidence, readHostLocationEvidence, readCoordinateSelection} from './profile-model.js?v=20261231-r7';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 const DEC1 = new Intl.NumberFormat('th-TH', {minimumFractionDigits: 1, maximumFractionDigits: 1});
