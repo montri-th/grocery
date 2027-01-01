@@ -153,7 +153,7 @@ export function renderOverview(ctx) {
   </section>` : '';
   const types = `<section class="panel-section"><div class="section-heading">${heading('type', 'ประเภทร้าน')}<span class="hint">สาขา · สัดส่วน</span></div>${typeBars(ctx.typeMix)}</section>`;
   const brands = ctx.brandMix.length ? `<section class="panel-section"><div class="section-heading">${heading('brand', 'แบรนด์')}<span class="hint">${num(ctx.brandMix.length)} แบรนด์</span></div>${brandRows(ctx.brandMix)}</section>` : '';
-  const sourceCount = ctx.register ? ` · ${num(ctx.register.snapshot)} สาขาจาก CityMETER + ${num(ctx.register.rows)} สาขาจากทะเบียนวิจัย (อ่าน ${esc(thaiDate(ctx.register.readOn))})` : ctx.supplementalPointRows ? ` · ${num(ctx.sourcePointRows)} จุดจาก CityMETER + ${num(ctx.supplementalPointRows)} สาขาเพิ่มจากแบรนด์ (${esc(thaiDate(ctx.refreshCheckedOn))})` : '';
+  const sourceCount = ctx.register ? ` · ${num(ctx.register.snapshot)} สาขาจาก CityMETER + ${num(ctx.register.rows)} สาขาจากทะเบียนวิจัย (อ่าน ${esc(thaiDate(ctx.register.readOn))})${ctx.register.closed ? ` · นำสาขาใหญ่ที่ปิดแล้วออก ${num(ctx.register.closed)} แห่ง (ตรวจ ${esc(thaiDate(ctx.register.checkedOn))})` : ''}` : ctx.supplementalPointRows ? ` · ${num(ctx.sourcePointRows)} จุดจาก CityMETER + ${num(ctx.supplementalPointRows)} สาขาเพิ่มจากแบรนด์ (${esc(thaiDate(ctx.refreshCheckedOn))})` : '';
   // People in the area over time (TS-28): js/trend-view.js composes the reading; its source joins the foot line.
   const trend = ctx.trend?.html ? `<section class="panel-section trend-section"><div class="section-heading">${heading('population', 'บริบทพื้นที่: คนรายเดือน')}<span class="hint">คน · ทะเบียนราษฎร</span></div>${ctx.trend.html}</section>` : '';
   const trendSource = ctx.trend?.html ? ` · ${esc(ctx.trend.source)}` : '';
@@ -254,6 +254,7 @@ export function renderStore(d, extra = {}) {
       <p class="subtle">${esc(r.name)}</p>
       <p class="store-status">${statusPill(d.status)}</p>
       <dl class="facts">
+        ${d.status.on ? `<dt>วันปิด</dt><dd>${esc(thaiDate(d.status.on))} <span class="hint">${link(d.status.url, 'แหล่งข่าว')}</span></dd>` : ''}
         <dt>ที่อยู่</dt><dd class="fact-address">${address}${extra.detail?.subdistrict ? `<br><span class="hint">ตำบล/แขวง${esc(extra.detail.subdistrict)}</span>` : ''}</dd>
         ${hostLocation ? `<dt>ชั้นและอาคาร</dt><dd title="ชั้นร้านและจำนวนชั้นอาคารตามข้อมูลผู้ใช้">${esc(hostLocation.selectedStoreFloor)} · อาคารจอดรถ ${num(hostLocation.ownerReportedStoreys)} ชั้น<br><span class="hint">${link(hostLocation.sourceURL, 'ข้อมูลผู้ใช้')} · ${esc(thaiDate(hostLocation.checkedOn))}</span></dd>` : ''}
         <dt>พื้นที่</dt><dd>${place}</dd>

@@ -1,5 +1,7 @@
 # Verification record — Grocery 0.5.9 (2026-12-25)
 
+**Release 0.5.23 (2027-01-01, cache tag `20270101-r4`):** The round of January takes 17 stores that closed off the page and marks 2 whose closing was announced or reported, each with the page that says so. 70 big stores stand at their own place on OpenStreetMap: they stood 237 m from it at the median, 40 of them because the register had taken the middle of the map view for the pin. citymeter-shell 0.15.0. A map that cannot start says why in plain words, a part of the page whose files a site does not hold leaves itself out, the market section says where a register does not reach, and a new block in it lists what opens, grows or closes near the place, each row with its year and the page it was read from. This demo's own tests pass.
+
 **Release 0.5.22 (2027-01-01, cache tag `20270101-r3`):** 13 ถูกดี มีมาตรฐาน shops show the name of the shop without its keeper's. No count or point changes. This demo's own tests pass.
 
 **Release 0.5.21 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. Where the page is published its register arrives in parts: the whole country at once, with every point to about a kilometre, and the exact point and the sources of a place when a reader looks at its province. A place opens on its exact point as before, and every count, name and link is the same. The line under the answer that says use is counted also names the page of terms of use of the data. This demo's own tests pass.

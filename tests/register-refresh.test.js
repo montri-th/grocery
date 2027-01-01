@@ -83,9 +83,41 @@ test('a corrected point: the store moves with its district, and the building fou
     assert.deepEqual([r.lat, r.lon, model.districts[r.d].code], [...m.to, m.district]);
     const joins = {stores: {[r.key]: {status: 'point_inside', buildingId: 'b'}}, byId: new Map([['b', {type: 'Feature', id: 'b', properties: {buildingId: 'b'}, geometry: {type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]]}}]])};
     assert.equal(selectSpatialBuildings(model, [r], c => (c === code ? joins : null)).matched, 0, r.name);
-    assert.equal(buildStoreDetail(model, r, model.rows).geometry.label, 'แก้พิกัดแล้ว');
+    assert.equal(buildStoreDetail(model, r, model.rows).geometry.label, m.point === 'map' ? 'จุดกลางอาคารของร้านบน OpenStreetMap' : 'แก้พิกัดแล้ว');
   }
   assert.equal(model.districts[model.rowByKey.get('34f4d2a9').d].name, 'เมืองพัทลุง', 'Makro Phatthalung stood in Bangkok');
+});
+
+test('a store that closed leaves the page with its day and its source; one about to close stays and says the day (0.5.23)', () => {
+  const checked = J('scripts/checked-stores.json');
+  assert.deepEqual(register.closed.map(c => [c.key, c.on]), checked.closed.map(c => [c.key, c.on]));
+  assert.ok(register.closed.length >= 16);
+  for (const c of checked.closed) {
+    const r = before.rowByKey.get(c.key); assert.ok(r && !model.rowByKey.has(c.key), c.name);
+    assert.equal(r.name, c.name); assert.ok(['after', 'notice'].includes(c.basis) && c.sources.every(u => /^https:\/\//.test(u)), c.name);
+    assert.ok(c.basis === 'after' || c.sources.length > 1, `${c.name}: a notice needs a second page`);
+    assert.ok(c.on < checked.on, c.name);
+  }
+  assert.equal(model.meta.closedStores, register.closed.length);
+  for (const c of register.closing) {
+    const r = model.rowByKey.get(c.key), day = d => buildStoreDetail(model, {...r, closes: {...r.closes, on: d}}, model.rows).status;
+    assert.equal(r.closes.on, c.on);
+    assert.equal(day('2000-01-01').label, 'มีข่าวว่าปิดแล้ว รอยืนยัน'); assert.equal(day('2999-01-01').label, 'ประกาศวันปิดแล้ว');
+    assert.match(renderStore(buildStoreDetail(model, r, model.rows), {detail: {}}), /วันปิด/);
+  }
+  assert.throws(() => applyRegisterRefresh(before, {...register, closed: [{key: register.rows[0][0], on: '2026-01-01', sources: ['https://x.example/']}]}), /closed store/);
+});
+
+test('a big store whose point stood beside it stands in the middle of its shape on the map (0.5.23)', () => {
+  const checked = J('scripts/checked-stores.json').moved, far = (a, b) => Math.hypot((a[0] - b[0]) * 110574, (a[1] - b[1]) * 107500);
+  assert.ok(checked.length >= 60);
+  for (const c of checked) {
+    const r = model.rowByKey.get(c.key), was = before.rowByKey.get(c.key);
+    assert.match(c.osm, /^[nwa]\d+$/); assert.ok(['step', 'centre', 'building'].includes(c.why), c.name);
+    assert.ok(Math.abs(far([r.lat, r.lon], [was.lat, was.lon]) - c.metres) < 25, `${c.name}: ${c.metres} m`);
+    if (c.why === 'step') assert.ok(r.lon - was.lon > 0.0016 && r.lon - was.lon < 0.0032 && Math.abs(r.lat - was.lat) < 0.0008, c.name);
+    assert.equal(r.source?.url, was.source?.url, 'the store still rests on the chain’s own list');
+  }
 });
 
 test('six store types, each with its colour, its short name and its place in the lists', () => {
