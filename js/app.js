@@ -61,7 +61,7 @@ import {buildOutletModel, buildSubProfile, levelClasses} from './outlet-level.js
 import {trendAt} from './trend-view.js?v=20270101-r1';
 import {contextSection, contextFile, contextDoc, validContext, viewFor} from './context-trends.js';
 import {LANG} from './shell/i18n.js';
-import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss} from './shell/maplibre-guard.js';
+import {guardRetainedTiles, mapBudget, budgetPixelRatio, reloadOnContextLoss, mapTrouble} from './shell/maplibre-guard.js';
 import {pageTitle} from './shell/title.js';
 import {installFinder} from './shell/finder.js';
 import {subjectHead} from './shell/subject.js';
@@ -590,7 +590,7 @@ function renderPanel() {
       summary: {...summary, focusCount: focusRows.length, focusBrands: brandCount(focusRows)},
       ranking: state.compare.ranked, nouns: {...nouns, childPictogram: {province: 'province', district: 'district', unit: 'area'}[state.compare.childLevel] || 'area'},
       typeMix: typeMix(m, state.scopeRows), brandMix: brandMix(m, state.scopeRows), asOf: m.meta?.asOf || '', apiTotal: m.meta?.apiTotal || m.rows.length,
-      refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows, register: m.meta?.registerReadOn ? {readOn: m.meta.registerReadOn, rows: m.meta.registerRows, snapshot: m.meta.snapshotRows} : null,
+      refreshCheckedOn: m.meta?.retailRefreshCheckedOn, sourcePointRows: m.meta?.sourcePointRows, supplementalPointRows: m.meta?.supplementalPointRows, register: m.meta?.registerReadOn ? {readOn: m.meta.registerReadOn, rows: m.meta.registerRows, snapshot: m.meta.snapshotRows, closed: m.meta.closedStores, checkedOn: m.meta.checkedOn} : null,
     });
     renderMapAha();
   } else {
@@ -1279,7 +1279,7 @@ async function startMap() {
   try { await loadMapLibrary(); await forParts(near); el.hidden = true; initMap(); }
   catch (e) {
     el.hidden = false;
-    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(e.message || '')}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
+    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(mapTrouble(e))}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
     el.querySelector('button').onclick = event => { event.target.disabled = true; startMap(); };
     console.warn(e);
   }

@@ -10,6 +10,7 @@
  *                  point: brand · map · host · other, or why its district is known without one (address, register, …)
  *   row.moved      {from, checkedOn} of a store whose point was corrected: its building is asked for again
  *   row.rebanner   {from, on} of a store that trades under another banner now
+ *   row.closes     {on, basis, url} of a store that is still open with the day its closing was announced for (0.5.23)
  *   row.proof      {label, date, url, limitation}: the source line of such a row, in place of its snapshot source
  */
 export const REGISTER_SCHEMA = 'citymeter-grocery-register-refresh/1';
@@ -44,13 +45,17 @@ export function applyRegisterRefresh(model, refresh) {
   const proof = (evidence, [url, checkedOn]) => ({label: SITE[evidence], date: `ตรวจ ${day(checkedOn)}`, url, limitation: ''});
   const known = key => { requireValue(rowAt.has(key), `${key} is not on the page`); return key; };
   const gone = new Set(refresh.retired.map(known)), moved = new Map(refresh.moved.map(m => [known(m.key), m])), rebanner = new Map(refresh.rebanner.map(b => [known(b.key), b]));
-  const plain = {register: null, moved: null, rebanner: null, proof: null};
+  // (0.5.23) What was checked after the register was read: stores that closed leave with those the register retired, and say so below.
+  const closed = refresh.closed || [], closing = new Map((refresh.closing || []).map(c => [known(c.key), c]));
+  requireValue([...closed, ...closing.values()].every(c => /^\d{4}-\d{2}(-\d{2})?$/.test(c.on) && c.sources?.length) && closed.every(c => gone.has(c.key)) && [...closing.keys()].every(k => !gone.has(k)), 'a closed store without its day, its source, or still on the page');
+  const plain = {register: null, moved: null, rebanner: null, proof: null, closes: null};
   const rows = model.rows.filter(r => !gone.has(r.key)).map(r => {
-    const row = {...r, ...plain}, m = moved.get(r.key), b = rebanner.get(r.key);
+    const row = {...r, ...plain}, m = moved.get(r.key), b = rebanner.get(r.key), c = closing.get(r.key);
+    if (c) row.closes = {on: c.on, basis: c.basis, url: c.sources[0]};
     if (m) {
       requireValue(isAt(r.lat, m.from[0]) && isAt(r.lon, m.from[1]), `${r.key}: the former point is another one`);
-      Object.assign(row, place(m.district, m.units, r.key), {lat: m.to[0], lon: m.to[1], name: m.name || r.name, moved: {from: m.from, checkedOn: m.checkedOn},
-        proof: {label: 'เว็บไซต์ของแบรนด์ (หน้าสาขา)', date: `ตรวจ ${day(m.checkedOn)}`, url: model.sources[r.s].url, limitation: ''}});
+      Object.assign(row, place(m.district, m.units, r.key), {lat: m.to[0], lon: m.to[1], name: m.name || r.name, moved: {from: m.from, checkedOn: m.checkedOn, by: m.point},
+        ...(m.point === 'map' ? {} : {proof: {label: 'เว็บไซต์ของแบรนด์ (หน้าสาขา)', date: `ตรวจ ${day(m.checkedOn)}`, url: model.sources[r.s].url, limitation: ''}})});
     }
     if (b) {
       const i = brandAt.get(b.to), format = model.formats.indexOf(b.format);
@@ -73,5 +78,5 @@ export function applyRegisterRefresh(model, refresh) {
   // A banner nobody trades under any more leaves the lists; its index stays, so every other link holds.
   const trading = new Set(rows.map(r => r.b));
   return {...model, types, brands: brands.map(b => ({...b, closed: !trading.has(b.index)})), rows,
-    meta: {...model.meta, registerReadOn: refresh.readOn, registerRows: refresh.rows.length + added, snapshotRows: rows.length - refresh.rows.length - added, pointRows: rows.filter(r => r.lat !== null).length}};
+    meta: {...model.meta, registerReadOn: refresh.readOn, closedStores: closed.length, checkedOn: refresh.checkedOn || '', registerRows: refresh.rows.length + added, snapshotRows: rows.length - refresh.rows.length - added, pointRows: rows.filter(r => r.lat !== null).length}};
 }

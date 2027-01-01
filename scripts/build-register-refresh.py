@@ -16,6 +16,12 @@ data/retail-refresh.json:
   rebanner  stores that trade under another banner now
   retired   stores of a banner that is gone and whose site nobody has matched to a successor
 
+  closed    (0.5.23) stores that closed, with the day and the pages that say so: they are in `retired` too, so every reader drops them
+  closing   stores still open with the day their closing was announced for
+
+The last two and the corrected points of big stores come from scripts/checked-stores.json, a list of its own: what was checked
+after the register was read. `--checked` lays that list on the file that is there, without a workbook.
+
 No researcher's note, telephone number or contact link leaves the workbook: an address keeps the address alone, a source
 link passes scripts/contact_rule.py. A second run over the same workbooks writes the same bytes.
 """
@@ -133,7 +139,50 @@ def source_of(row):
     return url if url and not link_contact(url) else ''
 
 
+def lay_checked(out):
+    """scripts/checked-stores.json on the register: a store that closed leaves, one about to close says so, a corrected point moves. Safe to repeat."""
+    J = lambda p: json.loads((ROOT / p).read_text(encoding='utf-8'))
+    checked, areas = J('scripts/checked-stores.json'), J('data/areas.json')
+    fields = lambda block: [dict(zip(block['fields'], r)) for r in block['rows']]
+    provinces, districts, base = fields(areas['provinces']), fields(areas['districts']), {r[0]: r for r in J('data/grocery.json')['rows']}
+    was = {c['key'] for c in out.pop('closed', [])}
+    out.pop('closing', None)
+    out['retired'] = sorted((set(out['retired']) - was) | {c['key'] for c in checked['closed']})
+    moved, outlines = {m['key']: m for m in out['moved'] if 'osm' not in m}, {}
+    for c in checked['moved']:
+        row = base[c['key']]
+        if c['key'] in moved and metres(moved[c['key']]['to'], c['to']) <= 60:
+            continue                                    # the register has it by now
+        code, hit = provinces[districts[row[7]]['p']]['code'], []
+        for at in [code] + sorted(p['code'] for p in provinces if p['code'] != code and p['bbox'][0] <= c['to'][1] <= p['bbox'][2] and p['bbox'][1] <= c['to'][0] <= p['bbox'][3]):
+            if at not in outlines:
+                outlines[at] = [(f['properties'], shape(f['geometry']).buffer(0)) for f in J(f'data/geo/p/{at}.json')['features']]
+            hit = [p for p, g in outlines[at] if g.covers(Point(c['to'][1], c['to'][0]))]
+            if hit:
+                break
+        d, u = [p['k'] for p in hit if p['l'] == 'd'], [p['k'] for p in hit if p['l'] == 'u']
+        if len(d) != 1:
+            raise SystemExit(f"STOP: {c['key']}: the corrected point stands in {len(d)} districts of province {code}")
+        moved[c['key']] = {'key': c['key'], 'from': [row[6], row[5]], 'to': c['to'], 'district': d[0], 'units': u, 'point': 'map', 'name': '', 'checkedOn': checked['on'], 'osm': c['osm']}
+    out['moved'] = [moved[k] for k in sorted(moved)]
+    out['checkedOn'] = checked['on']
+    for what in ('closed', 'closing'):
+        out[what] = [{k: c[k] for k in ('key', 'on', 'basis', 'sources')} for c in checked[what]]
+    missing = [c['key'] for what in ('closed', 'closing', 'moved') for c in checked[what] if c['key'] not in base]
+    if missing:
+        raise SystemExit(f'STOP: not on the page: {missing}')
+    return out
+
+
+def write(out):
+    (ROOT / 'data/register-refresh.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
 def main():
+    if sys.argv[1:] == ['--checked']:
+        out = lay_checked(json.loads((ROOT / 'data/register-refresh.json').read_text(encoding='utf-8')))
+        write(out)
+        return print(f"{len(out['closed'])} stores closed, {len(out['closing'])} about to, {sum('osm' in m for m in out['moved'])} points corrected")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--sheet', action='append', required=True)
     ap.add_argument('--read-on', required=True)
@@ -252,7 +301,7 @@ def main():
            'brands': brands, 'sources': sources, 'moved': moved, 'rebanner': rebanner, 'retired': sorted(retired),
            'transition': {'from': 'MAXVALU', 'to': 'TOPS', 'on': when[0] if len(when) == 1 else '', 'source': next((public_url(text(t['แหล่งยืนยันธุรกรรม'])) for t in transition), '')},
            'fields': ['key', 'brand', 'type', 'format', 'name', 'lon', 'lat', 'district', 'units', 'address', 'evidence', 'point', 'source'], 'rows': rows}
-    (ROOT / 'data/register-refresh.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    write(lay_checked(out))
     print(f"{len(rows)} new stores of {len(count)} brands ({len(brands)} new), {sum(r[5] is None for r in rows)} without a point · {len(moved)} moved · {len(rebanner)} rebannered · {len(retired)} retired · {len(sources)} sources")
     print('  evidence', dict(collections.Counter(r[10] for r in rows)), '· points', dict(collections.Counter(r[11] for r in rows)))
 

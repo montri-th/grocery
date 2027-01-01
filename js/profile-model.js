@@ -53,7 +53,10 @@ const REGISTER_POINT = Object.freeze({
 });
 
 /** Thai reading of the status every row carries in this snapshot (no branch was re-checked one by one). */
-export function describeStatus(row = {}) {
+export function describeStatus(row = {}, today = new Date().toISOString().slice(0, 10)) {
+  if (row.closes) return row.closes.on < today
+    ? {tone: 'neutral', label: 'มีข่าวว่าปิดแล้ว รอยืนยัน', detail: 'วันที่ในข่าวผ่านไปแล้ว ยังไม่พบแหล่งที่บอกหลังวันนั้นว่าปิดหรือยังเปิด', on: row.closes.on, url: row.closes.url}
+    : {tone: 'neutral', label: 'ประกาศวันปิดแล้ว', detail: 'ยังเปิดจนถึงวันที่เจ้าของสถานที่ประกาศ', on: row.closes.on, url: row.closes.url};
   if (row.rebanner) return {tone: 'listed', label: `เดิมคือ ${row.rebanner.from}`, detail: 'อยู่ในรายการสาขาของแบรนด์ปัจจุบันแล้ว'};
   if (row.register) return REGISTER_STATUS[row.register.evidence];
   if (row.supplemental && row.refresh?.evidence?.contactStatusType === 'inactive') return {tone: 'neutral', label: 'รอยืนยันสถานะสาขา', detail: 'ระบบติดต่อระบุ inactive; ไม่ได้ยืนยันว่าปิด'};
@@ -120,6 +123,7 @@ export function readCoordinateSelection(row) {
 export function describeGeometry(model, row = {}) {
   const source = model.sources[row.s];
   if (!hasPoint(row)) return {level: 'none', label: 'ยังไม่มีพิกัด', note: 'รายการยังอยู่ในตารางและจำนวน'};
+  if (row.moved?.by === 'map') return {level: 'checked', label: 'จุดกลางอาคารของร้านบน OpenStreetMap', note: 'จุดเดิมอยู่ข้างอาคารของร้าน แก้ตามรูปที่แผนที่บอกชื่อร้านไว้', creditURL: 'https://www.openstreetmap.org/copyright'};
   if (row.moved) return {level: 'checked', label: 'แก้พิกัดแล้ว', note: 'จุดเดิมไม่ตรงกับที่อยู่ของสาขา'};
   if (row.register) return {level: 'register', label: REGISTER_POINT[row.register.point] || REGISTER_POINT.other, note: 'ไม่ใช่พิกัดสำรวจหน้าร้าน', ...(row.register.point === 'map' ? {creditURL: 'https://www.openstreetmap.org/copyright'} : {})};
   const selection = readCoordinateSelection(row);
