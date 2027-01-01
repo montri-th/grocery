@@ -1,0 +1,9 @@
+{
+ "schema": "citymeter-withheld-names/1",
+ "readOn": "2027-01-01",
+ "about": "Labels of this page that a register filled with the name of a private person: which fields, the word that stands in the place of such a name, rows a reader found (listed, by id), labels that only look like a person's (keep). scripts/person_names.py holds the rule, scripts/withhold-names.py applies it.",
+ "fields": [
+  {"file": "data/grocery.json", "in": "rows", "rows": "rows", "id": 0, "name": 4, "label": "ร้านของบุคคลธรรมดา"}
+ ],
+ "keep": ["นางลิ้นจี่มาร์เก็ต", "นายเรืออากาศมวกเหล็ก", "นางนวลวอล์คกิ้งสตรีท", "นางแก่นจันทร์", "นางทองพลาซ่า", "นางทองเขาหลัก"]
+}
