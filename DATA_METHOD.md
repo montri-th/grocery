@@ -341,6 +341,6 @@ When the page is left, one line of numbers goes to citymeter.pages.dev itself: w
 - **The rest by province.** The exact point and what only the record's own panel says come when a reader opens a record, a province or a district, or moves the map close enough for a kilometre to be seen (zoom 9). A record opens on its exact point; subdistricts are counted on exact points.
 - **Nothing is dropped.** The file in this repository is whole. Where the site is put together it is divided and proved to make the same register again; a part of another release is never mixed in.
 
-## Names of private persons (release 0.5.22)
+## Names of private persons (releases 0.5.22 and 0.5.25)
 
-13 ถูกดี มีมาตรฐาน shops show the name of the shop without its keeper's. No count or point changes. The rule is `scripts/person_names.py`; `scripts/withheld-names.json` says which fields it reads, the rows a reader found (by id) and the labels that only look like a person's, and `scripts/withhold-names.py` applies it again after a build (`--check` fails when a name came back).
+14 ถูกดี มีมาตรฐาน shops show the name of the shop without its keeper's (one of them since 0.5.25: a mark that nobody sees stood inside the name, and the rule reads past such marks). No count or point changes. The rule is `scripts/person_names.py`; `scripts/withheld-names.json` says which fields it reads, the rows a reader found (by id) and the labels that only look like a person's, and `scripts/withhold-names.py` applies it again after a build (`--check` fails when a name came back).

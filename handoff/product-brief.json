@@ -3,8 +3,8 @@
   "schemaVersion": "1.1.0",
   "documentType": "product-brief",
   "productId": "citymeter-grocery",
-  "productVersion": "0.5.24",
-  "updatedOn": "2027-01-01",
+  "productVersion": "0.5.25",
+  "updatedOn": "2027-01-02",
   "datasetCheckedOn": "2026-10-22",
   "language": "th-TH",
   "productName": "CityMETER · Grocery",
@@ -952,7 +952,7 @@
     "invariants": "the venue name stays the identity; a logo never changes a row, label, coordinate or status; a missing registry only removes the boxes; collecting files is not a trademark licence"
   },
   "delivery": {
-    "cacheTag": "?v=20270101-r5 on every module and stylesheet of the page",
+    "cacheTag": "?v=20270102-r1 on every module and stylesheet of the page",
     "human": [
       "README.md",
       "PRODUCT_BRIEF.md",

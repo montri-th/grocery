@@ -265,7 +265,7 @@
    },
    "data/grocery.json": {
     "bytes": 3549056,
-    "sha256": "b8c562d97141b5798ac467bc23ef0cbbe2d28c8575e005dcb41c64c32287d3cc"
+    "sha256": "1b132c69de38699aadc2d237fbf5d9202982493c7413ae934cfbf721c069527c"
    }
   },
   "countScope": "Base build-data.py output count only; join artifacts are recorded in joinRefresh."
@@ -394,7 +394,7 @@
   "outputs": {
    "data/grocery.json": {
     "bytes": 3549056,
-    "sha256": "b8c562d97141b5798ac467bc23ef0cbbe2d28c8575e005dcb41c64c32287d3cc"
+    "sha256": "1b132c69de38699aadc2d237fbf5d9202982493c7413ae934cfbf721c069527c"
    },
    "data/areas.json": {
     "bytes": 799887,
@@ -410,7 +410,7 @@
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "ff399d81b73fd148b228da99e08a9427fdde0d70efe3481ed6db85a141034a2c"
+    "sha256": "20c73c24f8dd388051c85c4757de94d3a48834f2ef2d48d5a288bbd3d32c894a"
    },
    "data/building-sources.json": {
     "bytes": 109144,
@@ -612,7 +612,7 @@
    },
    "data/spatial-joins.json": {
     "bytes": 26310,
-    "sha256": "ff399d81b73fd148b228da99e08a9427fdde0d70efe3481ed6db85a141034a2c"
+    "sha256": "20c73c24f8dd388051c85c4757de94d3a48834f2ef2d48d5a288bbd3d32c894a"
    },
    "data/building-sources.json": {
     "bytes": 109144,
@@ -1046,7 +1046,7 @@
    },
    "data/grocery.json": {
     "bytes": 3549056,
-    "sha256": "b8c562d97141b5798ac467bc23ef0cbbe2d28c8575e005dcb41c64c32287d3cc"
+    "sha256": "1b132c69de38699aadc2d237fbf5d9202982493c7413ae934cfbf721c069527c"
    }
   }
  }

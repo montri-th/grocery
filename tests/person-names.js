@@ -6,7 +6,9 @@ const BY = new RegExp(String.raw`\s*(?:[(/]\s*(?:โดย\s*)?\(?(?:นาง�
 /** Places, streets and things whose own name begins like a title. */
 const PLACES = ["นางคำกอง", "นางงาม", "นางตะเคียน", "นางทอง", "นางนวล", "นางนอน", "นางบวช", "นางพญา", "นางฟ้า", "นางย่อน", "นางรอง", "นางรำ", "นางลิ้นจี่", "นางลือ", "นางสีดา", "นางหลง", "นางเลิ้ง", "นางแก้ว", "นางแดด", "นางแล", "นายม"];
 const place = s => PLACES.includes(s.split(/\s/)[0]);
+/** A label as a reader sees it: a mark that nobody sees (a zero-width space, a no-break space) stands for a space. */
+const seen = s => String(s || '').replace(/[\u200b-\u200f\u2060\ufeff\u00ad\u00a0]+/g, ' ').replace(/\s+/g, ' ').trim();
 /** The whole label is a person's name. */
-export const isPerson = s => { const t = String(s || '').trim(); return (WHOLE.test(t) || LISTED.test(t) || ENGLISH.test(t)) && !place(t); };
+export const isPerson = s => { const t = seen(s); return (WHOLE.test(t) || LISTED.test(t) || ENGLISH.test(t)) && !place(t); };
 /** … or a part of it is. */
-export const namesPerson = s => { const t = String(s || '').trim(), m = BY.exec(t); return isPerson(t) || Boolean(m && !PLACES.some(p => m[0].split(/[\s(/]+/).includes(p))); };
+export const namesPerson = s => { const t = seen(s), m = BY.exec(t); return isPerson(t) || Boolean(m && !PLACES.some(p => m[0].split(/[\s(/]+/).includes(p))); };
