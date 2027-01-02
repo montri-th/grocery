@@ -32,6 +32,8 @@ AFTER = re.compile(rf'(?:^|\s*[-–_:]\s*|\s+(?:ของ)?\s*|(?<=ท่าท�
 PLACES = frozenset('นางตะเคียน นางบวช นางพญา นางรอง นางรำ นางลือ นางหลง นางแก้ว นางแดด นางแล นายม นางลิ้นจี่ นางเลิ้ง นางย่อน นางงาม นางนอน นางทอง นางนวล นางสีดา นางฟ้า นางคำกอง'.split())
 TYPE_ONLY = re.compile(r'^\(?(?:บจก|หจก|บมจ|หสม|ชื่อโรงงาน|โรงงาน|OTHER)\.?\)?$')
 JURISTIC = re.compile(r'^\s*(?:บริษัท|บจก|บมจ|บจ\.|ห้างหุ้นส่วน|หจก|สหกรณ์|โรงสีสหกรณ์|มูลนิธิ|สมาคม|องค์การ|วิสาหกิจ|คณะบุคคลพรร)')
+# marks that nobody sees: registers carry them inside a name, where a rule that looks for a space misses it
+HIDDEN = re.compile(r'[\u200b-\u200f\u2060\ufeff\u00ad\u00a0]+')
 DOUBLED = re.compile(r'([ัิีึืฺุู็-๎])\1+')
 
 
@@ -54,6 +56,13 @@ BY_ONLY = re.compile(rf'\s*\(?\s*โดย\s*\(?\s*{NAME}.*$')
 def without_person(s, by_only=False):
     """The label without the person in it; '' when nothing else was there. `by_only`: only «โดย …», for registers of shops that carry their keeper's name."""
     s = str(s or '').strip()
+    if HIDDEN.search(s):                        # read as a reader sees it: with a space where the mark stands, then without one; a label without a person stays as it is
+        for seen in (HIDDEN.sub(' ', s), HIDDEN.sub('', s)):
+            seen = re.sub(r'\s+', ' ', seen).strip()
+            rest = without_person(seen, by_only)
+            if rest != seen:
+                return rest
+        return s
     if not by_only and is_person(s):
         return ''
     cut = lambda m: m.group(0) if any(re.sub(r'\s', '', x) in PLACES for x in re.findall(rf'{PLAIN}\s*{W}', m.group(0))) else ''

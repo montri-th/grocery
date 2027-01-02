@@ -34,6 +34,6 @@ test('no label is the name of a private person, and the list of withheld rows ne
   assert.ok(n > 0, 'labels were read');
   for (const field of cfg.fields) for (const s of Object.values(field.listed || {})) if (s !== true) assert.ok(!namesPerson(s), 'the list itself names nobody');
   // what the rule must see, and what it must leave alone
-  for (const s of ['นายเอก มั่นคง', 'นางแก้วตา ใจดี', 'น.ส.ไพลิน งามตา', 'นายสมมติ ตัวอย่าง', 'พ.ต.อ.สมมติ ตัวอย่าง', 'ว่าที่ร้อยตรีสมมติ ตัวอย่าง']) assert.ok(isPerson(s), s);
+  for (const s of ['นายเอก มั่นคง', 'นางแก้วตา ใจดี', 'น.ส.ไพลิน งามตา', 'นายสมมติ ตัวอย่าง', 'นางสาวสมมติ\u200b ตัวอย่าง', 'พ.ต.อ.สมมติ ตัวอย่าง', 'ว่าที่ร้อยตรีสมมติ ตัวอย่าง']) assert.ok(isPerson(s), s);
   for (const s of ['นางรอง', 'บริษัท นายเหมือง จำกัด', 'ร้านนายตัวอย่างข้าวมันไก่', 'ศ.ตัวอย่าง การค้า']) assert.ok(!namesPerson(s), s);
 });
